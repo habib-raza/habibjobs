@@ -4,7 +4,7 @@ A posting has: key, title, org, place, url, closes, text. It can also have: sec,
 the grade settles it), degrees (a list the employer gives), domicile, age, pay, via (where it was found).
 Only feeds and pages that the sites allow automated readers to open are used. LinkedIn is not read: it does not allow it.
 """
-import html, json, re, ssl, subprocess, time, urllib.parse, urllib.request
+import html, json, re, ssl, subprocess, tempfile, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -25,14 +25,46 @@ def full_chain(host):
     return ctx
 
 
+RULES = {}  # each site's robots.txt
+
+
+def allowed(url):
+    """Does the site's robots.txt let automated readers open this address? The longest matching rule decides."""
+    part = urllib.parse.urlparse(url)
+    if part.netloc not in RULES:
+        rules, ours, naming = [], False, False
+        try:
+            lines = download(f"https://{part.netloc}/robots.txt").decode("utf-8", "replace").splitlines()
+        except urllib.error.HTTPError:
+            lines = []  # no robots.txt, so no rules
+        for line in lines:
+            name, _, value = (x.strip() for x in line.split("#")[0].partition(":"))
+            if name.lower() == "user-agent":
+                ours, naming = value == "*" or (naming and ours), True
+            elif name:
+                naming = False
+                if ours and value and name.lower() in ("allow", "disallow"):
+                    rules.append((len(value), name.lower() == "allow", re.compile(re.escape(value).replace(r"\*", ".*").replace(r"\$", "$"))))
+        RULES[part.netloc] = rules
+    path = part.path + (f"?{part.query}" if part.query else "")
+    hits = [(size, allow) for size, allow, rule in RULES[part.netloc] if rule.match(path)]
+    return max(hits)[1] if hits else True
+
+
 def fetch(url, body=None):
+    if not allowed(url):
+        raise PermissionError(f"robots.txt does not allow {url}")
+    return download(url, body).decode("utf-8", "replace")
+
+
+def download(url, body=None):
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
                                  headers={"Content-Type": "application/json", "User-Agent": AGENT, "Accept": "*/*"})
     host = urllib.parse.urlparse(url).netloc
     for attempt in (1, 2):
         try:
             with urllib.request.urlopen(req, timeout=60, context=CONTEXT.get(host)) as r:
-                return r.read().decode("utf-8", "replace")
+                return r.read()
         except urllib.error.HTTPError:
             raise
         except urllib.error.URLError as e:
@@ -65,6 +97,17 @@ def plain(text):
     text = html.unescape(html.unescape(text or ""))
     text = re.sub(r"(?is)<(script|style|svg)\b.*?</\1>", " ", text)
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?i)</(p|li|h\d|div|td)>|<br\s*/?>", r" ; ", text))).strip()
+
+
+def read_file(url):
+    """The text of a PDF, or of a picture of an advert."""
+    if not allowed(url):
+        raise PermissionError(f"robots.txt does not allow {url}")
+    with tempfile.NamedTemporaryFile() as f:
+        f.write(download(url))
+        f.flush()
+        command = ["pdftotext", "-layout", f.name, "-"] if url.lower().endswith(".pdf") else ["tesseract", f.name, "-"]
+        return subprocess.run(command, capture_output=True, text=True, check=True, timeout=120).stdout
 
 
 def when(value, end_of_day=PKT):
@@ -154,24 +197,6 @@ def undp(skip):
     return oracle("estm.fa.em2.oraclecloud.com", "CX_1", "UNDP", "undp", lambda t, c: not skip(t) and not re.search(r"(?i)\btier\b", t))
 
 
-def reliefweb():
-    """Public feeds, newest 20 jobs each: Pakistan, climate, 0 to 2 years of experience, and internships."""
-    seen = set()
-    for query in ("C182", "T4588", "E258", "TY265"):
-        for item in re.findall(r"(?s)<item>.*?</item>", fetch(f"https://reliefweb.int/jobs/rss.xml?advanced-search=%28{query}%29")):
-            tag = lambda n: html.unescape((re.search(rf"(?s)<{n}>(.*?)</{n}>", item) or ["", ""])[1]).strip()
-            link, body = tag("link"), tag("description")
-            field = lambda n: plain((re.search(rf'(?s)class="{n}">[^:<]*:(.*?)</div>', body) or ["", ""])[1]).strip(" ;")
-            if link in seen:
-                continue
-            seen.add(link)
-            text = plain(body)
-            yield dict(key="rw-" + re.search(r"/job/(\d+)", link)[1], title=plain(tag("title")), org=field("tag source"), place=field("tag country") or "Worldwide",
-                       url=link, closes=when(field("date closing"), timezone.utc), text=text, years=2 if query == "E258" else None,
-                       sec="intern" if query == "TY265" else None, via="ReliefWeb")
-    check(seen)
-
-
 # ---------- Pakistan
 
 def njp(skip):
@@ -199,6 +224,109 @@ def njp(skip):
                    org=plain((re.search(r'(?s)</h1>.*?<p[^>]*>(.*?)</p>', main) or ["", ""])[1]).strip(" ;"), place=card("Location") or "Pakistan", url=u,
                    closes=when(closes[1]) if closes else None, text=plain(main.split("About Employer")[0]), years=int(exp[0]) if exp else None,
                    degrees=part("Qualifications"), domicile=part("Domicile") or badge[u], age=" ".join(part("Age Limit")).replace("Max: ", ""), via="National Jobs Portal (official)")
+
+
+def notice(key, org, url, posts=""):
+    """An official site has a new advert that cannot be read automatically, so point to it instead of guessing."""
+    return dict(key=key, sec="govt", notice=True, title=f"New recruitment: {org}{posts}", org=org, place="Pakistan", url=url, closes=None, text="", via="Official site")
+
+
+def kppsc(skip):
+    """Khyber Pakhtunkhwa Public Service Commission: BPS-17 and above from the open advertisement."""
+    page = fetch("https://www.kppsc.gov.pk/advertisement")
+    if "No active advertisement" in page:
+        return
+    files = list(dict.fromkeys(re.findall(r'href="(https?://[^"]*/adarchive/files/[^"]+\.pdf)"', page, re.I)))
+    check(files)
+    for u in files:
+        u = u.replace("http://", "https://")
+        number = re.sub(r"\W+", "-", u.rsplit("/", 1)[1][:-4])
+        yield from kppsc_posts(read_file(u), u, number, skip) or [notice(f"kppsc-{number}", "KP Public Service Commission", u)]
+
+
+def kppsc_posts(text, url, number, skip):
+    text, jobs, read, office = text.replace("\f", ""), [], 0, ""
+    last = re.search(r"by\s+(\d\d)\.(\d\d)\.(\d{4})", text)
+    parts = re.split(r"(?m)^ +(\d+) +[A-Z ]+\(\d+\) (?:\(LEFTOVER\) )?POST\(S\)\s+OF\s", text)
+    for before, n, block in zip(parts[0::2], parts[1::2], parts[2::2]):
+        office = (re.findall(r"(?m)^ *((?:[A-Z][A-Z ,&]+\n +)?[A-Z ,&]*DEPARTMENT) *$", before) or [office])[-1]
+        name, _, rest = block.partition("QUALIFICATION")
+        grade, who = re.search(r"\(BPS-(\d+)\)", name), re.search(r"ELIGIBILITY\s*:\s*(\w+)", rest)
+        degree, _, rules = rest.partition("AGE LIMIT")
+        title = re.sub(r"\s+", " ", re.sub(r"\(BPS-\d+\)", "", name)).strip()
+        if not grade or not who or not degree:
+            continue
+        read += 1
+        if int(grade[1]) < 17 or skip(title) or re.search(r"minority|disabled|women|female", title.lower()):
+            continue
+        jobs.append(dict(key=f"kppsc-{number}-{n}", sec="govt", title=f"{tidy(title)} (BPS-{grade[1]})", org=tidy(re.sub(r"\s+", " ", office)) or "KP Public Service Commission", place="Khyber Pakhtunkhwa", url=url,
+                         closes=when(f"{last[3]}-{last[2]}-{last[1]}") if last else None, text=re.sub(r"\s+", " ", degree).strip(" :"), age=re.split(r" {2,}|\n", rules.strip(" :"))[0], domicile=["Khyber Pakhtunkhwa"],
+                         note="Post " + n + " in the advert. Posts are divided by zone, so check yours." + ("" if who[1] == "Both" else f" Open to {who[1].lower()} candidates only."), via="KP Public Service Commission (official)"))
+    return jobs if read else None
+
+
+def fpsc(skip):
+    """Federal Public Service Commission: BS-17 and above from the open general recruitment adverts."""
+    site = "https://www.fpsc.gov.pk"
+    page = fetch(site + "/Jobs?section=GR")
+    if "No active Jobs" in page:
+        return
+    files = list(dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"', page, re.I)))
+    check(files)
+    for u in files:
+        u = urllib.parse.quote(urllib.parse.urljoin(site, html.unescape(u)), safe=":/%")
+        number = re.search(r"(\d+)[^/]*$", u)[1]
+        yield from fpsc_posts(read_file(u), u, skip) or [notice(f"fpsc-{number}", "Federal Public Service Commission", u)]
+
+
+def fpsc_posts(text, url, skip):
+    last, jobs, read = re.search(r"(?i)closing\s+date\W*(\d{1,2})-(\d\d)-(\d{4})", text), [], 0
+    for block in re.split(r"(?=Case\s+No\.?\s*F\.)", text)[1:]:
+        block = re.sub(r"\s+", " ", block)
+        m = re.match(r"Case No\.? ?F\.([\w-]+)/\S+ ?(?:\([^)]*\))? ?(.*?)\(BS-(\d+)\)", block)
+        if not m:
+            continue
+        read += 1
+        title = re.sub(r"^.*?POSTS? OF |^\W+", "", m[2]).strip()
+        places = " ".join(re.findall(r"(?i)domicile\W+(.{0,200})", re.sub(r"(?i)\(open merit\)", "", block)))  # "Punjab (Open Merit)" is still for Punjab only
+        if int(m[3]) < 17 or skip(title):
+            continue
+        age = re.search(r"(?i)age[^.;]{0,40}?(\d\d ?(?:-|–|to) ?\d\d)", block)
+        jobs.append(dict(key=f"fpsc-{m[1]}", sec="govt", title=f"{tidy(title)} (BS-{m[3]})", org="Federal Public Service Commission", place="Pakistan", url=url,
+                         closes=when(f"{last[3]}-{last[2]}-{last[1]:0>2}") if last else None, text=block, age=f"{age[1]} years" if age else "",
+                         domicile=["Khyber Pakhtunkhwa or merit"] if re.search(r"(?i)khyber|\bkpk?\b|\bmerit\b", places) else ["another province"], via="Federal Public Service Commission (official)"))
+    return jobs if read else None
+
+
+def fia():
+    """Federal Investigation Agency: its careers page only shows how many positions are open."""
+    url = "https://www.fia.gov.pk/fia-new/public/careers"
+    count = re.search(r"Open positions\D{0,20}(\d+)", plain(fetch(url)))
+    check(count)
+    if int(count[1]):
+        yield notice("fia-open", "Federal Investigation Agency (FIA)", url, f", {count[1]} open positions")
+
+
+def etea(skip):
+    """ETEA, the testing agency of the Khyber Pakhtunkhwa government. The adverts are pictures, so their text is read by OCR."""
+    site = "https://etea.online/"
+    rows = re.findall(r'(?s)<tr[^>]*data-title="([^"]*)" data-code="(\d+)" data-timestamp="(\d+)">(.*?)</tr>', fetch(site))
+    check(rows)
+    for title, code, last, row in rows:
+        title, closes = re.sub(r" - 20\d\d.*", "", html.unescape(title)), datetime.fromtimestamp(int(last), timezone.utc)
+        advert = re.search(r'href="([^"]+/advertisement/[^"]+)"', row)
+        if not advert or closes < datetime.now(timezone.utc) - timedelta(days=1) or skip(title) or re.search(r"(?i)judge|court|police|medical|dental|hospital|health", title):
+            continue
+        try:
+            text = re.sub(r"\s+", " ", read_file(advert[1]))
+        except Exception as e:
+            print(f"skipped {advert[1]}: {e}")
+            continue
+        post = re.search(r"(?i)\b(batch trainee officers?|management trainee officers?|(?:assistant|deputy) director|research officer|(?:assistant|deputy) manager|programme officer|project officer|planning officer|administrative officer|accounts officer)\b", text)
+        senior = re.search(r"(?i)\b(?:bps|bs)[- (]*(?:1[7-9]|2[0-2])\b", text) or (post and "trainee" in post[1].lower())
+        if post and senior:
+            yield dict(key=f"etea-{code}", sec="govt", title=tidy(post[1].upper()), org=title, place="Khyber Pakhtunkhwa", url=site,
+                       closes=when(closes.astimezone(PKT).date().isoformat()), text=text, note="Read automatically from the picture of the advert, so check the details there.", via="ETEA (official testing agency)")
 
 
 def brightspyre(skip):
@@ -253,6 +381,68 @@ def unvacancies(skip):
                        place=", ".join(x for x in (a.get("addressLocality"), country) if x), url=html.unescape(official[1]),
                        closes=when((d.get("validThrough") or "")[:25], timezone.utc), text=plain(d.get("description")),
                        everyone=True, via="unvacancies.org")
+
+
+def details(urls, delay=1):
+    """Opens job pages one at a time, with a pause between them."""
+    for u in urls:
+        time.sleep(delay)
+        try:
+            yield u, fetch(u)
+        except Exception as e:
+            print(f"skipped {u}: {e}")
+
+
+def unicef(skip):
+    """UNICEF: international P-1 and P-2 posts, internships and consultancies. Its robots.txt asks for 5 seconds between pages."""
+    links = re.findall(r"<loc>(https://jobs\.unicef\.org/jobs/[^<]+)</loc>", fetch("https://jobs.unicef.org/sitemap.xml"))
+    check(links)
+    urls = [u for u in links if re.search(r"-p-?[12]-|intern-|internship|consultan", u) and not re.search(r"national|locale?-", u.replace("international", "")) and not skip(u.rsplit("/", 1)[1].replace("-", " "))]
+    for u, page in details(urls[:40], 5):
+        block = re.search(r"(?s)<script[^>]*ld\+json[^>]*>(.*?)</script>", page)
+        if not block:
+            continue
+        d = json.loads(block[1])
+        text = plain(d.get("description"))
+        last = re.search(r"Closing at: (\d{1,2} \w{3} \d{4})", plain(page))
+        intern = "intern" in re.findall(r"\w+", d["title"].lower()) or "internship" in d["title"].lower()
+        yield dict(key="unicef-" + d["identifier"]["value"][:12], title=d["title"], org="UNICEF", place=", ".join(x["address"]["addressLocality"] for x in d.get("jobLocation") or []), url=u,
+                   closes=when(last[1], timezone.utc) if last else None, text=text,
+                   everyone=True if intern or re.search(r"\bP-?[12]\b", d["title"]) else None, sec="intern" if intern else None, via="UNICEF careers")
+
+
+def unops(skip):
+    """UNOPS: international contracts only. "LICA" contracts are for local people."""
+    site, found = "https://careers.unops.org/careersmarketplace/SearchJobs", {}
+    for start in range(0, 120, 6):
+        page = fetch(f"{site}/?jobRecordsPerPage=6&jobOffset={start}")
+        rows = re.findall(r'(?s)<a class="link" href="(https://careers\.unops\.org/careersmarketplace/JobDetail/[^"]+)"[^>]*>(.*?)</a>(.*?)</article>', page)
+        new = {u: (plain(name), plain(rest)) for u, name, rest in rows if u not in found}
+        if not new:
+            break
+        found.update(new)
+        time.sleep(1)
+    check(found)
+    for u, page in details([u for u, (name, rest) in found.items() if not skip(name) and "Senior Level" not in rest]):
+        text = plain(page[page.find("General Information"):])
+        info = lambda n: (re.search(rf"{n} ; ([^;]*?) ;", text) or ["", ""])[1].strip()
+        kind = info("Contract Type")
+        yield dict(key="unops-" + u.rsplit("/", 1)[1], title=found[u][0], org="UNOPS", place=info(r"Duty Station\(s\)"), url=u, closes=when(info("Posting End Date").replace("-", " "), timezone.utc),
+                   text=text[:14000], everyone=not re.search(r"LICA|\bNO-|\bG-|National", kind + " " + info("Contract Level")), sec="intern" if "intern" in kind.lower() else None, via="UNOPS careers")
+
+
+def successfactors(host, org, prefix, skip):
+    """ILO and AIIB use the same recruitment system. Their sitemap lists every open job."""
+    links = [html.unescape(u) for u in re.findall(r"<loc>([^<]+/job/[^<]+)</loc>", fetch(f"https://{host}/sitemap.xml"))]
+    check(links)
+    names = {u: urllib.parse.unquote(u.split("/")[-3]).replace("-", " ") for u in links}
+    for u, page in details([u for u in links if not skip(names[u])]):
+        title = html.unescape((re.search(r'og:title" content="([^"]*)"', page) or ["", names[u]])[1])
+        text = plain(page[page.find('class="jobdescription"'):] if 'class="jobdescription"' in page else page)
+        last = re.search(r"(?i)application deadline[^;]*?:\s*(\d{1,2} \w+ \d{4})", text)
+        yield dict(key=f"{prefix}-" + u.rstrip("/").rsplit("/", 1)[1], title=title.replace("[", "").replace("]", ":"), org=org, url=u, text=text[:14000],
+                   place=(re.search(r"Location: ([^;]+?) ;", text) or ["", "Beijing, China" if org == "AIIB" else ""])[1], closes=when(last[1], timezone.utc) if last else None,
+                   everyone=org == "AIIB" or bool(re.search(r"\bP\.?-?[12]\b", title)) or None, via=f"{org} careers")
 
 
 def phds():

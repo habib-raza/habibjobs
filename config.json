@@ -12,7 +12,7 @@
     "Green finance": ["green finance", "green bond", "green investment", "green taxonomy"],
     "Blended finance": ["blended finance", "blended capital", "concessional finance"],
     "Sustainable finance": ["sustainable finance", "sustainable investment", "sustainability-linked"],
-    "Development finance": ["development finance", "development bank", "financing for development"],
+    "Development finance": ["development finance", "development bank", "financing for development", "multilateral development"],
     "Renewable energy projects": ["renewable energy", "project finance", "solar", "clean energy"],
     "Impact investment": ["impact invest", "impact finance", "social enterprise"],
     "Climate policy": ["climate policy", "climate change", "climate action", "nationally determined", "ndc", "paris agreement", "article 6", "carbon market", "carbon pricing"],
@@ -21,7 +21,7 @@
     "Energy transition and policy": ["energy transition", "energy policy", "just transition", "decarboni"],
     "Climate risk and ESG": ["climate risk", "esg", "sustainability reporting", "safeguards"],
     "Monitoring and evaluation": ["monitoring and evaluation", "monitoring, evaluation", "m&e", "merl", "impact evaluation", "results framework"],
-    "Development projects": ["project management", "project officer", "project coordinat", "project implementation", "project development", "project support"],
+    "Development projects": ["project management", "project officer", "project coordinat", "project implementation", "project development", "project support", "grant management", "grants management", "management of grants"],
     "UN and multilateral programmes": ["programme management", "program management", "programme officer", "program officer", "programme associate", "program associate", "programme analyst"],
     "Public financial management": ["public financial management", "public finance", "fiscal policy", "public expenditure"],
     "Public policy research": ["public policy", "policy research", "policy analysis", "policy analyst", "think tank", "governance reform"],
@@ -29,9 +29,9 @@
     "Disaster risk and climate resilience": ["disaster risk", "climate resilience", "climate adaptation", "adaptation plan", "resilience"],
     "Social protection and pensions": ["social protection", "social policy", "social security", "pension", "cash transfer", "poverty reduction"]
   },
-  "other_professions": ["legal", "lawyer", "counsel", "interpreter", "translator", "language", "graphic", "designer", "video", "photographer", "web", "data engineer", "cloud", "cyber", "network", "medical", "health", "nutrition", "pharmacist", "pharmacy", "midwife", "physician", "psychosocial", "mental", "protection officer", "caseworker", "teacher", "architect", "carpenter", "mechanic", "electrician", "technician", "security", "police", "military", "aviation", "library", "archivist", "recruitment", "human resource", "people and culture", "communications", "communication", "public information", "social media", "journalist", "education", "sports", "child minder", "laboratory", "sales", "marketing", "fundraising", "refugee status", "resettlement"],
+  "other_professions": ["legal", "lawyer", "counsel", "interpreter", "translator", "language", "graphic", "designer", "video", "photographer", "web", "data engineer", "digital program", "digitalization", "cloud", "cyber", "network", "medical", "health", "nutrition", "pharmacist", "pharmacy", "midwife", "physician", "psychosocial", "mental", "protection officer", "caseworker", "teacher", "architect", "carpenter", "mechanic", "electrician", "technician", "security", "police", "military", "aviation", "library", "archivist", "recruitment", "human resource", "people and culture", "communications", "communication", "public information", "social media", "journalist", "education", "sports", "child minder", "laboratory", "sales", "marketing", "fundraising", "refugee status", "resettlement"],
   "govt_skip_titles": ["driver", "naib qasid", "clerk", "ldc", "udc", "steno", "stenotypist", "stenographer", "typist", "operator", "mali", "gardener", "sanitary", "sweeper", "helper", "cook", "guard", "chowkidar", "watchman", "constable", "sepoy", "soldier", "sailor", "airman", "lineman", "technician", "technologist", "electrician", "mechanic", "foreman", "beldar", "dispenser", "nurse", "doctor", "medical officer", "dentist", "surgeon", "consultant physician", "engineer", "sub engineer", "architect", "draftsman", "surveyor", "professor", "profoessor", "imam", "khateeb", "office boy", "dispatch rider", "peon", "attendant", "aya", "lady health", "vaccinator", "security", "firefighter", "patwari", "welder", "plumber", "fitter", "tailor", "librarian", "software", "developer", "programmer", "network", "cyber", "director general", "chief", "member", "head of", "general manager", "sector lead", "advisor"],
   "my_degrees": "\\bbba\\b|bachelors? (?:of |in )?business administration|\\bbs business administration|associate degree in business administration|master of public policy|\\bmpp\\b|public policy|any (?:discipline|subject|field)|graduation in any",
-  "my_degree_fields": "business administration|management sciences|\\bcommerce, business|\\bbusiness, |finance|\\bbusiness management|social sciences",
+  "my_degree_fields": "business administration|management sciences|\\bcommerce, business|\\bbusiness, |finance|\\bbusiness management|social sciences?",
   "domicile_ok": "khyber|\\bkpk?\\b|all (?:over )?pakistan|open merit|any (?:province|domicile)|all provinces|merit|nationwide"
 }

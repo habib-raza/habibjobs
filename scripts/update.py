@@ -18,10 +18,13 @@ def years_needed(text):
     """Years of experience asked for from someone with a master's, or None if the text does not say."""
     words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
     t = re.sub(r"\b(" + "|".join(words) + r")\b", lambda m: str(words[m[1]]), text.lower())
+    t = re.sub(r"(\d) \(for [^)]*\)", r"\1", t)  # "3-5 (for Associate) or 5-6 (for Officer) years"
     found, masters = [], []
     for m in re.finditer(r"(\d{1,2})\s*(?:\(\d+\)\s*)?(?:\+|-\s*\d+|–\s*\d+|to \d+|or more)?\s*(?:\+\s*)?years?\b", t):
         n, after, before = int(m[1]), t[m.end():m.end() + 90], t[max(0, m.start() - 280):m.start()]
         near = re.split(r"[;•]|\.\s", after)[0]
+        if re.search(r"(?:up to|max(?:imum)?(?: of)?|at most|no more than) $", t[:m.start()]):
+            n = 0  # "a master's plus maximum 2 years of experience" is a limit, not a demand
         if not 0 <= n <= 15 or re.match(r"\s*(of age|old)\b", after) or not ("experience" in near or "experience" in before[-40:]):
             continue
         degrees = re.findall(r"master|advanced (?:university )?degree|bachelor|first[- ]level|university degree", re.split(r"[;•]|\.\s", before)[-1])
@@ -157,8 +160,13 @@ def score(title, text, years, sec, topics, fits=()):
 
 def skip(title, govt=False):
     """Support, senior and unrelated posts, judged by the title alone."""
+    title = re.sub("social security|education cannot wait", "", title.lower())  # not a security or education job
     lists = ("govt_skip_titles",) if govt else ("skip_titles", "technical_finance_titles", "other_professions")
-    return next((k for k in lists if any(re.search(rf"\b{re.escape(w)}s?\b", title.lower()) for w in CFG[k])), None)
+    return next((k for k in lists if any(re.search(rf"\b{re.escape(w)}s?\b", title) for w in CFG[k])), None)
+
+
+def govt_skip(title):
+    return skip(title, True)
 
 
 WORDS = {"technical_finance_titles": "technical finance", "skip_titles": "senior or support post", "other_professions": "another profession", "govt_skip_titles": "not a graduate post"}
@@ -175,6 +183,8 @@ def reason_out(j, sec, years, topics):
         return f"asks for {years} years"
     if years is None and sec == "intl" and re.search(r"\b(senior|expert|lead)\b", j["title"].lower()):
         return "senior or support post"
+    if j.get("notice"):
+        return None
     if sec == "govt":  # any subject is fine here, as long as the degree and the province fit
         if other_province(j):
             return "reserved for " + other_province(j)
@@ -228,28 +238,37 @@ def listing(j):
         s[3] = s[3] if topics else min(s[3], 4)
         named = list(dict.fromkeys(f.upper() if len(f) < 5 else f for f in (x.strip(" ,").replace("commerce, ", "") for x in fits)))[:3]
         why = f"Accepts your degree ({', '.join(named)}). {why}".strip()
+        if j.get("notice"):
+            why, gap = "New advert on the official site.", "The daily search cannot read these posts. Open the advert to check the degree, experience, age limit and deadline."
         age = j.get("age") or (re.search(r"(?i)(?:maximum age|age limit|max(?:imum)?\.? age)[^.]{0,70}?(\d{2})", text) or [None, None])[1]
         extra = [f"Age limit: {age}{'' if 'year' in str(age) else ' years'}." if age else "",
                  "Check the domicile rules." if re.search(r"(?i)\b(punjab|sindh|balochistan)\b", j["org"]) else ""]
-        gap = " ".join([gap] + [x for x in extra if x])
+        gap = " ".join([gap] + [x for x in [*extra, j.get("note")] if x])
     if sec == "phd":
         gap = "Check the fees and funding for international students, and the entry grades."
     if j.get("sec") == "intern" and j.get("via") in ("UN Careers", "UNDP"):
         gap = "You must be enrolled, or have graduated within the last year. Check the exact rule in the listing."
+    limit = re.search(r"(?i)master[^;•]{0,300}?(?:maximum|up to|at most|no more than) (?:of )?(1|2|one|two) years?[^;•.]{0,30}experience", text)
+    if limit and sec != "govt":
+        gap = f"{gap} Only for people with up to {limit[1].lower()} years of experience after a master's, so check that you are not over the limit.".replace("No experience needed. ", "")
+    if not j["closes"] and not j.get("notice"):
+        gap += " No deadline is given, so apply early."
     low = (min(40, sum(s)) if cap else sum(s)) < CFG["minimum_score"]
     if low and sec != "govt" and not interests(j["title"], ""):
         return None, "low score"
     if sec == "govt":
         cap = False
     return dict(sec=sec, title=j["title"][:140], org=j["org"][:120], place=j["place"][:90], url=j["url"], closes=j["closes"].isoformat() if j["closes"] else None,
-                s=s, cap=cap, pay=j.get("pay", ""), why=why, gap=gap, via=j.get("via", ""), seen=False, src="auto", added=TODAY), None
+                s=None if j.get("notice") else s, cap=cap, pay=j.get("pay", ""), why=why, gap=gap, via=j.get("via", ""), seen=False, src="auto", added=TODAY), None
 
 
 SOURCES = [  # official sites first, so that they win when the same job is found twice
     ("GGGI", "gh", sources.gggi), ("UN Careers", "un", sources.un_careers), ("IOM", "iom", lambda: sources.iom(skip)), ("UNDP", "undp", lambda: sources.undp(skip)),
-    ("National Jobs Portal", "njp", lambda: sources.njp(lambda t: skip(t, True))), ("ReliefWeb", "rw", sources.reliefweb), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
+    ("UNICEF", "unicef", lambda: sources.unicef(skip)), ("UNOPS", "unops", lambda: sources.unops(skip)), ("ILO", "ilo", lambda: sources.successfactors("jobs.ilo.org", "ILO", "ilo", skip)),
+    ("AIIB", "aiib", lambda: sources.successfactors("jobs.aiib.org", "AIIB", "aiib", skip)), ("National Jobs Portal", "njp", lambda: sources.njp(govt_skip)), ("FPSC", "fpsc", lambda: sources.fpsc(govt_skip)),
+    ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("FIA", "fia", sources.fia), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
     ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
-COMPLETE = {"gh", "un", "iom", "undp", "njp"}  # these list every open job, so one that disappears was withdrawn
+COMPLETE = {"gh", "un", "iom", "undp", "njp", "unicef", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn
 
 
 def same(d):
@@ -258,10 +277,12 @@ def same(d):
     return re.sub(r"[^a-z0-9]+", " ", title).strip()
 
 
-def twin(d, jobs):
+def twin(key, d, jobs):
     """The key of a listing that is already on the site for this job, if there is one."""
-    day = (d["closes"] or "")[:10]
+    day, prefix = (d["closes"] or "")[:10], key.split("-")[0]
     for k, o in jobs.items():
+        if k == key or o.get("out") or (prefix in ("fpsc", "kppsc") and k.startswith(prefix + "-")):  # one advert holds many posts with the same title
+            continue
         if o["url"].split("?")[0] == d["url"].split("?")[0] and re.search(r"\d{4,}|jobs/\w{20,}", d["url"]):
             return k
         if same(o) == same(d) and (d["org"][:6].lower() == o["org"][:6].lower() or (o["closes"] or "")[:10] == day):
@@ -292,7 +313,7 @@ def main():
                 if key in jobs and jobs[key].get("src") == "auto":
                     jobs[key] = {**d, "added": jobs[key]["added"]}
                     continue
-                other = twin(d, {k: v for k, v in jobs.items() if k != key})
+                other = twin(key, d, jobs)
                 if other:  # already here from another site or added by hand
                     mine = jobs[other]
                     if mine.get("src") != "auto" and prefix in COMPLETE:  # keep the hand-made score, use the official deadline

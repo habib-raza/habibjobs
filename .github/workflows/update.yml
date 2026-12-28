@@ -21,6 +21,9 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Install the tools that read PDF and picture adverts
+        if: github.event_name != 'push'
+        run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr
       - name: Find new jobs
         if: github.event_name != 'push'
         run: python3 scripts/update.py

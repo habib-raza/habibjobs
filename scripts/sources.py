@@ -219,10 +219,11 @@ def ilmkidunya(skip):
         body = page.split("last application date of", 1)[-1][:25000]
         heading = plain((re.search(r"(?s)<h[12][^>]*>(.*?)</h[12]>", body) or ["", ""])[1]).strip(" ;")
         name = tidy(", ".join(posts[:3] or [post]).upper())
+        name = name.replace("Assustabt", "Assistant").replace("Profoessor", "Professor")
         if len(posts) < 2 and post.lower().split()[0] in heading.lower() and len(heading) < 120:  # the heading often has the full job title
             name = re.split(r" [–—-] ", heading)[-1]
-        public = info("Job Type").lower() == "government" or re.search(r"(?i)\bgovernment|public sector|ministry|commission|authority|department|national (bank|univ)|bank of (khyber|punjab)|police|board of|federal", org)
-        yield dict(key=key, sec="govt" if public else "local", title=name, org=org, place=info("Location") or "Pakistan", url=u,
+        public = "private" not in org.lower() and (info("Job Type").lower() == "government" or re.search(r"(?i)\bgovernment|public sector|ministry|commission|authority|department|national (bank|univ)|bank of (khyber|punjab)|police|board of|federal", org))
+        yield dict(key=key, sec="govt" if public else "local", title=name, org=org, place=re.sub("^Others?$", "", info("Location")) or "Pakistan", url=u,
                    closes=when(info("Last Date to Apply")), text=" ; ".join([heading] + [c[3] for c in table if len(c) > 3] + [plain(body)])[:9000],
                    several=len(posts) > 1, via="Ilmkidunya (newspaper advert)")
 

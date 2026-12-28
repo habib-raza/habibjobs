@@ -100,8 +100,12 @@ def looks_wrong(j):
     text = f"{j['title']} {j['text']}".lower()
     if not j["url"].startswith("https://") or not j["title"].strip():
         return "no proper link"
-    if any(re.search(p, text) for p in SCAM):
-        return "asks for money or looks like a scam"
+    if re.search(r"(?i)^(?:a |an |the )?(?:reputed |leading |private |multinational )*(?:private )?(?:company|organi[sz]ation|firm|limited)$", j["org"].strip()):
+        return "the employer is not named"
+    signs = SCAM if j.get("sec") != "govt" else [p for p in SCAM if not p.endswith("fee")]  # test agencies charge a real fee
+    sign = next((m[0] for p in signs for m in [re.search(p, text)] if m), None)
+    if sign:
+        return f"looks like a scam ({sign})"
     if j["closes"] and j["closes"] > NOW + timedelta(days=400):
         return "deadline looks wrong"
     if j.get("via", "").startswith(("Ilmkidunya", "BrightSpyre")) and not j["closes"]:
@@ -116,6 +120,8 @@ def degree_fit(j):
         return bool(fits), fits
     t = j["text"].lower()
     named = [m[0] for m in re.finditer(CFG["my_degrees"] + "|" + CFG["my_degree_fields"], t)]
+    if re.search(r"(?i)lecturer|teacher", j["title"]) and not re.search(r"business administration|public policy|management sciences|\bbba\b", t):
+        return False, []
     level = re.search(r"bachelor|master|graduat|16[- ]years?|sixteen years|\bbs\b|\bbba\b|\bmba\b|\bm\.?a\b|degree|14[- ]years?", t)
     return bool(level and named), named
 
@@ -179,7 +185,7 @@ def reason_out(j, sec, years, topics):
         return "not one of your interests"
     if sec == "phd":
         t = j["text"].lower()
-        if not any(w in t for w in ("economic", "public policy", "social science", "development studies", "finance", "governance")):
+        if sum(t.count(w) for w in ("economi", "public policy", "social science", "development studies", "finance", "policy")) < 5:
             return "another subject"
         if re.search(r"(?:uk|home)[^.;]{0,30}(?:students|applicants|candidates|fee[- ]status)? only|only (?:open|available) to (?:uk|home)|open to (?:uk|home) (?:students|applicants)(?! and)", t):
             return "UK students only"
@@ -190,6 +196,8 @@ def reason_out(j, sec, years, topics):
         return "not one of your interests"
     if sec == "local" or j.get("sec") == "local" or in_pakistan(j["place"]):
         return None
+    if sec == "intl" and years is None and "consultan" in j["text"].lower():
+        return "consultancy that does not state the experience"
     everyone = open_to_all(j["title"], j["text"], j["place"], j.get("everyone"))
     if not everyone:
         return "for locals" if everyone is False else "does not say it is open to everyone"
@@ -259,6 +267,8 @@ def twin(d, jobs):
     for k, o in jobs.items():
         if o["url"].split("?")[0] == d["url"].split("?")[0] and re.search(r"\d{4,}|jobs/\w{20,}", d["url"]):
             return k
+        if d["via"].startswith("Ilmkidunya") and o.get("via", "").startswith("National Jobs") and o["org"][:9].lower() == d["org"][:9].lower() and (o["closes"] or "")[:10] == day:
+            return k  # the newspaper copy of adverts that are on the official portal
         if same(o) == same(d) and (d["org"][:6].lower() == o["org"][:6].lower() or (o["closes"] or "")[:10] == day):
             return k
 
@@ -267,14 +277,15 @@ def main():
     jobs = json.loads(JOBS.read_text(encoding="utf-8"))
     added, report, left_out = 0, [], []
     for name, prefix, source in SOURCES:
-        why, live, kept, count = Counter(), set(), 0, 0
+        why, live, kept, count, noted = Counter(), set(), 0, 0, 0
         try:
             for j in source():
                 count += 1
                 d, out = listing(j)
                 if out:
-                    why[re.sub(r"asks for \d+ years", "asks for more experience", re.sub(r"^(needs|reserved for) .*", r"\1 something else", out))] += 1
-                    if out not in ("closed", "for locals", "senior or support post", "not a graduate post", "not one of your interests") and len(left_out) < 250:
+                    why[re.sub(r"asks for \d+ years", "asks for more experience", re.sub(r"^(needs|reserved for|looks like a scam) .*", r"\1", out))] += 1
+                    if out not in ("closed", "for locals", "senior or support post", "not a graduate post", "not one of your interests") and noted < 60:
+                        noted += 1
                         left_out.append(f"{name}: {j['title'][:80]}, {j['place'][:40]}: {out}")
                     continue
                 key = j["key"]

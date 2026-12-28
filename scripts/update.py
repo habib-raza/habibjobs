@@ -70,7 +70,7 @@ def open_to_all(title, text, place, everyone=None):
     """True, False, or None when the listing does not say. Local-only wording always wins.
     everyone is what the grade says: a UN "P" post is hired worldwide, a "G" or "NO" post locally."""
     if everyone is not None:
-        return everyone and not re.search(r"pre-selected by|nationals? only|only (?:open )?to nationals|\blocal consultant|\bnational consultant", f"{title} {text}".lower())
+        return everyone and not re.search(r"pre-selected by|nationals? only|only (?:open )?to nationals|(?:for )?national applicants|local post for|\blocal consultant|\bnational consultant", f"{title} {text}".lower())
     t = f" {title} {text} ".lower()
     if any(re.search(p, t) for p in LOCAL_ONLY):
         return False
@@ -160,8 +160,10 @@ def score(title, text, years, sec, topics, fits=()):
 
 def skip(title, govt=False):
     """Support, senior and unrelated posts, judged by the title alone."""
-    title = re.sub("social security|education cannot wait", "", title.lower())  # not a security or education job
+    title = re.sub("social security|education cannot wait|(?:ongoing|continuous) recruitment", "", title.lower())  # not a security, education or recruitment job
     lists = ("govt_skip_titles",) if govt else ("skip_titles", "technical_finance_titles", "other_professions")
+    if re.search(r"\b(?:programme|program|project|meal|m&e|monitoring|grants?|research|policy) (?:officer|associate|assistant|coordinator|analyst)\b", title):
+        lists = lists[:2]  # a programme officer for education or health is still a programme officer
     return next((k for k in lists if any(re.search(rf"\b{re.escape(w)}s?\b", title) for w in CFG[k])), None)
 
 
@@ -169,6 +171,7 @@ def govt_skip(title):
     return skip(title, True)
 
 
+INTERNATIONAL = {"un", "iom", "undp", "unw", "unicef", "unops", "ilo", "adb", "asi", "uv", "rw"}  # in Pakistan, their jobs are shown for any subject that fits the degrees
 WORDS = {"technical_finance_titles": "technical finance", "skip_titles": "senior or support post", "other_professions": "another profession", "govt_skip_titles": "not a graduate post"}
 
 
@@ -189,7 +192,8 @@ def reason_out(j, sec, years, topics):
         if other_province(j):
             return "reserved for " + other_province(j)
         return None if degree_fit(j)[0] else "your degree is not accepted or not named"
-    if not topics:
+    ours = in_pakistan(j["place"]) and j["key"].split("-")[0] in INTERNATIONAL and has(CFG["degree_words"], j["text"].lower())
+    if not topics and not ours:
         return "not one of your interests"
     if sec == "phd":
         t = j["text"].lower()
@@ -200,7 +204,7 @@ def reason_out(j, sec, years, topics):
         if not re.search(r"fully[- ]funded|stipend|studentship|scholarship|salary", t):
             return "no funding"
         return None
-    if len(topics) == 1 and not interests(j["title"], "") and text_hits(j["text"]) < 6:
+    if len(topics) == 1 and not ours and not interests(j["title"], "") and text_hits(j["text"]) < 6:
         return "not one of your interests"
     if sec == "local" or j.get("sec") == "local" or in_pakistan(j["place"]):
         return None
@@ -249,6 +253,10 @@ def listing(j):
         gap = " ".join([gap] + [x for x in extra if x])
     if sec == "phd":
         gap = "Check the fees and funding for international students, and the entry grades."
+    if sec == "local" and not why:
+        why = "A job in Pakistan with an international organisation, and it accepts a degree close to yours."
+    if j.get("sec") == "intern" and j.get("via") in ("unvacancies.org", "ReliefWeb"):
+        gap = "Internships are usually for students and recent graduates. Check the exact rule in the listing."
     if j.get("sec") == "intern" and j.get("via") in RECENT:
         gap = f"You must be enrolled, or have graduated within the last {RECENT[j['via']]}. Check the exact rule in the listing."
     limit = re.search(r"(?i)master[^;•]{0,300}?(?:maximum|up to|at most|no more than) (?:of )?(1|2|one|two) years?[^;•.]{0,30}experience", text)
@@ -259,7 +267,7 @@ def listing(j):
     if not j["closes"] and not j.get("notice"):
         gap += " No deadline is given, so apply early."
     low = (min(40, sum(s)) if cap else sum(s)) < CFG["minimum_score"]
-    if low and sec != "govt" and not interests(j["title"], ""):
+    if low and sec != "govt" and topics and not interests(j["title"], ""):
         return None, "low score"
     if sec == "govt":
         cap = False
@@ -272,7 +280,9 @@ SOURCES = [  # official sites first, so that they win when the same job is found
     ("UNICEF", "unicef", lambda: sources.unicef(skip)), ("UNOPS", "unops", lambda: sources.unops(skip)), ("ILO", "ilo", lambda: sources.successfactors("jobs.ilo.org", "ILO", "ilo", skip)),
     ("AIIB", "aiib", lambda: sources.successfactors("jobs.aiib.org", "AIIB", "aiib", skip)), ("National Jobs Portal", "njp", lambda: sources.njp(govt_skip)), ("FPSC", "fpsc", lambda: sources.fpsc(govt_skip)),
     ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("FIA", "fia", sources.fia), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
-    ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
+    ("UN Women", "unw", lambda: sources.unwomen(skip)), ("ADB", "adb", lambda: sources.adb(skip)), ("Adam Smith International", "asi", lambda: sources.adamsmith(skip)),
+    ("RSPN, AKRSP and Karandaaz", "org", lambda: sources.local_boards(skip)), ("State Bank of Pakistan", "sbp", lambda: sources.state_bank(govt_skip)), ("PIDE", "pide", lambda: sources.pide(govt_skip)), ("OTS", "ots", lambda: sources.ots(govt_skip)),
+    ("ReliefWeb", "rw", lambda: sources.reliefweb(skip)), ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
 COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn
 
 

@@ -4,7 +4,7 @@
   "title": "Country & Operations Analyst",
   "org": "World Bank Group (IFC)",
   "place": "Islamabad",
-  "url": "https://www.impactpool.org/jobs/1255506",
+  "url": "https://worldbankgroup.csod.com/ux/ats/careersite/1/home/requisition/39970?c=worldbankgroup",
   "closes": "2026-12-30T23:59:00Z",
   "s": [
    26,
@@ -259,8 +259,8 @@
   "sec": "intern",
   "title": "Intern, Adaptation (LEG and National Adaptation Plans)",
   "org": "UNFCCC",
-  "place": "Bonn or remote",
-  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "place": "Bonn, Germany",
+  "url": "https://unfccc.int/secretariat/employment/UserManagement/FileStorage/RCMEJYBLW6KD19Q8AHIUTOXSZ34FN5",
   "closes": "2027-01-03T23:59:00+01:00",
   "s": [
    24,
@@ -268,9 +268,9 @@
    14,
    19
   ],
-  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "pay": "EUR 992 a month while on site in Bonn",
   "why": "Climate adaptation planning.",
-  "gap": "Notice 26/Intern44. Check whether it is on-site.",
+  "gap": "Notice 26/Intern44. You must be enrolled in a degree or have finished one in the last 12 months.",
   "seen": false,
   "added": "2026-12-28"
  },
@@ -278,8 +278,8 @@
   "sec": "intern",
   "title": "Intern, Capacity-building Unit",
   "org": "UNFCCC",
-  "place": "Bonn or remote",
-  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "place": "Remote",
+  "url": "https://unfccc.int/secretariat/employment/UserManagement/FileStorage/0FXOMCY89B217TD45PNALHJGRE3S6K",
   "closes": "2027-01-03T23:59:00+01:00",
   "s": [
    24,
@@ -287,9 +287,9 @@
    13,
    17
   ],
-  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "pay": "Unpaid, because it is remote",
   "why": "Policy and climate support for developing countries.",
-  "gap": "Notice 26/Intern40. Check whether it is on-site.",
+  "gap": "Notice 26/Intern40. You must be enrolled in a degree or have finished one in the last 12 months.",
   "seen": false,
   "added": "2026-12-28"
  },
@@ -308,9 +308,10 @@
   ],
   "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
   "why": "Climate policy research and events.",
-  "gap": "Focused on ocean topics.",
+  "gap": "Only for current students of computer or data science.",
   "seen": false,
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "unfccc-transparency": {
   "sec": "intern",
@@ -327,16 +328,17 @@
   ],
   "pay": "Unpaid, because it is remote",
   "why": "Data and digital tools for climate reporting.",
-  "gap": "Leans towards AI and data science.",
+  "gap": "Needs a computer science or data science degree.",
   "seen": false,
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "unfccc-vulnerability": {
   "sec": "intern",
   "title": "Intern, Adaptation Vulnerability Subdivision",
   "org": "UNFCCC",
-  "place": "Bonn or remote",
-  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "place": "Remote",
+  "url": "https://unfccc.int/secretariat/employment/UserManagement/FileStorage/OTE1CIJ0P2X4UKGRW9N37YVBD6SM8Q",
   "closes": "2027-01-08T23:59:00+01:00",
   "s": [
    21,
@@ -344,9 +346,9 @@
    12,
    16
   ],
-  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "pay": "Unpaid, because it is remote",
   "why": "Work on who climate change affects most.",
-  "gap": "Notice 26/Intern43. Check whether it is on-site.",
+  "gap": "Notice 26/Intern43. You must be enrolled in a degree or have finished one in the last 12 months.",
   "seen": false,
   "added": "2026-12-28"
  },
@@ -354,8 +356,8 @@
   "sec": "intern",
   "title": "Intern, Stakeholder Engagement",
   "org": "UNFCCC",
-  "place": "Bonn or remote",
-  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "place": "Remote",
+  "url": "https://unfccc.int/secretariat/employment/UserManagement/FileStorage/K3MOET4W5CZ92IP67HAV80XFLBJQUY",
   "closes": "2027-01-10T23:59:00+01:00",
   "s": [
    20,
@@ -363,9 +365,9 @@
    12,
    13
   ],
-  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "pay": "Unpaid, because it is remote",
   "why": "Events, outreach and report writing.",
-  "gap": "Notice 26/Intern37. Check whether it is on-site.",
+  "gap": "Notice 26/Intern37. You must be enrolled in a degree or have finished one in the last 12 months.",
   "seen": false,
   "added": "2026-12-28"
  },
@@ -1885,5 +1887,43 @@
   "seen": false,
   "src": "auto",
   "added": "2026-12-29"
+ },
+ "mh-comms-doc": {
+  "sec": "local",
+  "org": "Muslim Hands",
+  "place": "Wazirabad, Punjab",
+  "url": "https://jobs.muslimhands.net.pk/",
+  "closes": "2026-12-31T23:59:00+05:00",
+  "title": "Communication, Documentation and Reporting Assistant",
+  "s": [
+   25,
+   27,
+   14,
+   9
+  ],
+  "pay": "PKR 37,000 to 40,000 a month, yearly contract",
+  "why": "Accepts a management or finance degree. The work is progress reports, data checks and official letters for a school programme.",
+  "gap": "Asks for 2 years of experience, preferably in development. The pay is low.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "mh-finance-admin": {
+  "sec": "local",
+  "org": "Muslim Hands",
+  "place": "Wazirabad, Punjab",
+  "url": "https://jobs.muslimhands.net.pk/",
+  "closes": "2026-12-31T23:59:00+05:00",
+  "title": "Finance and Admin Assistant",
+  "s": [
+   26,
+   27,
+   10,
+   7
+  ],
+  "pay": "Yearly contract",
+  "why": "Accepts a business administration or finance degree. The work is budgets, reports and records for a school programme.",
+  "gap": "Asks for 1 to 2 years in finance and admin work, and includes some bookkeeping.",
+  "seen": true,
+  "added": "2026-12-28"
  }
 }

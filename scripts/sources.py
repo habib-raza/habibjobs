@@ -559,21 +559,6 @@ def adamsmith(skip):
                        closes=when((d.get("close_at") or "")[:10], timezone.utc), text=plain(f"{d.get('description')} ; {d.get('requirements')}"), via="Adam Smith International careers")
 
 
-def adb(skip):
-    """Asian Development Bank: international posts, which are open to people from member countries such as Pakistan, and posts in Pakistan."""
-    page, urls = fetch("https://www.adb.org/work-with-us/careers/current-opportunities"), {}
-    rows = re.findall(r'(?s)<a href="(https://www\.adb\.org/careers/\d+)">(.*?)</a>(.*?)</tr>', page)
-    check(rows)
-    for u, title, rest in rows:
-        cells = [plain(c).strip(" ;") for c in re.findall(r"(?s)<td[^>]*>(.*?)</td>", rest)]
-        if not skip(plain(title)) and (cells[0][:1] in "TI" and not cells[0].startswith("TL") or in_pakistan(cells[2])):
-            urls[u] = (plain(title).split(" / ")[0].strip(), cells)
-    for u, text in details(list(urls), "Position Grade"):
-        title, cells = urls[u]
-        yield dict(key="adb-" + u.rsplit("/", 1)[1], title=title, org="Asian Development Bank", place=cells[2].replace("Asian Development Bank Headquarters", "Manila, Philippines"), url=u, closes=when(cells[4]),
-                   text=plain(text).split("Position Grade", 1)[1][:14000], everyone=not in_pakistan(cells[2]), via="ADB careers")
-
-
 def local_boards(skip):
     """Development organisations in Pakistan that list jobs on a plain page of their own site."""
     page = fetch("https://rspn.org/opportunity/")

@@ -146,11 +146,6 @@
    }
   },
   {
-   "name": "ADB",
-   "ok": false,
-   "note": "HTTPError: HTTP Error 403: Forbidden"
-  },
-  {
    "name": "Adam Smith International",
    "ok": true,
    "note": "5 read, 0 matching",

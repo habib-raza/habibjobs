@@ -171,7 +171,7 @@ def govt_skip(title):
     return skip(title, True)
 
 
-INTERNATIONAL = {"un", "iom", "undp", "unw", "unicef", "unops", "ilo", "adb", "asi", "uv", "rw"}  # in Pakistan, their jobs are shown for any subject that fits the degrees
+INTERNATIONAL = {"un", "iom", "undp", "unw", "unicef", "unops", "ilo", "asi", "uv", "rw"}  # in Pakistan, their jobs are shown for any subject that fits the degrees
 WORDS = {"technical_finance_titles": "technical finance", "skip_titles": "senior or support post", "other_professions": "another profession", "govt_skip_titles": "not a graduate post"}
 
 
@@ -280,7 +280,7 @@ SOURCES = [  # official sites first, so that they win when the same job is found
     ("UNICEF", "unicef", lambda: sources.unicef(skip)), ("UNOPS", "unops", lambda: sources.unops(skip)), ("ILO", "ilo", lambda: sources.successfactors("jobs.ilo.org", "ILO", "ilo", skip)),
     ("AIIB", "aiib", lambda: sources.successfactors("jobs.aiib.org", "AIIB", "aiib", skip)), ("National Jobs Portal", "njp", lambda: sources.njp(govt_skip)), ("FPSC", "fpsc", lambda: sources.fpsc(govt_skip)),
     ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("FIA", "fia", sources.fia), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
-    ("UN Women", "unw", lambda: sources.unwomen(skip)), ("ADB", "adb", lambda: sources.adb(skip)), ("Adam Smith International", "asi", lambda: sources.adamsmith(skip)),
+    ("UN Women", "unw", lambda: sources.unwomen(skip)), ("Adam Smith International", "asi", lambda: sources.adamsmith(skip)),
     ("RSPN, AKRSP and Karandaaz", "org", lambda: sources.local_boards(skip)), ("State Bank of Pakistan", "sbp", lambda: sources.state_bank(govt_skip)), ("PIDE", "pide", lambda: sources.pide(govt_skip)), ("OTS", "ots", lambda: sources.ots(govt_skip)),
     ("ReliefWeb", "rw", lambda: sources.reliefweb(skip)), ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
 COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn

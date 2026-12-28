@@ -1,10 +1,38 @@
 {
-  "greenhouse_boards": [{"token": "globalgreengrowthinstitute", "org": "GGGI"}],
+  "greenhouse_boards": [
+    {
+      "token": "globalgreengrowthinstitute",
+      "org": "GGGI"
+    }
+  ],
   "minimum_score": 45,
-  "max_years": 4,
-  "skip_titles": ["director", "head of", "chief", "principal", "senior manager", "country representative", "driver", "messenger", "engineer", "nurse", "surgeon", "doctor", "security guard"],
+  "max_years": 2.5,
+  "skip_titles": ["director", "head of", "chief", "principal", "senior manager", "country representative", "driver", "messenger", "engineer", "nurse", "surgeon", "doctor", "security guard", "procurement", "human resources", "hr officer", "ict", "software", "developer", "administrative", "administration assistant", "logistics", "receptionist", "interpreter", "translator", "team lead"],
   "degree_words": ["public policy", "economics", "finance", "business administration", "public administration", "environmental", "development studies", "sustainable development", "social science", "international development"],
   "skill_words": ["stata", " r ", "python", "excel", "econometric", "impact evaluation", "monitoring and evaluation", "m&e", "data analysis", "quantitative", "financial model", "gis", "survey", "research", "report writing", "budget", "donor report", "policy analysis"],
   "focus_words": ["climate", "green finance", "climate finance", "sustainable finance", "carbon", "adaptation", "mitigation", "environment", "renewable", "development finance", "public policy", "sustainab", "ndc", "poverty"],
-  "other_languages": ["french", "spanish", "arabic", "portuguese", "russian", "chinese", "bahasa", "vietnamese", "khmer", "lao"]
+  "other_languages": ["french", "spanish", "arabic", "portuguese", "russian", "chinese", "bahasa", "vietnamese", "khmer", "lao"],
+  "technical_finance_titles": ["accountant", "accounting", "auditor", "audit", "actuary", "actuarial", "treasury", "tax", "taxation", "credit analyst", "credit officer", "portfolio manager", "fund manager", "asset and liability", "financial controller", "underwriter", "valuation", "trader", "investment officer", "investment manager", "investments manager", "investment banker", "corporate finance", "quantitative analyst", "financial risk", "cashflow"],
+  "interests": {
+    "Climate finance": ["climate finance", "climate investment", "green climate fund", "climate fund"],
+    "Green finance": ["green finance", "green bond", "green investment", "green taxonomy"],
+    "Blended finance": ["blended finance", "blended capital", "concessional finance"],
+    "Sustainable finance": ["sustainable finance", "sustainable investment", "sustainability-linked"],
+    "Development finance": ["development finance", "development bank", "financing for development"],
+    "Renewable energy projects": ["renewable energy", "project finance", "solar", "clean energy"],
+    "Impact investment": ["impact invest", "impact finance", "social enterprise"],
+    "Climate policy": ["climate policy", "climate change", "climate action", "nationally determined", "ndc", "paris agreement", "article 6", "carbon market", "carbon pricing"],
+    "Environmental policy": ["environmental policy", "environment policy", "environmental governance", "natural resource", "biodiversity", "circular economy", "environmental affairs"],
+    "Green growth": ["green growth", "green economy", "low-carbon development", "low carbon development"],
+    "Energy transition and policy": ["energy transition", "energy policy", "just transition", "decarboni"],
+    "Climate risk and ESG": ["climate risk", "esg", "sustainability reporting", "safeguards"],
+    "Monitoring and evaluation": ["monitoring and evaluation", "monitoring, evaluation", "m&e", "merl", "impact evaluation", "results framework"],
+    "Development projects": ["project management", "project officer", "project coordinat", "project implementation", "project development", "project support"],
+    "UN and multilateral programmes": ["programme management", "program management", "programme officer", "program officer", "programme associate", "program associate", "programme analyst"],
+    "Public financial management": ["public financial management", "public finance", "fiscal policy", "public expenditure"],
+    "Public policy research": ["public policy", "policy research", "policy analysis", "policy analyst", "think tank", "governance reform"],
+    "Economic research and policy": ["economic research", "economic policy", "economic affairs", "economist", "economic analysis", "macroeconomic", "econometric"],
+    "Disaster risk and climate resilience": ["disaster risk", "climate resilience", "climate adaptation", "adaptation plan", "resilience"],
+    "Social protection and pensions": ["social protection", "social policy", "social security", "pension", "cash transfer", "poverty reduction"]
+  }
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Habib Jobs</title>
+<title>Habib Dashboard</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <style>
@@ -22,6 +22,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 header{background:var(--band);color:#fff;padding-block:clamp(22px,3vw,38px)}
 header h1{font-size:clamp(32px,5vw,46px)}
 .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.tag{margin:8px 0 0;font-size:17px;color:#c3cdec}
 .facts{display:flex;gap:28px}.facts b{display:block;font-size:34px}.facts span{font-size:14px;color:#c3cdec}
 .facts .h b{color:#ff7fab}
 #line{display:grid;grid-template-columns:repeat(57,minmax(0,1fr));align-items:end;height:118px;margin-top:22px;border-bottom:2px solid #5a6da6}
@@ -33,7 +34,7 @@ header h1{font-size:clamp(32px,5vw,46px)}
 .cap{font-size:14px;color:#c3cdec;margin:4px 0 0}.cap i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5c93;margin-inline-end:5px}
 </style>
 <header><div class="w">
- <div class="top"><h1>Habib Jobs</h1>
+ <div class="top"><div><h1>Habib Dashboard</h1><p class="tag">Climate, development and policy opportunities</p></div>
  <div class="facts"><div class="h"><b class="num" id="f7">–</b><span>close within 7 days</span></div><div><b class="num" id="fo">–</b><span>open listings</span></div><div><b class="num" id="fa">–</b><span>applied</span></div></div></div>
  <div id="line" role="img" aria-label="Deadlines over the next eight weeks"></div><div id="tick"></div>
  <p class="cap"><i></i>Fit score of 70 or more. Each dot is one deadline in the next eight weeks.</p>
@@ -45,6 +46,9 @@ nav .w{display:flex;flex-wrap:wrap;gap:2px 6px;padding-block:8px}
 nav a{padding:10px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:500}
 nav a small{font-size:14px;color:var(--dim)}
 nav a[aria-current]{background:var(--on);color:var(--onink)}nav a[aria-current] small{color:inherit}
+.mine{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.mine button{background:none;border:1px solid var(--dim);border-radius:22px;padding:9px 16px;min-height:44px;font-weight:500;cursor:pointer}
+.mine button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d0410);font-weight:700}
 .bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:14px;align-items:center}
 .bar input[type=search]{flex:1 1 200px}
 input:not([type=checkbox]),select,textarea{background:var(--bg);border:1px solid var(--dim);border-radius:6px;padding:9px 11px;min-height:44px;font-size:16px;max-width:100%}
@@ -57,6 +61,7 @@ form label{display:grid;gap:4px;font-size:14px;font-weight:500}form .acts{displa
 </style>
 <nav aria-label="Sections"><div class="w" id="tabs"></div></nav>
 <main class="w">
+ <div class="mine" id="mine" role="group" aria-label="Show by status"></div>
  <div class="bar">
   <input type="search" id="q" placeholder="Search title or organisation" aria-label="Search">
   <select id="sort" aria-label="Sort by"><option value="d">Deadline first</option><option value="s">Best score first</option></select>
@@ -102,6 +107,7 @@ footer{background:var(--soft);margin-top:36px;padding-block:26px}footer h2{font-
 </main>
 <footer><div class="w"><h2>How the score works</h2>
 <p>Degree match is worth 30 points, experience 30, skills 20, and climate or development focus 20. If a clear must-have is missing, the score is held at 40 or below.</p>
+<p>Listings are chosen for climate, green and development finance, policy, economics, project and evaluation work that asks for up to 2.5 years of experience. International jobs are listed only when they are open to people from any country. Technical finance jobs are left out.</p>
 <p>It estimates how well a listing fits the resume. It is not the chance of being selected. Scores marked “about” come from keywords or a quick look, so read the full listing.</p>
 <p id="upd"></p>
 <p>Ticks, notes and listings you add are saved only in this browser. The list updates every morning. To search sooner, <a href="https://github.com/habib-raza/habibjobs/actions/workflows/update.yml">run the update on GitHub</a>, then press Refresh a few minutes later.</p></div></footer>
@@ -117,7 +123,11 @@ const end=j=>j.closes?new Date(j.closes):null,left=j=>{const e=end(j);if(!e)retu
 const shut=j=>{const e=end(j);return !!e&&e<new Date()};
 const mk=id=>marks[id]||{};
 const sec=()=>SEC[location.hash.slice(1)]?location.hash.slice(1):'';
-const hide=j=>shut(j)||mk(j.id).status==='skip';
+const MINE={'':'All listings',interested:'Interested',applying:'Applying',applied:'Applied'};
+let mine='';
+const hide=j=>shut(j)||j.out||mk(j.id).status==='skip';
+const gone=j=>j.out&&!['interested','applying','applied'].includes(mk(j.id).status); // left the list, and you never marked it
+const shown=j=>mine?mk(j.id).status===mine:!gone(j)&&($('all').checked||!hide(j)); // a status view also keeps closed listings
 const fresh=j=>j.src==='auto'&&!mk(j.id).checked&&!shut(j)&&(new Date()-new Date((j.added||'2000-01-01')+'T00:00'))<4*864e5;
 const fmt=(d,o)=>d.toLocaleDateString('en-GB',o);
 function say(t){$('msg').textContent=t||''}
@@ -126,7 +136,8 @@ function head(){
  $('fo').textContent=ready?o.length:'–';$('f7').textContent=ready?o.filter(j=>!j.est&&left(j)!=null&&left(j)<=7).length:'–';$('fa').textContent=ready?jobs.filter(j=>mk(j.id).status==='applied').length:'–';
  $('line').innerHTML=Array.from({length:57},(_,n)=>'<div>'+o.filter(j=>left(j)===n).map(j=>`<i class="${sc(j)>=70?'s':''}" title="${esc(j.title)}"></i>`).join('')+'</div>').join('');
  const t=new Date();$('tick').innerHTML=Array.from({length:57},(_,n)=>n%14||n>50?'<span></span>':`<span>${n?fmt(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n),{day:'numeric',month:'short'}):'Today'}</span>`).join('');
- const c=k=>jobs.filter(j=>(!k||j.sec===k)&&($('all').checked||!hide(j))).length;
+ const c=k=>jobs.filter(j=>(!k||j.sec===k)&&shown(j)).length;
+ for(const b of $('mine').children){const k=b.dataset.m;b.setAttribute('aria-pressed',k===mine);b.textContent=MINE[k]+(k&&ready?' '+jobs.filter(j=>mk(j.id).status===k).length:'')}
  $('tabs').innerHTML=[['','All'],...Object.entries(SEC)].map(([k,n])=>`<a href="#${k||'all'}"${sec()===k?' aria-current="page"':''}>${n} <small>${ready?c(k):''}</small></a>`).join('');
  const u=jobs.map(j=>j.added).filter(Boolean).sort().pop();$('upd').textContent=u?'Newest listing added '+fmt(new Date(u+'T12:00'),{day:'numeric',month:'long',year:'numeric'})+'. Always confirm the deadline on the official page.':'';
 }
@@ -134,6 +145,7 @@ function when(j){const e=end(j),n=left(j);if(!e)return['','Not confirmed','Check
  const day=fmt(e,{day:'numeric',month:'short',year:e.getFullYear()!==new Date().getFullYear()?'numeric':undefined}),tm=e.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  if(j.est)return['','About '+day,'Expected, not announced'];
  if(shut(j))return['','Closed',day];
+ if(j.out)return['','No longer listed',day+', '+tm];
  return[n<=7?'hot':'',n===0?'Today':n===1?'Tomorrow':n+' days left',day+', '+tm]}
 function row(j){const m=mk(j.id),s=sc(j),w=when(j),u=/^https:\/\//.test(j.url||'')?j.url:'';
  return `<article class="item${m.checked||m.status==='skip'||shut(j)?' off':''}" data-id="${esc(j.id)}"><div class="row">
@@ -151,10 +163,10 @@ function draw(){head();
  const a=document.activeElement;if($('list').contains(a)&&/TEXTAREA|SELECT/.test(a.tagName)){again=true;return}again=false;
  if(!ready){$('list').innerHTML='';if(!late)say('Loading your listings…');return}
  const q=$('q').value.trim().toLowerCase(),k=sec(),inf=8e15;
- const L=jobs.filter(j=>(!k||j.sec===k)&&($('all').checked||!hide(j))&&(!q||[j.title,j.org,j.place].join(' ').toLowerCase().includes(q)));
+ const L=jobs.filter(j=>(!k||j.sec===k)&&shown(j)&&(!q||[j.title,j.org,j.place].join(' ').toLowerCase().includes(q)));
  const dl=j=>shut(j)?inf+1:end(j)?+end(j):0;
  L.sort($('sort').value==='s'?(a,b)=>(sc(b)??-1)-(sc(a)??-1)||dl(a)-dl(b):(a,b)=>dl(a)-dl(b)||(sc(b)??-1)-(sc(a)??-1));
- $('list').innerHTML=L.map(row).join('')||`<p style="padding-block:28px">${q?'Nothing matches that search.':jobs.length?'Nothing open in this section right now.':'No listings yet. Use “Add a listing” to start.'}</p>`;}
+ $('list').innerHTML=L.map(row).join('')||`<p style="padding-block:28px">${q?'Nothing matches that search.':mine?`Nothing marked “${MINE[mine]}” here yet. Set a listing’s status to “${MINE[mine]}” and it will show up here.`:jobs.length?'Nothing open in this section right now.':'No listings yet. Use “Add a listing” to start.'}</p>`;}
 function patch(id){head();const e=[...$('list').children].find(x=>x.dataset.id===id),j=jobs.find(x=>x.id===id);if(!e||!j)return;const m=mk(id);
  e.classList.toggle('off',!!m.checked||m.status==='skip'||shut(j));
  for(const c of e.querySelectorAll('[data-k]'))if(c!==document.activeElement){if(c.type==='checkbox')c.checked=!!m.checked;else c.value=m[c.dataset.k]||''}}
@@ -164,7 +176,9 @@ const join=()=>{jobs=[...Object.entries(feed),...Object.entries(own)].map(([id,d
 function put(k,v){try{localStorage.setItem('hj-'+k,JSON.stringify(v));if($('msg').textContent.startsWith('Not saved'))say('')}catch{say('Not saved. This browser is blocking storage for this site.')}}
 function save(path,data){const[c,id]=path.split('/');if(c==='marks')return put('marks',marks);if(data)own[id]=data;else delete own[id];put('own',own);join();draw()}
 $('list').addEventListener('change',e=>{const k=e.target.dataset.k,id=e.target.closest('.item')?.dataset.id;if(!k||!id)return;
- const m={...mk(id),[k]:e.target.type==='checkbox'?e.target.checked:e.target.value};marks[id]=m;patch(id);save('marks/'+id,m)});
+ const m={...mk(id),[k]:e.target.type==='checkbox'?e.target.checked:e.target.value};marks[id]=m;patch(id);save('marks/'+id,m);if(mine&&k==='status')draw()});
+$('mine').innerHTML=Object.keys(MINE).map(k=>`<button type="button" data-m="${k}"></button>`).join('');
+$('mine').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mine=b.dataset.m;draw()}});
 $('list').addEventListener('focusout',()=>setTimeout(()=>{if(again)draw()},0));
 $('list').addEventListener('toggle',e=>{const id=e.target.closest('.item')?.dataset.id;if(id)e.target.open?open.add(id):open.delete(id)},true);
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const id=b.closest('.item').dataset.id,j=jobs.find(x=>x.id===id);

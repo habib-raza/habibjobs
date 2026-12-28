@@ -1,10 +1,10 @@
-# Habib Jobs
+# Habib Dashboard
 
 A board of jobs, internships, PhDs and master's programmes, with deadlines and fit scores.
 
 - `site/` is the website. `site/jobs.json` holds the listings.
 - `scripts/update.py` looks for new jobs every morning and scores them.
-- `config.json` holds the keywords and limits used for scoring. Edit it to change what the board looks for.
+- `config.json` holds the keywords and limits used for scoring. Edit it to change what the board looks for: `interests` lists the topics, `max_years` is the most experience a job may ask for, and `technical_finance_titles` lists jobs to leave out.
 - `.github/workflows/update.yml` runs the update at 7:20 am Pakistan time and publishes the site.
 
 ## Turn it on

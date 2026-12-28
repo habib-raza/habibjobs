@@ -55,7 +55,8 @@
   "gap": "Needs 5 years working with textile and industrial companies.",
   "seen": true,
   "added": "2026-12-28",
-  "cap": true
+  "cap": true,
+  "out": true
  },
  "icmpd-project-officer": {
   "sec": "local",
@@ -75,7 +76,8 @@
   "gap": "Needs 3 years of international project work in migration or a related field.",
   "seen": true,
   "added": "2026-12-28",
-  "cap": true
+  "cap": true,
+  "out": true
  },
  "akf-startup-pm": {
   "sec": "local",
@@ -113,7 +115,8 @@
   "why": "Finance and investments degree.",
   "gap": "A manager post, so it may need more experience.",
   "seen": false,
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "las-merl": {
   "sec": "local",
@@ -151,7 +154,8 @@
   "why": "Climate finance and policy.",
   "gap": "Experience level not checked yet. Read the listing.",
   "seen": false,
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "adb-econ-analyst": {
   "sec": "intl",
@@ -170,7 +174,8 @@
   "why": "Economics and data analysis.",
   "gap": "Check whether this grade is open to people outside the Philippines.",
   "seen": false,
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gcf-internship": {
   "sec": "intern",
@@ -667,7 +672,8 @@
   "gap": "Asks for 3 years of experience. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gh-4010795201": {
   "sec": "intl",
@@ -688,7 +694,8 @@
   "gap": "Experience needed is not clear. Read the listing. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gh-4009967201": {
   "sec": "intl",
@@ -709,7 +716,8 @@
   "gap": "Asks for 4 years of experience. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gh-4010647201": {
   "sec": "intl",
@@ -730,7 +738,8 @@
   "gap": "Experience needed is not clear. Read the listing. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gh-4010844201": {
   "sec": "intl",
@@ -751,7 +760,8 @@
   "gap": "Asks for 3 years of experience. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gh-4010201201": {
   "sec": "intl",
@@ -772,7 +782,8 @@
   "gap": "Asks for 3 years of experience. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gh-4010086201": {
   "sec": "intl",
@@ -793,7 +804,8 @@
   "gap": "Asks for 3 years of experience. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "gh-4010793201": {
   "sec": "intl",
@@ -814,6 +826,64 @@
   "gap": "Asks for 3 years of experience. Check that it is open to people from outside the country.",
   "seen": false,
   "src": "auto",
+  "added": "2026-12-28",
+  "out": true
+ },
+ "iom-common-pipeline": {
+  "sec": "intl",
+  "title": "Project Officer, Common Pipeline (P-2)",
+  "org": "IOM",
+  "place": "Amman, Jordan",
+  "url": "https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24585",
+  "closes": "2027-01-03T23:59:00+01:00",
+  "s": [
+   23,
+   20,
+   15,
+   10
+  ],
+  "pay": "UN international staff scale, P-2",
+  "why": "Open to all nationalities. Asks for 2 years with a master's. Project management, a monitoring and evaluation framework and donor reports.",
+  "gap": "Humanitarian work, not climate. Arabic is an advantage, not required. Internal candidates and some nationalities are considered first.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "iom-project-development": {
+  "sec": "intl",
+  "title": "Project Development and Liaison Officer (P-2)",
+  "org": "IOM",
+  "place": "Beirut, Lebanon",
+  "url": "https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24642",
+  "closes": "2027-01-06T23:59:00+01:00",
+  "s": [
+   23,
+   19,
+   15,
+   10
+  ],
+  "pay": "UN international staff scale, P-2",
+  "why": "Open to all nationalities. Asks for 2 years with a master's. Concept notes, proposals, budgets and donor research.",
+  "gap": "Migration work, not climate. Arabic is an advantage, not required. Internal candidates and some nationalities are considered first. Check travel and safety advice for Lebanon.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "constellations": {
+  "sec": "intern",
+  "title": "Constellations Fellowship 2027 (climate)",
+  "org": "Climate Curve",
+  "place": "Remote, worldwide",
+  "url": "https://opportunitiesforyouth.org/2026/12/22/constellations-fellowship-2027-apply-for-paid-remote-climate-change-fellowships-worldwide-and-earn-a-1000-stipend/",
+  "closes": "2027-01-03T23:59:00-05:00",
+  "s": [
+   22,
+   24,
+   14,
+   17
+  ],
+  "pay": "US$1,000 in total, paid on completion",
+  "why": "Part-time and online for 12 to 14 weeks from 1 February. Open to recent graduates in most countries.",
+  "gap": "Each host sets its own requirements, and some prefer a location. People in sanctioned countries cannot join.",
+  "seen": true,
   "added": "2026-12-28"
  }
 }

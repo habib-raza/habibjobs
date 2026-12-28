@@ -402,11 +402,13 @@ def details(urls, needs, delay=1):
 
 
 def unicef(skip):
-    """UNICEF: international P-1 and P-2 posts, internships and consultancies. Its robots.txt asks for 5 seconds between pages."""
-    links = re.findall(r"<loc>(https://jobs\.unicef\.org/jobs/[^<]+)</loc>", fetch("https://jobs.unicef.org/sitemap.xml"))
+    """UNICEF: international P-1 and P-2 posts and internships. It asks for 5 seconds between pages and stops answering after
+    about six, so only the five newest with a fitting title are opened."""
+    links = re.findall(r"<loc>(https://jobs\.unicef\.org/jobs/[^<]+)</loc>", fetch("https://jobs.unicef.org/sitemap.xml"))  # oldest first
     check(links)
-    urls = [u for u in links if re.search(r"-p-?[12]-|intern-|internship|consultan", u) and not re.search(r"national|locale?-", u.replace("international", "")) and not skip(u.rsplit("/", 1)[1].replace("-", " "))]
-    for u, page in details(urls[:40], "ld+json", 5):
+    urls = [u for u in links if re.search(r"-p-?[12]-|intern-|internship", u) and not re.search(r"national-|locale?-", u.replace("international", "")) and not skip(u.rsplit("/", 1)[1].replace("-", " "))
+            and re.search(r"polic|program|monitor|evaluat|econom|financ|grant|budget|climat|environment|sustainab|social|research|poverty|resilien", u)]
+    for u, page in details(urls[:-6:-1], "ld+json", 5):
         block = re.search(r"(?s)<script[^>]*ld\+json[^>]*>(.*?)</script>", page)
         d = json.loads(block[1])
         text = plain(d.get("description"))
@@ -442,9 +444,9 @@ def successfactors(host, org, prefix, skip):
     links = [html.unescape(u) for u in re.findall(r"<loc>([^<]+/job/[^<]+)</loc>", fetch(f"https://{host}/sitemap.xml"))]
     check(links)
     names = {u: urllib.parse.unquote(u.split("/")[-3]).replace("-", " ") for u in links}
-    for u, page in details([u for u in links if not skip(names[u])], 'class="jobdescription"'):
+    for u, page in details([u for u in links if not skip(names[u])], "joblayouttoken"):
         title = html.unescape((re.search(r'og:title" content="([^"]*)"', page) or ["", names[u]])[1])
-        text = plain(page[page.find('class="jobdescription"'):])
+        text = plain(page)
         last = re.search(r"(?i)application deadline[^;]*?:\s*(\d{1,2} \w+ \d{4})", text)
         yield dict(key=f"{prefix}-" + u.rstrip("/").rsplit("/", 1)[1], title=title.replace("[", "").replace("]", ":"), org=org, url=u, text=text[:14000],
                    place=(re.search(r"Location: ([^;]+?) ;", text) or ["", "Beijing, China" if org == "AIIB" else ""])[1], closes=when(last[1], timezone.utc) if last else None,

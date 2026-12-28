@@ -220,6 +220,9 @@ def section(j):
     return "local" if j.get("sec") == "local" or in_pakistan(j["place"]) else "intl"
 
 
+RECENT = {"UN Careers": "year", "UNDP": "year", "UNICEF careers": "two years", "UNOPS careers": "two years"}  # how recently an intern must have graduated
+
+
 def listing(j):
     """(what goes on the site, None) or (None, why it was left out)."""
     sec, text = section(j), j["text"]
@@ -246,8 +249,8 @@ def listing(j):
         gap = " ".join([gap] + [x for x in [*extra, j.get("note")] if x])
     if sec == "phd":
         gap = "Check the fees and funding for international students, and the entry grades."
-    if j.get("sec") == "intern" and j.get("via") in ("UN Careers", "UNDP"):
-        gap = "You must be enrolled, or have graduated within the last year. Check the exact rule in the listing."
+    if j.get("sec") == "intern" and j.get("via") in RECENT:
+        gap = f"You must be enrolled, or have graduated within the last {RECENT[j['via']]}. Check the exact rule in the listing."
     limit = re.search(r"(?i)master[^;•]{0,300}?(?:maximum|up to|at most|no more than) (?:of )?(1|2|one|two) years?[^;•.]{0,30}experience", text)
     if limit and sec != "govt":
         gap = f"{gap} Only for people with up to {limit[1].lower()} years of experience after a master's, so check that you are not over the limit.".replace("No experience needed. ", "")
@@ -268,7 +271,7 @@ SOURCES = [  # official sites first, so that they win when the same job is found
     ("AIIB", "aiib", lambda: sources.successfactors("jobs.aiib.org", "AIIB", "aiib", skip)), ("National Jobs Portal", "njp", lambda: sources.njp(govt_skip)), ("FPSC", "fpsc", lambda: sources.fpsc(govt_skip)),
     ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("FIA", "fia", sources.fia), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
     ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
-COMPLETE = {"gh", "un", "iom", "undp", "njp", "unicef", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn
+COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn
 
 
 def same(d):

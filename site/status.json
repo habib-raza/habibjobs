@@ -1,6 +1,6 @@
 {
- "at": "2026-12-28T18:35:06+00:00",
- "added": 5,
+ "at": "2026-12-28T18:52:41+00:00",
+ "added": 0,
  "sources": [
   {
    "name": "GGGI",
@@ -53,12 +53,8 @@
   },
   {
    "name": "UNICEF",
-   "ok": true,
-   "note": "6 read, 0 matching",
-   "left_out": {
-    "asks for more experience": 4,
-    "not one of your interests": 2
-   }
+   "ok": false,
+   "note": "RuntimeError: 19 of 25 job pages did not load"
   },
   {
    "name": "UNOPS",
@@ -75,31 +71,20 @@
   },
   {
    "name": "ILO",
-   "ok": true,
-   "note": "23 read, 0 matching",
-   "left_out": {
-    "asks for more experience": 8,
-    "for locals": 8,
-    "not one of your interests": 5,
-    "senior or support post": 1,
-    "consultancy that does not state the experience": 1
-   }
+   "ok": false,
+   "note": "RuntimeError: 23 of 23 job pages did not load"
   },
   {
    "name": "AIIB",
-   "ok": true,
-   "note": "7 read, 1 matching",
-   "left_out": {
-    "asks for more experience": 4,
-    "not one of your interests": 2
-   }
+   "ok": false,
+   "note": "RuntimeError: 7 of 7 job pages did not load"
   },
   {
    "name": "National Jobs Portal",
    "ok": true,
-   "note": "20 read, 4 matching",
+   "note": "19 read, 4 matching",
    "left_out": {
-    "asks for more experience": 13,
+    "asks for more experience": 12,
     "your degree is not accepted or not named": 3
    }
   },
@@ -130,10 +115,10 @@
   {
    "name": "BrightSpyre",
    "ok": true,
-   "note": "59 read, 4 matching",
+   "note": "56 read, 4 matching",
    "left_out": {
-    "not one of your interests": 29,
-    "asks for more experience": 26
+    "asks for more experience": 27,
+    "not one of your interests": 25
    }
   },
   {
@@ -185,41 +170,41 @@
   "GGGI: Senior Green Housing Officer, Caribbean: asks for 7 years",
   "GGGI: Senior Program Associate, Transport and Energy, Philippines: asks for 3 years",
   "GGGI: Transparency and MRV Officer, Dominican Republic: asks for 6 years",
+  "UN Careers: Intern - Communications and Multimedia, Islamabad, Cairo: another profession",
   "UN Careers: Editorial Assistant (Bilingual Cross Checking and Comparison), Beirut: asks for 8 years",
+  "UN Careers: Receiving and Inspection Assistant, G5, Port-Au-Prince: asks for 5 years",
   "UN Careers: Business Intelligence and Data Analytics Assistant, Nairobi: asks for 5 years",
-  "UN Careers: Inequality Expert and Speaker, Beirut: asks for 10 years",
-  "UN Careers: Receiving and Inspection Assistant, G4, Port-Au-Prince: asks for 3 years",
   "UN Careers: Political Affairs Officer, P3, New York: asks for 5 years",
+  "UN Careers: Finance Assistant, G6, Addis Ababa: asks for 7 years",
+  "UN Careers: Receiving and Inspection Assistant, G4, Port-Au-Prince: asks for 3 years",
+  "UN Careers: Senior Economic Affairs Officer, P5, Bangkok: asks for 10 years",
+  "UN Careers: Communication Consultant, Vienna: another profession",
   "UN Careers: Property Disposal Assistant, G5, Port-Au-Prince: asks for 5 years",
+  "UN Careers: Programme Management Assistant, G6, Nairobi: asks for 7 years",
+  "UN Careers: Political Affairs Officer, P3, New York: asks for 5 years",
+  "UN Careers: Inequality Expert and Speaker, Beirut: asks for 10 years",
+  "UN Careers: Automotive Mechanic - For Internal and External Candidates, 07, Amman: another profession",
+  "UN Careers: Intern - Legal Affairs, Pristina: another profession",
+  "UN Careers: Senior Housing Rights and Community Expert, Montreal: asks for 5 years",
   "UN Careers: Consultant - Implementation of CITES in Guinea, Geneva: asks for 7 years",
   "UN Careers: Programme Management Officer (Disability Inclusion), P3, New York: asks for 5 years",
-  "UN Careers: Political Affairs Officer, P3, New York: asks for 5 years",
-  "UN Careers: Intern - Legal Affairs, Pristina: another profession",
-  "UN Careers: Intern - Communications and Multimedia, Islamabad, Cairo: another profession",
-  "UN Careers: Senior Housing Rights and Community Expert, Montreal: asks for 5 years",
-  "UN Careers: Programme Management Assistant, G6, Nairobi: asks for 7 years",
-  "UN Careers: Communication Consultant, Vienna: another profession",
-  "UN Careers: Senior Economic Affairs Officer, P5, Bangkok: asks for 10 years",
-  "UN Careers: Finance Assistant, G6, Addis Ababa: asks for 7 years",
-  "UN Careers: Automotive Mechanic - For Internal and External Candidates, 07, Amman: another profession",
-  "UN Careers: Receiving and Inspection Assistant, G5, Port-Au-Prince: asks for 5 years",
   "UN Careers: Property Management Assistant, G5, Goma: asks for 5 years",
   "UN Careers: Claims Assistant, G5, Kinshasa: asks for 5 years",
   "UN Careers: National Consultancy for the Implementation of the Citizen Data Framework in Col, New York: asks for 5 years",
   "UN Careers: Associate Communications Officer, P2, Bangkok: another profession",
-  "UN Careers: Economic Affairs Officer, P4, New York: asks for 7 years",
+  "UN Careers: Programme Management Assistant, G5, Lome: asks for 5 years",
   "UN Careers: Associate Protection Officer - Legal Protection Local Consultant, Amman: another profession",
-  "UN Careers: Urban Health National Consultant, Cairo: another profession",
-  "UN Careers: Senior Benefits Assistant (2 Positions), G7, New York: asks for 10 years",
+  "UN Careers: Demography and Social Statistics Consultancy, Addis Ababa: asks for 10 years",
   "UN Careers: HR Intern - Talent Development, Communication and Outreach, New York: another profession",
   "UN Careers: Civil Affairs Officer, P3, Wau: asks for 5 years",
   "UN Careers: Human Rights Officer (TJO), P3, Geneva: asks for 5 years",
-  "UN Careers: Demography and Social Statistics Consultancy, Addis Ababa: asks for 10 years",
-  "UN Careers: Human Rights Officer (TJO), P3, Geneva: asks for 5 years",
-  "UN Careers: Programme Management Assistant, G5, Lome: asks for 5 years",
-  "UN Careers: Social Affairs Intern, Santiago: needs Spanish",
-  "UN Careers: Communications Consultant – Publication Marketing and Digital Outreach, Geneva: another profession",
   "UN Careers: Carpenter, G4, Brindisi: another profession",
+  "UN Careers: Senior Benefits Assistant (2 Positions), G7, New York: asks for 10 years",
+  "UN Careers: Urban Health National Consultant, Cairo: another profession",
+  "UN Careers: Human Rights Officer (TJO), P3, Geneva: asks for 5 years",
+  "UN Careers: Economic Affairs Officer, P4, New York: asks for 7 years",
+  "UN Careers: Communications Consultant – Publication Marketing and Digital Outreach, Geneva: another profession",
+  "UN Careers: Social Affairs Intern, Santiago: needs Spanish",
   "UN Careers: Programme Management Assistant, G5, Geneva: asks for 5 years",
   "UN Careers: Legal Officer, P4, New York: another profession",
   "UN Careers: Aviation Safety Assistant, G5, Port-Au-Prince, Port-Au-Prince - Local: another profession",
@@ -326,19 +311,6 @@
   "UNOPS: Project Manager (Infrastructure), Kyiv: asks for 5 years",
   "UNOPS: Project Manager (Infrastructure), Mogadishu: asks for 5 years",
   "UNOPS: Spécialiste en finance climatique (Basé(e) à domicile - Modalité - Retainer, Bén, Home based: consultancy that does not state the experience",
-  "ILO: Programme Manager (P4), Dili: asks for 7 years",
-  "ILO: Technical Officer in Social Security - P2, Geneva: asks for 3 years",
-  "ILO: Technical Specialist, Financing Social Protection and Decent Jobs for Just Trans, Geneva: consultancy that does not state the experience",
-  "ILO: Finance Assistant, Suva: asks for 5 years",
-  "ILO: Senior National Coordinator Libya, Tripoli: asks for 5 years",
-  "ILO: Information Technology Manager - P4, Geneva: asks for 7 years",
-  "ILO: Programme Manager, Amman: asks for 10 years",
-  "ILO: National Project Officer, Amman: asks for 3 years",
-  "ILO: National Project Coordinator, Lao PDR, Vientiane: asks for 3 years",
-  "AIIB: Senior / Market Risk Officer - Local Currency and New Products, Beijing: asks for 8 years",
-  "AIIB: Manager, Data Solutions, Beijing: asks for 12 years",
-  "AIIB: Secretariat Associate/Officer_Global Presence, Beijing: asks for 5 years",
-  "AIIB: Senior Credit Risk Officer, Beijing: asks for 8 years",
   "National Jobs Portal: Assistant Manager Internal Audit, Pakistan: asks for 3 years",
   "National Jobs Portal: Sr. Manager/ Contracts (MP-III), Pakistan: asks for 3 years",
   "National Jobs Portal: Assistant Manager (Insurance & Claims), Pakistan: asks for 3 years",
@@ -354,7 +326,6 @@
   "National Jobs Portal: Agentic AI Associate, Pakistan: your degree is not accepted or not named",
   "National Jobs Portal: Director Cloud, Pakistan: asks for 10 years",
   "National Jobs Portal: Senior Sector Analyst, Pakistan: asks for 4 years",
-  "National Jobs Portal: Admin Officer (PPS-7), Pakistan: asks for 5 years",
   "BrightSpyre: Multigrade Teaching Consultant, Islamabad, Pakistan: asks for 5 years",
   "BrightSpyre: Manager Investments – North Region, Islamabad/Gilgit, Pakistan: asks for 5 years",
   "BrightSpyre: Program Officer - Donor, Islamabad, Pakistan: asks for 3 years",
@@ -381,6 +352,7 @@
   "BrightSpyre: Project Manager, Sialkot, Pakistan: asks for 7 years",
   "BrightSpyre: National Program Manager, Karachi, Pakistan: asks for 5 years",
   "BrightSpyre: Delivery Assistant - Fish Tank, Karachi, Pakistan: asks for 3 years",
+  "BrightSpyre: Project Manager - Electrical Engr. (Project Location: DG Khan), DG Khan, Pakistan: asks for 8 years",
   "unvacancies.org: Programme Support Officer (P), Yaoundé, CM: needs French",
   "jobs.ac.uk: PhD Studentship: How do Peatland Restoration Activities Influence Drought Resili, Exeter: another subject",
   "jobs.ac.uk: PhD Studentship: CENTA 2027-B34 Extreme climatic events in a warming world under, Birmingham: another subject",

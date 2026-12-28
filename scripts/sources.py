@@ -169,6 +169,7 @@ def reliefweb():
             yield dict(key="rw-" + re.search(r"/job/(\d+)", link)[1], title=plain(tag("title")), org=field("tag source"), place=field("tag country") or "Worldwide",
                        url=link, closes=when(field("date closing"), timezone.utc), text=text, years=2 if query == "E258" else None,
                        sec="intern" if query == "TY265" else None, via="ReliefWeb")
+    check(seen)
 
 
 # ---------- Pakistan

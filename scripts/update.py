@@ -246,7 +246,7 @@ def listing(j):
         age = j.get("age") or (re.search(r"(?i)(?:maximum age|age limit|max(?:imum)?\.? age)[^.]{0,70}?(\d{2})", text) or [None, None])[1]
         extra = [f"Age limit: {age}{'' if 'year' in str(age) else ' years'}." if age else "",
                  "Check the domicile rules." if re.search(r"(?i)\b(punjab|sindh|balochistan)\b", j["org"]) else ""]
-        gap = " ".join([gap] + [x for x in [*extra, j.get("note")] if x])
+        gap = " ".join([gap] + [x for x in extra if x])
     if sec == "phd":
         gap = "Check the fees and funding for international students, and the entry grades."
     if j.get("sec") == "intern" and j.get("via") in RECENT:
@@ -254,6 +254,8 @@ def listing(j):
     limit = re.search(r"(?i)master[^;•]{0,300}?(?:maximum|up to|at most|no more than) (?:of )?(1|2|one|two) years?[^;•.]{0,30}experience", text)
     if limit and sec != "govt":
         gap = f"{gap} Only for people with up to {limit[1].lower()} years of experience after a master's, so check that you are not over the limit.".replace("No experience needed. ", "")
+    if j.get("note"):
+        gap += " " + j["note"]
     if not j["closes"] and not j.get("notice"):
         gap += " No deadline is given, so apply early."
     low = (min(40, sum(s)) if cap else sum(s)) < CFG["minimum_score"]

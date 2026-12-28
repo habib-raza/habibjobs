@@ -324,9 +324,11 @@ def etea(skip):
             continue
         post = re.search(r"(?i)\b(batch trainee officers?|management trainee officers?|(?:assistant|deputy) director|research officer|(?:assistant|deputy) manager|programme officer|project officer|planning officer|administrative officer|accounts officer)\b", text)
         senior = re.search(r"(?i)\b(?:bps|bs)[- (]*(?:1[7-9]|2[0-2])\b", text) or (post and "trainee" in post[1].lower())
+        ages = re.search(r"(?i)\bmales?\b.{0,60}?(\d\d) years.{0,120}?\bfemales?\b.{0,60}?(\d\d) years", text)
+        marks = re.search(r"(\d\d) ?% marks", text)
         if post and senior:
-            yield dict(key=f"etea-{code}", sec="govt", title=tidy(post[1].upper()), org=title, place="Khyber Pakhtunkhwa", url=site,
-                       closes=when(closes.astimezone(PKT).date().isoformat()), text=text, note="Read automatically from the picture of the advert, so check the details there.", via="ETEA (official testing agency)")
+            yield dict(key=f"etea-{code}", sec="govt", title=tidy(post[1].upper()), org=title, place="Khyber Pakhtunkhwa", url=advert[1], age=f"{ages[1]} years for men, {ages[2]} years for women" if ages else "",
+                       closes=when(closes.astimezone(PKT).date().isoformat()), text=text, note=(f"Needs {marks[1]}% marks. " if marks else "") + "Apply at etea.online. This was read automatically from the picture of the advert, so check the details there.", via="ETEA (official testing agency)")
 
 
 def brightspyre(skip):
@@ -436,7 +438,8 @@ def unops(skip):
         info = lambda n: (re.search(rf"{n} ; ([^;]*?) ;", text) or ["", ""])[1].strip()
         kind = info("Contract Type")
         yield dict(key="unops-" + u.rsplit("/", 1)[1], title=found[u][0], org="UNOPS", place=info(r"Duty Station\(s\)"), url=u, closes=when(info("Posting End Date").replace("-", " "), timezone.utc),
-                   text=text[:14000], everyone=not re.search(r"LICA|\bNO-|\bG-|National", kind + " " + info("Contract Level")), sec="intern" if "intern" in kind.lower() else None, via="UNOPS careers")
+                   text=text[:14000], everyone=not re.search(r"LICA|\bNO-|\bG-|National", kind + " " + info("Contract Level")), sec="intern" if "intern" in kind.lower() else None, via="UNOPS careers",
+                   note="It lists earlier UNOPS experience as a requirement." if re.search(r"(?i)\brequired[ :;]+(?:(?!desired).){0,400}previous unops", text) else "")
 
 
 def successfactors(host, org, prefix, skip):

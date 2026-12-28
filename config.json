@@ -1,0 +1,10 @@
+{
+  "greenhouse_boards": [{"token": "globalgreengrowthinstitute", "org": "GGGI"}],
+  "minimum_score": 45,
+  "max_years": 4,
+  "skip_titles": ["director", "head of", "chief", "principal", "senior manager", "country representative", "driver", "messenger", "engineer", "nurse", "surgeon", "doctor", "security guard"],
+  "degree_words": ["public policy", "economics", "finance", "business administration", "public administration", "environmental", "development studies", "sustainable development", "social science", "international development"],
+  "skill_words": ["stata", " r ", "python", "excel", "econometric", "impact evaluation", "monitoring and evaluation", "m&e", "data analysis", "quantitative", "financial model", "gis", "survey", "research", "report writing", "budget", "donor report", "policy analysis"],
+  "focus_words": ["climate", "green finance", "climate finance", "sustainable finance", "carbon", "adaptation", "mitigation", "environment", "renewable", "development finance", "public policy", "sustainab", "ndc", "poverty"],
+  "other_languages": ["french", "spanish", "arabic", "portuguese", "russian", "chinese", "bahasa", "vietnamese", "khmer", "lao"]
+}

@@ -1,0 +1,670 @@
+{
+ "wb-ops-analyst": {
+  "sec": "local",
+  "title": "Country & Operations Analyst",
+  "org": "World Bank Group (IFC)",
+  "place": "Islamabad",
+  "url": "https://www.impactpool.org/jobs/1255506",
+  "closes": "2026-12-30T23:59:00Z",
+  "s": [
+   26,
+   20,
+   16,
+   14
+  ],
+  "pay": "World Bank staff scale, open-ended contract",
+  "why": "Asks for a master's in business, economics or a related field, plus data reporting and research skills.",
+  "gap": "Needs 2 years of relevant experience.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "gggi-sr-assistant": {
+  "sec": "local",
+  "title": "Senior Assistant, Financial and Corporate Services",
+  "org": "GGGI",
+  "place": "Islamabad",
+  "url": "https://www.impactpool.org/jobs/1250951",
+  "closes": null,
+  "s": [
+   27,
+   21,
+   14,
+   15
+  ],
+  "pay": "G5 on GGGI's national scale, with health insurance and retirement savings",
+  "why": "Suits a finance degree. An advanced degree is an advantage.",
+  "gap": "Needs at least 2 years of experience. The deadline shown on the listing is wrong, so check GGGI's careers page.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "sif-program-officer": {
+  "sec": "local",
+  "title": "Program Officer, Donor",
+  "org": "SIF",
+  "place": "Islamabad",
+  "url": "https://resume.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIb4j",
+  "closes": "2026-12-31T23:59:00+05:00",
+  "s": [
+   20,
+   15,
+   13,
+   10
+  ],
+  "pay": "",
+  "why": "Project monitoring and progress reporting.",
+  "gap": "Open the listing to read the full requirements.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "unfccc-textile": {
+  "sec": "local",
+  "title": "Consultant, Renewable Energy in Pakistan's Textile Sector",
+  "org": "UNFCCC",
+  "place": "Remote, Pakistan preferred",
+  "url": "https://www.impactpool.org/jobs/1254591",
+  "closes": "2027-01-03T23:59:00+01:00",
+  "s": [
+   24,
+   4,
+   10,
+   18
+  ],
+  "pay": "11-month consultancy",
+  "why": "Climate policy work focused on Pakistan.",
+  "gap": "Needs 5 years working with textile and industrial companies.",
+  "seen": true,
+  "added": "2026-12-28",
+  "cap": true
+ },
+ "icmpd-project-officer": {
+  "sec": "local",
+  "title": "Project Officer (LP2)",
+  "org": "ICMPD",
+  "place": "Islamabad",
+  "url": "https://www.impactpool.org/jobs/1254265",
+  "closes": "2027-01-06T23:59:00+05:00",
+  "s": [
+   22,
+   8,
+   13,
+   6
+  ],
+  "pay": "National staff post",
+  "why": "Budgets, work plans and donor reporting.",
+  "gap": "Needs 3 years of international project work in migration or a related field.",
+  "seen": true,
+  "added": "2026-12-28",
+  "cap": true
+ },
+ "akf-startup-pm": {
+  "sec": "local",
+  "title": "Project Manager, Start-Up Pakistan",
+  "org": "Aga Khan Foundation",
+  "place": "Pakistan",
+  "url": "https://resume.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIb8t",
+  "closes": "2027-01-08T23:59:00+05:00",
+  "s": [
+   18,
+   10,
+   13,
+   11
+  ],
+  "pay": "",
+  "why": "Project management background.",
+  "gap": "May need more experience. Open the listing to check.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "ap-manager-investments": {
+  "sec": "local",
+  "title": "Manager Investments, North Region",
+  "org": "Accelerate Prosperity",
+  "place": "Islamabad or Gilgit",
+  "url": "https://resume.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIbkq",
+  "closes": "2027-01-11T23:59:00+05:00",
+  "s": [
+   22,
+   10,
+   12,
+   12
+  ],
+  "pay": "",
+  "why": "Finance and investments degree.",
+  "gap": "A manager post, so it may need more experience.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "las-merl": {
+  "sec": "local",
+  "title": "Delivery Associate, MERL",
+  "org": "Legal Aid Society",
+  "place": "Karachi",
+  "url": "https://resume.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIb4q",
+  "closes": "2027-01-31T23:59:00+05:00",
+  "s": [
+   20,
+   17,
+   17,
+   8
+  ],
+  "pay": "",
+  "why": "Monitoring, evaluation and research, with Stata, R and survey skills.",
+  "gap": "Not a climate role.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "gggi-ndc-asia": {
+  "sec": "intl",
+  "title": "NDC Investment Associate, Asia",
+  "org": "GGGI",
+  "place": "Indonesia or Uzbekistan",
+  "url": "https://gggi.org/who-we-are/careers/",
+  "closes": "2027-01-03T22:00:00+09:00",
+  "s": [
+   24,
+   10,
+   14,
+   19
+  ],
+  "pay": "GGGI staff post",
+  "why": "Climate finance and policy.",
+  "gap": "Experience level not checked yet. Look for it on GGGI's careers page.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "adb-econ-analyst": {
+  "sec": "intl",
+  "title": "Economics Analyst (TL3)",
+  "org": "Asian Development Bank",
+  "place": "Manila, Philippines",
+  "url": "https://www.adb.org/careers/261149",
+  "closes": "2027-01-04T23:59:00+08:00",
+  "s": [
+   20,
+   10,
+   15,
+   10
+  ],
+  "pay": "ADB local staff scale",
+  "why": "Economics and data analysis.",
+  "gap": "Check whether this grade is open to people outside the Philippines.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "gcf-internship": {
+  "sec": "intern",
+  "title": "Internship Programme 2027 (about 30 posts)",
+  "org": "Green Climate Fund",
+  "place": "Songdo, South Korea",
+  "url": "https://www.greenclimate.fund/about/careers/internship-programme",
+  "closes": "2027-01-03T23:59:00+09:00",
+  "s": [
+   28,
+   26,
+   17,
+   20
+  ],
+  "pay": "US$1,600 a month, flights, health insurance and visa support",
+  "why": "Open to recent master's graduates of any nationality.",
+  "gap": "Each post needs its own application. Submit by 2 January, because one listing shows an earlier closing time.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "pjn-climate-info": {
+  "sec": "intern",
+  "title": "National Digital Climate Information Integrity Fellowship",
+  "org": "Peace & Justice Network Pakistan",
+  "place": "Online",
+  "url": "https://resume.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIb4p",
+  "closes": "2027-01-03T23:59:00+05:00",
+  "s": [
+   26,
+   26,
+   16,
+   18
+  ],
+  "pay": "Volunteer, no stipend mentioned",
+  "why": "Training in checking climate information. Government officials are a target group.",
+  "gap": "Training, not a job.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "irena-systemic": {
+  "sec": "intern",
+  "title": "Intern, Systemic Innovation",
+  "org": "IRENA",
+  "place": "Bonn, Germany",
+  "url": "https://www.glassdoor.de/job-listing/intern-systemic-innovation-international-renewable-energy-agency-JV_IC2726841_KO0,26_KE27,64.htm?jl=1010356103851",
+  "closes": "2026-12-29T23:59:00+04:00",
+  "s": [
+   18,
+   15,
+   12,
+   16
+  ],
+  "pay": "Monthly stipend and accommodation allowance",
+  "why": "Clean energy and supply chains.",
+  "gap": "Check whether you must still be enrolled at a university.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "fao-internship": {
+  "sec": "intern",
+  "title": "Internship Programme 2026-27",
+  "org": "FAO",
+  "place": "Rome and regional offices",
+  "url": "https://www.careershelpdesk.com/fao-internship-programme/",
+  "closes": "2026-12-31T22:59:00Z",
+  "s": [
+   20,
+   22,
+   14,
+   12
+  ],
+  "pay": "Up to US$700 a month",
+  "why": "Open to students and recent graduates.",
+  "gap": "Flights and visa costs not confirmed.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "unfccc-nap": {
+  "sec": "intern",
+  "title": "Intern, Adaptation (LEG and National Adaptation Plans)",
+  "org": "UNFCCC",
+  "place": "Bonn or remote",
+  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "closes": "2027-01-03T23:59:00+01:00",
+  "s": [
+   24,
+   20,
+   14,
+   19
+  ],
+  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "why": "Climate adaptation planning.",
+  "gap": "Notice 26/Intern44. Check whether it is on-site.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "unfccc-capacity": {
+  "sec": "intern",
+  "title": "Intern, Capacity-building Unit",
+  "org": "UNFCCC",
+  "place": "Bonn or remote",
+  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "closes": "2027-01-03T23:59:00+01:00",
+  "s": [
+   24,
+   20,
+   13,
+   17
+  ],
+  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "why": "Policy and climate support for developing countries.",
+  "gap": "Notice 26/Intern40. Check whether it is on-site.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "unfccc-ocean": {
+  "sec": "intern",
+  "title": "Intern, Ocean and Climate Change",
+  "org": "UNFCCC",
+  "place": "Bonn, Germany",
+  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "closes": "2027-01-03T23:59:00+01:00",
+  "s": [
+   17,
+   18,
+   11,
+   14
+  ],
+  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "why": "Climate policy research and events.",
+  "gap": "Focused on ocean topics.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "unfccc-transparency": {
+  "sec": "intern",
+  "title": "Intern, Transparency Systems and Tools",
+  "org": "UNFCCC",
+  "place": "Remote",
+  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "closes": "2027-01-07T23:59:00+01:00",
+  "s": [
+   17,
+   14,
+   13,
+   14
+  ],
+  "pay": "Unpaid, because it is remote",
+  "why": "Data and digital tools for climate reporting.",
+  "gap": "Leans towards AI and data science.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "unfccc-vulnerability": {
+  "sec": "intern",
+  "title": "Intern, Adaptation Vulnerability Subdivision",
+  "org": "UNFCCC",
+  "place": "Bonn or remote",
+  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "closes": "2027-01-08T23:59:00+01:00",
+  "s": [
+   21,
+   18,
+   12,
+   16
+  ],
+  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "why": "Work on who climate change affects most.",
+  "gap": "Notice 26/Intern43. Check whether it is on-site.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "unfccc-stakeholder": {
+  "sec": "intern",
+  "title": "Intern, Stakeholder Engagement",
+  "org": "UNFCCC",
+  "place": "Bonn or remote",
+  "url": "https://unfccc.int/secretariat/employment/recruitment",
+  "closes": "2027-01-10T23:59:00+01:00",
+  "s": [
+   20,
+   19,
+   12,
+   13
+  ],
+  "pay": "EUR 992 a month if the internship is on-site in Bonn. Remote internships are unpaid.",
+  "why": "Events, outreach and report writing.",
+  "gap": "Notice 26/Intern37. Check whether it is on-site.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "humboldt-icp": {
+  "sec": "intern",
+  "title": "International Climate Protection Fellowship",
+  "org": "Alexander von Humboldt Foundation",
+  "place": "Germany",
+  "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/international-climate-protection-fellowship",
+  "closes": "2027-02-01T23:59:00+01:00",
+  "s": [
+   24,
+   8,
+   12,
+   18
+  ],
+  "pay": "EUR 2,500 to 3,000 a month, plus travel and health insurance support",
+  "why": "For people from developing countries working on climate.",
+  "gap": "Needs climate work experience and a host in Germany. It may close early, once 140 applications arrive.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "aiib-internship": {
+  "sec": "intern",
+  "title": "Global Internship Program",
+  "org": "Asian Infrastructure Investment Bank",
+  "place": "Beijing, China",
+  "url": "https://jobs.aiib.org/go/Global-Internship-Program/9829601/",
+  "closes": "2027-02-28T23:59:00+08:00",
+  "s": [
+   27,
+   22,
+   16,
+   17
+  ],
+  "pay": "US$90 per workday and a round-trip flight",
+  "why": "Open to recent graduates from any country.",
+  "gap": "The 2027 deadline is not announced. This is last year's date.",
+  "seen": true,
+  "added": "2026-12-28",
+  "est": true
+ },
+ "lund-sustainability": {
+  "sec": "phd",
+  "title": "PhD in Sustainability Science (CREST, climate justice)",
+  "org": "Lund University",
+  "place": "Lund, Sweden",
+  "url": "https://lu.varbi.com/en/what:job/jobID:990917/",
+  "closes": "2027-01-06T23:59:00+01:00",
+  "s": [
+   21,
+   16,
+   13,
+   19
+  ],
+  "pay": "Salaried for 4 years",
+  "why": "Climate justice and policy.",
+  "gap": "Theses must total at least 30 credits. Check this first.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "lse-env-policy": {
+  "sec": "phd",
+  "title": "MPhil/PhD Environmental Policy and Development",
+  "org": "LSE",
+  "place": "London, UK",
+  "url": "https://www.lse.ac.uk/study-at-lse/graduate/mphilphd-environmental-policy-and-development",
+  "closes": "2027-01-13T23:59:00Z",
+  "s": [
+   24,
+   17,
+   15,
+   19
+  ],
+  "pay": "Studentships are competitive. Apply by this date to be considered.",
+  "why": "Environmental policy and development research.",
+  "gap": "Needs a strong proposal and references by the deadline. Entry grades not checked.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "lse-env-econ": {
+  "sec": "phd",
+  "title": "MPhil/PhD Environmental Economics",
+  "org": "LSE",
+  "place": "London, UK",
+  "url": "https://www.lse.ac.uk/study-at-lse/graduate/mphilphd-environmental-economics",
+  "closes": "2027-01-13T23:59:00Z",
+  "s": [
+   17,
+   14,
+   15,
+   19
+  ],
+  "pay": "Studentships are competitive. Apply by this date to be considered.",
+  "why": "Environmental economics and econometrics training.",
+  "gap": "May expect a stronger economics degree. Not checked yet.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "maastricht-climate-risk": {
+  "sec": "phd",
+  "title": "PhD: Climate Risk, Housing Markets and the Economics of Adaptation",
+  "org": "Maastricht University",
+  "place": "Maastricht, Netherlands",
+  "url": "https://vacancies.maastrichtuniversity.nl/job/Maastricht-PhD-Project-Climate-Risk,-Housing-Markets-and-the-Economics-of-Adaptation/1380030757/",
+  "closes": "2027-01-15T23:59:00+01:00",
+  "s": [
+   25,
+   20,
+   18,
+   18
+  ],
+  "pay": "EUR 3,204 to 4,051 a month, salaried",
+  "why": "Climate risk, finance and spatial data.",
+  "gap": "Needs two reference letters from scholars.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "sse-phd": {
+  "sec": "phd",
+  "title": "PhD in Finance, Economics or Business",
+  "org": "Stockholm School of Economics",
+  "place": "Stockholm, Sweden",
+  "url": "https://primstudyabroad.com/stockholm-school-of-economics-phd-scholarship-2027/",
+  "closes": "2027-01-15T23:59:00+01:00",
+  "s": [
+   20,
+   14,
+   16,
+   9
+  ],
+  "pay": "Fully funded, about SEK 26,000 a month",
+  "why": "Finance background.",
+  "gap": "Very quantitative, with little climate focus. Entry rules not checked.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "gothenburg-econ": {
+  "sec": "phd",
+  "title": "PhD in Economics (up to 6 posts)",
+  "org": "University of Gothenburg",
+  "place": "Gothenburg, Sweden",
+  "url": "https://web103.reachmee.com/ext/I005/1035/apply?site=7&lang=UK&validator=9b89bead79bb7258ad55c8d75228e5b7&job_id=41843",
+  "closes": "2027-02-01T23:59:00+01:00",
+  "s": [
+   14,
+   15,
+   16,
+   13
+  ],
+  "pay": "Fully funded for about 5 years",
+  "why": "Econometrics training. GRE is recommended, not required.",
+  "gap": "Needs 90 credits in economics, or 30 at master's level.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "lund-polsci": {
+  "sec": "phd",
+  "title": "PhD in Political Science (CREST, climate policy)",
+  "org": "Lund University",
+  "place": "Lund, Sweden",
+  "url": "https://lu.varbi.com/en/what:job/jobID:999008/",
+  "closes": "2027-02-07T23:59:00+01:00",
+  "s": [
+   14,
+   15,
+   13,
+   18
+  ],
+  "pay": "Salaried for 4 years",
+  "why": "Climate policy research.",
+  "gap": "Needs 60 credits in political science and a thesis worth 15 credits.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "unu-merit-phd": {
+  "sec": "phd",
+  "title": "Full-time PhD, Public Policy and Governance",
+  "org": "UNU-MERIT",
+  "place": "Maastricht, Netherlands",
+  "url": "https://unu.edu/merit/doctorate-degree/full-time-phd-programme",
+  "closes": "2027-02-15T23:59:00+01:00",
+  "s": [
+   28,
+   22,
+   16,
+   16
+  ],
+  "pay": "Limited fellowships cover tuition and about EUR 1,700 a month",
+  "why": "Suits a master's in public policy. Study in English waives the language test.",
+  "gap": "Most students need outside funding. Needs a 2 to 3 page research proposal.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "grenfin": {
+  "sec": "masters",
+  "title": "GrEnFIn: Green Energy and Finance",
+  "org": "Erasmus Mundus",
+  "place": "University of Bologna and partners",
+  "url": "https://site.unibo.it/grenfin-emjm/en",
+  "closes": "2027-01-07T11:00:00+01:00",
+  "s": [
+   20,
+   18,
+   14,
+   20
+  ],
+  "pay": "Erasmus Mundus scholarship",
+  "why": "The closest match for green finance.",
+  "gap": "Needs an English certificate at application. Foreign business degrees are not named, so ask first.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "glocal-g": {
+  "sec": "masters",
+  "title": "GLOCAL, Track G: Sustainability",
+  "org": "Erasmus Mundus",
+  "place": "Glasgow, Uppsala and Bogotá",
+  "url": "https://globallocal-erasmusmundus.eu/how-to-apply/",
+  "closes": "2027-01-14T13:00:00Z",
+  "s": [
+   20,
+   20,
+   12,
+   11
+  ],
+  "pay": "Erasmus Mundus scholarship",
+  "why": "Sustainability, institutions and emerging markets.",
+  "gap": "Two signed references dated within 24 months, on letterhead or stamped.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "m3ep": {
+  "sec": "masters",
+  "title": "M3EP: Environmental Economics and Policy",
+  "org": "Erasmus Mundus",
+  "place": "Prague and partners",
+  "url": "https://study.fsv.cuni.cz/study-programs/master-programs/m3ep",
+  "closes": "2027-01-15T23:59:00+01:00",
+  "s": [
+   18,
+   20,
+   14,
+   20
+  ],
+  "pay": "Erasmus Mundus scholarship",
+  "why": "Environmental policy and economics.",
+  "gap": "May need 60 ECTS in economics or political science.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "epog": {
+  "sec": "masters",
+  "title": "EPOG-JM: Economic Policies for the Global Transition",
+  "org": "Erasmus Mundus",
+  "place": "Paris and partners",
+  "url": "https://www.epog.eu/admission-and-scholarships/admission/",
+  "closes": "2027-01-27T13:00:00+01:00",
+  "s": [
+   24,
+   22,
+   15,
+   18
+  ],
+  "pay": "Erasmus Mundus scholarship",
+  "why": "Accepts people who already hold a master's.",
+  "gap": "Needs 24 ECTS in economics, 6 in statistics, and a bachelor's GPA of 70% or more.",
+  "seen": true,
+  "added": "2026-12-28"
+ },
+ "glodep": {
+  "sec": "masters",
+  "title": "GLODEP: Development Policy",
+  "org": "Erasmus Mundus",
+  "place": "Olomouc and partners",
+  "url": "https://glodep.eu/admission/criteria-and-requirements/",
+  "closes": "2027-01-31T23:59:00+01:00",
+  "s": [
+   17,
+   20,
+   14,
+   17
+  ],
+  "pay": "Erasmus Mundus scholarship",
+  "why": "Development policy and economics.",
+  "gap": "Needs 60 ECTS of economics in the bachelor's degree.",
+  "seen": true,
+  "added": "2026-12-28"
+ }
+}

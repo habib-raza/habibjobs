@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habib Jobs</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1636,#eef1fb);--dim:light-dark(#525c7a,#a7b0cf);--line:light-dark(#d5daea,#25315a);--soft:light-dark(#f1f3fa,#0f1a3b);--band:light-dark(#0b1f4b,#0b1f4b);--hot:light-dark(#c70a4e,#ff5c93);--on:light-dark(#0b1f4b,#dfe6ff);--onink:light-dark(#fff,#0b1f4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+a{color:inherit;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--band);color:#fff;padding-block:clamp(22px,3vw,38px)}
+header h1{font-size:clamp(32px,5vw,46px)}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.facts{display:flex;gap:28px}.facts b{display:block;font-size:34px}.facts span{font-size:14px;color:#c3cdec}
+.facts .h b{color:#ff7fab}
+#line{display:grid;grid-template-columns:repeat(57,minmax(0,1fr));align-items:end;height:118px;margin-top:22px;border-bottom:2px solid #5a6da6}
+#line div{display:flex;flex-direction:column-reverse;gap:2px;align-items:center;padding-bottom:3px}
+#line i{width:min(100%,12px);aspect-ratio:1;border-radius:50%;background:#9db2f3}
+#line i.s{background:#ff5c93}
+#tick{display:grid;grid-template-columns:repeat(57,minmax(0,1fr));font-size:13px;color:#c3cdec;height:22px}
+#tick span{white-space:nowrap;padding-top:3px}
+.cap{font-size:14px;color:#c3cdec;margin:4px 0 0}.cap i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5c93;margin-inline-end:5px}
+</style>
+<header><div class="w">
+ <div class="top"><h1>Habib Jobs</h1>
+ <div class="facts"><div class="h"><b class="num" id="f7">–</b><span>close within 7 days</span></div><div><b class="num" id="fo">–</b><span>open listings</span></div><div><b class="num" id="fa">–</b><span>applied</span></div></div></div>
+ <div id="line" role="img" aria-label="Deadlines over the next eight weeks"></div><div id="tick"></div>
+ <p class="cap"><i></i>Fit score of 70 or more. Each dot is one deadline in the next eight weeks.</p>
+</div></header>
+
+<style>
+nav{border-bottom:1px solid var(--line)}
+nav .w{display:flex;flex-wrap:wrap;gap:2px 6px;padding-block:8px}
+nav a{padding:10px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:500}
+nav a small{font-size:14px;color:var(--dim)}
+nav a[aria-current]{background:var(--on);color:var(--onink)}nav a[aria-current] small{color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:14px;align-items:center}
+.bar input[type=search]{flex:1 1 200px}
+input:not([type=checkbox]),select,textarea{background:var(--bg);border:1px solid var(--dim);border-radius:6px;padding:9px 11px;min-height:44px;font-size:16px;max-width:100%}
+.btn{background:var(--on);color:var(--onink);border:0;border-radius:6px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.btn.q{background:none;color:var(--ink);border:1px solid var(--dim)}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);flex:none;margin:0}
+form{background:var(--soft);padding:18px;border-radius:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:16px}
+form label{display:grid;gap:4px;font-size:14px;font-weight:500}form .acts{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+</style>
+<nav aria-label="Sections"><div class="w" id="tabs"></div></nav>
+<main class="w">
+ <div class="bar">
+  <input type="search" id="q" placeholder="Search title or organisation" aria-label="Search">
+  <select id="sort" aria-label="Sort by"><option value="d">Deadline first</option><option value="s">Best score first</option></select>
+  <label class="chk"><input type="checkbox" id="all">Show closed and skipped</label>
+  <button class="btn" id="ref" type="button">Refresh</button>
+  <button class="btn q" id="add" type="button">Add a listing</button>
+ </div>
+ <p id="last"></p>
+ <form id="form" hidden>
+  <input id="fid" type="hidden">
+  <label>Title<input id="ftitle" required maxlength="140"></label>
+  <label>Organisation<input id="forg" maxlength="100"></label>
+  <label>Section<select id="fsec"></select></label>
+  <label>Deadline<input id="fdate" type="date"></label>
+  <label>Link (https://)<input id="furl" type="url" pattern="https://.*"></label>
+  <label>Your score, 0 to 100<input id="fscore" type="number" min="0" max="100" inputmode="numeric"></label>
+  <div class="acts"><button class="btn" id="fsave">Save listing</button><button class="btn q" type="button" id="fno">Cancel</button></div>
+ </form>
+ <p id="msg" role="status"></p>
+
+<style>
+#msg:empty,#last:empty{display:none}#last{margin:-4px 0 12px;font-size:15px;color:var(--dim)}.new{background:var(--hot);color:light-dark(#fff,#1d0410);border-radius:4px;padding:1px 7px;font-size:13px;font-weight:700;margin-inline-start:8px;white-space:nowrap}
+#msg{background:var(--soft);padding:14px 16px;border-radius:8px;margin:0 0 14px}
+.row,.hd{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 92px 150px;gap:6px 14px;align-items:center}
+.hd{font-size:14px;font-weight:700;color:var(--dim);padding-block:6px;border-bottom:2px solid var(--ink)}
+.item{border-bottom:1px solid var(--line);padding-block:12px}
+.item.off .row{opacity:.55}
+.item h2{font-family:inherit;font-size:17px;line-height:1.3}
+.item p{margin:2px 0 0;font-size:15px;color:var(--dim)}
+.when b{display:block}.when span{font-size:14px;color:var(--dim)}.when.hot b{color:var(--hot)}
+.sc b{font-size:26px}.sc u{display:block;height:5px;background:var(--line);border-radius:3px;text-decoration:none;overflow:hidden}.sc u i{display:block;height:100%;background:var(--on)}.sc.hi b{color:var(--hot)}.sc.hi u i{background:var(--hot)}
+.tick{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+details{margin-inline-start:58px}summary{cursor:pointer;padding-block:10px;font-size:15px;font-weight:500;width:max-content;max-width:100%}
+.d{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px 32px;padding-bottom:10px}
+.d p{color:var(--ink);margin:0 0 8px}.d textarea{width:100%;min-height:84px;display:block}
+.pt{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:8px;font-size:14px;align-items:center}.pt u{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.pt i{display:block;height:100%;background:var(--on)}
+.lk{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lk a{display:inline-block;text-decoration:none}
+footer{background:var(--soft);margin-top:36px;padding-block:26px}footer h2{font-size:22px;margin-bottom:8px}footer p{max-width:70ch;margin:0 0 8px}
+@media(max-width:720px){.hd{display:none}.row{grid-template-columns:44px minmax(0,1fr) 74px}.row .t{grid-column:2/4}.row .when{grid-column:2}.row .st{grid-column:2/4}.row .st select{width:100%}.row .tick{align-self:start}details{margin-inline-start:0}.d{grid-template-columns:minmax(0,1fr)}.facts{gap:22px}}
+</style>
+ <div class="hd"><span></span><span>Opportunity</span><span>Deadline</span><span>Fit score</span><span>Status</span></div>
+ <div id="list"></div>
+</main>
+<footer><div class="w"><h2>How the score works</h2>
+<p>Degree match is worth 30 points, experience 30, skills 20, and climate or development focus 20. If a clear must-have is missing, the score is held at 40 or below.</p>
+<p>It estimates how well a listing fits the resume. It is not the chance of being selected. Scores marked “about” come from keywords or a quick look, so read the full listing.</p>
+<p id="upd"></p>
+<p>Ticks, notes and listings you add are saved only in this browser. The list updates every morning. To search sooner, <a href="https://github.com/habib-raza/habibjobs/actions/workflows/update.yml">run the update on GitHub</a>, then press Refresh a few minutes later.</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const SEC={local:'Local jobs',intl:'International jobs',intern:'Internships and fellowships',phd:'PhD',masters:"Master's"};
+const ST={'':'To review',interested:'Interested',applying:'Applying',applied:'Applied',skip:'Not for me'};
+const PART=[['Degree',30],['Experience',30],['Skills',20],['Focus',20]];
+let jobs=[],marks={},ready=false,late=false,open=new Set(),again=false;
+const sc=j=>Array.isArray(j.s)?(t=>j.cap?Math.min(40,t):t)(j.s.reduce((a,b)=>a+(+b||0),0)):(j.score==null?null:+j.score);
+const end=j=>j.closes?new Date(j.closes):null,left=j=>{const e=end(j);if(!e)return null;const a=new Date(),d=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate());return Math.round((d(e)-d(a))/864e5)};
+const shut=j=>{const e=end(j);return !!e&&e<new Date()};
+const mk=id=>marks[id]||{};
+const sec=()=>SEC[location.hash.slice(1)]?location.hash.slice(1):'';
+const hide=j=>shut(j)||mk(j.id).status==='skip';
+const fresh=j=>j.src==='auto'&&!mk(j.id).checked&&!shut(j)&&(new Date()-new Date((j.added||'2000-01-01')+'T00:00'))<4*864e5;
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',o);
+function say(t){$('msg').textContent=t||''}
+function head(){
+ const o=jobs.filter(j=>!hide(j));
+ $('fo').textContent=ready?o.length:'–';$('f7').textContent=ready?o.filter(j=>!j.est&&left(j)!=null&&left(j)<=7).length:'–';$('fa').textContent=ready?jobs.filter(j=>mk(j.id).status==='applied').length:'–';
+ $('line').innerHTML=Array.from({length:57},(_,n)=>'<div>'+o.filter(j=>left(j)===n).map(j=>`<i class="${sc(j)>=70?'s':''}" title="${esc(j.title)}"></i>`).join('')+'</div>').join('');
+ const t=new Date();$('tick').innerHTML=Array.from({length:57},(_,n)=>n%14||n>50?'<span></span>':`<span>${n?fmt(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n),{day:'numeric',month:'short'}):'Today'}</span>`).join('');
+ const c=k=>jobs.filter(j=>(!k||j.sec===k)&&($('all').checked||!hide(j))).length;
+ $('tabs').innerHTML=[['','All'],...Object.entries(SEC)].map(([k,n])=>`<a href="#${k||'all'}"${sec()===k?' aria-current="page"':''}>${n} <small>${ready?c(k):''}</small></a>`).join('');
+ const u=jobs.map(j=>j.added).filter(Boolean).sort().pop();$('upd').textContent=u?'Newest listing added '+fmt(new Date(u+'T12:00'),{day:'numeric',month:'long',year:'numeric'})+'. Always confirm the deadline on the official page.':'';
+}
+function when(j){const e=end(j),n=left(j);if(!e)return['','Not confirmed','Check the site today'];
+ const day=fmt(e,{day:'numeric',month:'short',year:e.getFullYear()!==new Date().getFullYear()?'numeric':undefined}),tm=e.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ if(j.est)return['','About '+day,'Expected, not announced'];
+ if(shut(j))return['','Closed',day];
+ return[n<=7?'hot':'',n===0?'Today':n===1?'Tomorrow':n+' days left',day+', '+tm]}
+function row(j){const m=mk(j.id),s=sc(j),w=when(j),u=/^https:\/\//.test(j.url||'')?j.url:'';
+ return `<article class="item${m.checked||m.status==='skip'||shut(j)?' off':''}" data-id="${esc(j.id)}"><div class="row">
+ <label class="tick"><input type="checkbox" data-k="checked" aria-label="Checked: ${esc(j.title)}"${m.checked?' checked':''}></label>
+ <div class="t"><h2>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:esc(j.title)}${fresh(j)?'<span class="new">New</span>':''}</h2><p>${esc([j.org,j.place].filter(Boolean).join(', '))}${sec()?'':' · '+esc(SEC[j.sec]||'')}</p></div>
+ <div class="when ${w[0]}"><b>${esc(w[1])}</b><span>${esc(w[2])}</span></div>
+ <div class="sc${s>=70?' hi':''}">${s==null?'<span>No score</span>':`${j.seen===false?'<small>about </small>':''}<b class="num">${s}</b><u><i style="width:${Math.max(0,Math.min(100,s))}%"></i></u>`}</div>
+ <div class="st"><select data-k="status" aria-label="Status: ${esc(j.title)}">${Object.entries(ST).map(([k,n])=>`<option value="${k}"${(m.status||'')===k?' selected':''}>${n}</option>`).join('')}</select></div></div>
+ <details${open.has(j.id)?' open':''}><summary>${m.note?'Details and your note':'Details and notes'}</summary><div class="d"><div>
+ ${j.pay?`<p><b>Pay:</b> ${esc(j.pay)}</p>`:''}${j.why?`<p><b>Why it fits:</b> ${esc(j.why)}</p>`:''}${j.gap?`<p><b>Watch out:</b> ${esc(j.gap)}</p>`:''}
+ <div class="lk">${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open listing</a>`:''}${j.own?'<button class="btn q" type="button" data-do="edit">Edit</button><button class="btn q" type="button" data-do="del">Delete</button>':''}</div></div>
+ <div>${Array.isArray(j.s)?PART.map(([n,x],i)=>`<div class="pt"><span>${n}</span><u><i style="width:${j.s[i]/x*100}%"></i></u><span>${j.s[i]}/${x}</span></div>`).join('')+(j.cap?'<p>Held at 40: a must-have is missing.</p>':''):''}
+ <label>Your note<textarea data-k="note" maxlength="2000">${esc(m.note)}</textarea></label></div></div></details></article>`}
+function draw(){head();
+ const a=document.activeElement;if($('list').contains(a)&&/TEXTAREA|SELECT/.test(a.tagName)){again=true;return}again=false;
+ if(!ready){$('list').innerHTML='';if(!late)say('Loading your listings…');return}
+ const q=$('q').value.trim().toLowerCase(),k=sec(),inf=8e15;
+ const L=jobs.filter(j=>(!k||j.sec===k)&&($('all').checked||!hide(j))&&(!q||[j.title,j.org,j.place].join(' ').toLowerCase().includes(q)));
+ const dl=j=>shut(j)?inf+1:end(j)?+end(j):0;
+ L.sort($('sort').value==='s'?(a,b)=>(sc(b)??-1)-(sc(a)??-1)||dl(a)-dl(b):(a,b)=>dl(a)-dl(b)||(sc(b)??-1)-(sc(a)??-1));
+ $('list').innerHTML=L.map(row).join('')||`<p style="padding-block:28px">${q?'Nothing matches that search.':jobs.length?'Nothing open in this section right now.':'No listings yet. Use “Add a listing” to start.'}</p>`;}
+function patch(id){head();const e=[...$('list').children].find(x=>x.dataset.id===id),j=jobs.find(x=>x.id===id);if(!e||!j)return;const m=mk(id);
+ e.classList.toggle('off',!!m.checked||m.status==='skip'||shut(j));
+ for(const c of e.querySelectorAll('[data-k]'))if(c!==document.activeElement){if(c.type==='checkbox')c.checked=!!m.checked;else c.value=m[c.dataset.k]||''}}
+const read=k=>{try{return JSON.parse(localStorage.getItem('hj-'+k))||{}}catch{return{}}};
+let feed={},own={};
+const join=()=>{jobs=[...Object.entries(feed),...Object.entries(own)].map(([id,d])=>({...d,id}))};
+function put(k,v){try{localStorage.setItem('hj-'+k,JSON.stringify(v));if($('msg').textContent.startsWith('Not saved'))say('')}catch{say('Not saved. This browser is blocking storage for this site.')}}
+function save(path,data){const[c,id]=path.split('/');if(c==='marks')return put('marks',marks);if(data)own[id]=data;else delete own[id];put('own',own);join();draw()}
+$('list').addEventListener('change',e=>{const k=e.target.dataset.k,id=e.target.closest('.item')?.dataset.id;if(!k||!id)return;
+ const m={...mk(id),[k]:e.target.type==='checkbox'?e.target.checked:e.target.value};marks[id]=m;patch(id);save('marks/'+id,m)});
+$('list').addEventListener('focusout',()=>setTimeout(()=>{if(again)draw()},0));
+$('list').addEventListener('toggle',e=>{const id=e.target.closest('.item')?.dataset.id;if(id)e.target.open?open.add(id):open.delete(id)},true);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const id=b.closest('.item').dataset.id,j=jobs.find(x=>x.id===id);
+ if(b.dataset.do==='edit'){show(j);return}
+ if(b.textContent==='Delete'){b.textContent='Delete for good?';return}
+ save('jobs/'+id,null)});
+function show(j){$('form').hidden=false;$('fid').value=j?.id||'';$('ftitle').value=j?.title||'';$('forg').value=j?.org||'';$('fsec').value=j?.sec||sec()||'local';$('fdate').value=j?.closes?j.closes.slice(0,10):'';$('furl').value=j?.url||'';$('fscore').value=j?.score??'';$('ftitle').focus()}
+$('fsec').innerHTML=Object.entries(SEC).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('add').onclick=()=>$('form').hidden?show():$('form').hidden=true;$('fno').onclick=()=>$('form').hidden=true;
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const id=$('fid').value||'own-'+Date.now().toString(36),d=$('fdate').value,n=new Date(),old=jobs.find(j=>j.id===id);
+ save('jobs/'+id,{own:true,sec:$('fsec').value,title:$('ftitle').value.trim(),org:$('forg').value.trim(),url:$('furl').value.trim(),closes:d?d+'T23:59:00':null,score:$('fscore').value===''?null:+$('fscore').value,added:old?.added||[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-')});
+ $('form').reset();$('form').hidden=true});
+for(const i of['q','sort','all'])$(i).addEventListener('input',draw);
+addEventListener('hashchange',draw);setInterval(head,6e4);draw();
+async function load(btn){const had=new Set(jobs.map(j=>j.id));$('ref').disabled=true;
+ try{const g=async f=>{const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+  const[a,s]=await Promise.all([g('jobs.json'),g('status.json').catch(()=>null)]);feed=a;own=read('own');if(!btn)marks=read('marks');join();ready=true;
+  const d=s?.at?new Date(s.at):null,bad=(s?.sources||[]).filter(x=>!x.ok).map(x=>x.name);
+  $('last').textContent=d&&!isNaN(d)?`Last updated ${fmt(d,{weekday:'short',day:'numeric',month:'short'})}, ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.${bad.length?' Not checked: '+bad.join(', ')+'.':''}`:'';
+  const n=jobs.filter(j=>!had.has(j.id)).length;say(btn?(n?`${n} new ${n===1?'listing':'listings'} loaded.`:'You already have the latest list.'):'')
+ }catch{say(ready?'Could not refresh. Check your connection and try again.':'The listings could not be loaded. Check your connection and press Refresh.');late=true}
+ $('ref').disabled=false;draw()}
+$('ref').onclick=()=>load(true);
+addEventListener('storage',e=>{if(e.key==='hj-marks'){marks=read('marks');draw()}if(e.key==='hj-own'){own=read('own');join();draw()}});
+load();
+}</script>
+
+</body></html>

@@ -1,17 +1,46 @@
 {
- "at": "2026-12-28T12:16:59+00:00",
+ "at": "2026-12-28T12:40:45+00:00",
  "added": 0,
  "gggi_pakistan": [],
  "sources": [
   {
    "name": "GGGI",
    "ok": true,
-   "note": "9 matching"
+   "note": "0 matching"
   },
   {
    "name": "ReliefWeb",
    "ok": false,
    "note": "waiting for your approved app name"
   }
+ ],
+ "left_out": [
+  "AI-Informed Energy Policy Analysis Consultant, Uzbekistan: asks for 8 years",
+  "Article 6 Expert Consultant, Dominican Republic: asks for 8 years",
+  "Assistant (Department of Partnerships, Governance, and Communications), Republic of Korea: not one of your interests",
+  "Climate Action Senior Officer, Dominican Republic: asks for 7 years",
+  "Communications and Knowledge Sharing Senior Associate, UAE: asks for 7 years",
+  "Finance, Administration and Procurement Senior Assistant, Caribbean: senior or support post",
+  "Gender and Climate Associate, Dominican Republic: asks for 3 years",
+  "Green Employment Senior Officer, UAE: asks for 7 years",
+  "Green Enterprenuership Officer, UAE: asks for 7 years",
+  "Individual Consultant - Biodiversity/ Ecological Specialist, Papua New Guinea: asks for 8 years",
+  "Individual Consultant: Nature-Related Financial Risk Senior Advisor, Indonesia: technical finance",
+  "Institutional Strengthening and Policy Officer, Philippines: for locals",
+  "Investment Consultant for Climate-Smart Agriculture Investments, Cote d'Ivoire: asks for 4 years",
+  "Junior Project Support Consultant, Lao PDR: does not say it is open to everyone",
+  "Monitoring, Evaluation and Learning  (MEL) Senior Associcate, UAE: asks for 5 years",
+  "NDC Investment Associate, Africa, Cote d'Ivoire: asks for 3 years",
+  "NDC Investment Associate, Asia, Indonesia; Uzbekistan: asks for 4 years",
+  "NDC Investment Associate, Latin America and the Caribbean, Colombia; Ecuador; Peru: asks for 3 years",
+  "NDC Investment Senior Officer, Africa, Cote d'Ivoire: asks for 8 years",
+  "NDC Investment Senior Officer, Asia, Indonesia; Uzbekistan: asks for 8 years",
+  "Program Administration and Finance Associate, UAE: asks for 8 years",
+  "Programme Analyst (Green Lending), Cote d'Ivoire: asks for 6 years",
+  "Risk and Vulnerability Officer, Dominican Republic: asks for 6 years",
+  "Senior Administrative and Procurement Assistant, Philippines: senior or support post",
+  "Senior Green Housing Officer, Caribbean: asks for 7 years",
+  "Senior Program Associate, Transport and Energy, Philippines: asks for 3 years",
+  "Transparency and MRV Officer, Dominican Republic: asks for 6 years"
  ]
 }

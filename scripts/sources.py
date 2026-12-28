@@ -383,14 +383,22 @@ def unvacancies(skip):
                        everyone=True, via="unvacancies.org")
 
 
-def details(urls, delay=1):
-    """Opens job pages one at a time, with a pause between them."""
+def details(urls, needs, delay=1):
+    """Opens job pages one at a time, with a pause between them. A page without the text in `needs` did not load properly."""
+    missed = 0
     for u in urls:
         time.sleep(delay)
         try:
-            yield u, fetch(u)
+            page = fetch(u)
+            if needs not in page:
+                raise ValueError(f"no job on the page ({len(page)} characters): {plain(page)[:150]!r}")
         except Exception as e:
+            missed += 1
             print(f"skipped {u}: {e}")
+            continue
+        yield u, page
+    if missed > len(urls) / 5:  # say so, instead of treating the missing jobs as withdrawn
+        raise RuntimeError(f"{missed} of {len(urls)} job pages did not load")
 
 
 def unicef(skip):
@@ -398,10 +406,8 @@ def unicef(skip):
     links = re.findall(r"<loc>(https://jobs\.unicef\.org/jobs/[^<]+)</loc>", fetch("https://jobs.unicef.org/sitemap.xml"))
     check(links)
     urls = [u for u in links if re.search(r"-p-?[12]-|intern-|internship|consultan", u) and not re.search(r"national|locale?-", u.replace("international", "")) and not skip(u.rsplit("/", 1)[1].replace("-", " "))]
-    for u, page in details(urls[:40], 5):
+    for u, page in details(urls[:40], "ld+json", 5):
         block = re.search(r"(?s)<script[^>]*ld\+json[^>]*>(.*?)</script>", page)
-        if not block:
-            continue
         d = json.loads(block[1])
         text = plain(d.get("description"))
         last = re.search(r"Closing at: (\d{1,2} \w{3} \d{4})", plain(page))
@@ -423,7 +429,7 @@ def unops(skip):
         found.update(new)
         time.sleep(1)
     check(found)
-    for u, page in details([u for u, (name, rest) in found.items() if not skip(name) and "Senior Level" not in rest]):
+    for u, page in details([u for u, (name, rest) in found.items() if not skip(name) and "Senior Level" not in rest], "General Information"):
         text = plain(page[page.find("General Information"):])
         info = lambda n: (re.search(rf"{n} ; ([^;]*?) ;", text) or ["", ""])[1].strip()
         kind = info("Contract Type")
@@ -436,9 +442,9 @@ def successfactors(host, org, prefix, skip):
     links = [html.unescape(u) for u in re.findall(r"<loc>([^<]+/job/[^<]+)</loc>", fetch(f"https://{host}/sitemap.xml"))]
     check(links)
     names = {u: urllib.parse.unquote(u.split("/")[-3]).replace("-", " ") for u in links}
-    for u, page in details([u for u in links if not skip(names[u])]):
+    for u, page in details([u for u in links if not skip(names[u])], 'class="jobdescription"'):
         title = html.unescape((re.search(r'og:title" content="([^"]*)"', page) or ["", names[u]])[1])
-        text = plain(page[page.find('class="jobdescription"'):] if 'class="jobdescription"' in page else page)
+        text = plain(page[page.find('class="jobdescription"'):])
         last = re.search(r"(?i)application deadline[^;]*?:\s*(\d{1,2} \w+ \d{4})", text)
         yield dict(key=f"{prefix}-" + u.rstrip("/").rsplit("/", 1)[1], title=title.replace("[", "").replace("]", ":"), org=org, url=u, text=text[:14000],
                    place=(re.search(r"Location: ([^;]+?) ;", text) or ["", "Beijing, China" if org == "AIIB" else ""])[1], closes=when(last[1], timezone.utc) if last else None,

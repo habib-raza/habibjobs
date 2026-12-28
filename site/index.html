@@ -99,22 +99,24 @@ details{margin-inline-start:58px}summary{cursor:pointer;padding-block:10px;font-
 .d p{color:var(--ink);margin:0 0 8px}.d textarea{width:100%;min-height:84px;display:block}
 .pt{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:8px;font-size:14px;align-items:center}.pt u{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.pt i{display:block;height:100%;background:var(--on)}
 .lk{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lk a{display:inline-block;text-decoration:none}
+.li{margin-top:36px}.li h2{font-size:22px;margin-bottom:6px}.li p{margin:0 0 12px;max-width:70ch;color:var(--dim)}.li div{display:flex;flex-wrap:wrap;gap:8px}.li a{border:1px solid var(--dim);border-radius:22px;padding:9px 16px;min-height:44px;text-decoration:none;font-weight:500}
 footer{background:var(--soft);margin-top:36px;padding-block:26px}footer h2{font-size:22px;margin-bottom:8px}footer p{max-width:70ch;margin:0 0 8px}
 @media(max-width:720px){.hd{display:none}.row{grid-template-columns:44px minmax(0,1fr) 74px}.row .t{grid-column:2/4}.row .when{grid-column:2}.row .st{grid-column:2/4}.row .st select{width:100%}.row .tick{align-self:start}details{margin-inline-start:0}.d{grid-template-columns:minmax(0,1fr)}.facts{gap:22px}}
 </style>
  <div class="hd"><span></span><span>Opportunity</span><span>Deadline</span><span>Fit score</span><span>Status</span></div>
  <div id="list"></div>
+ <section class="li"><h2>Search LinkedIn too</h2><p>LinkedIn does not let other sites copy its jobs. These links open its newest entry-level and associate posts from the last 24 hours.</p><div><a href="https://www.linkedin.com/jobs/search/?keywords=climate+finance&amp;location=Pakistan&amp;f_TPR=r86400&amp;f_E=1%2C2%2C3&amp;sortBy=DD" target="_blank" rel="noopener">Climate finance</a><a href="https://www.linkedin.com/jobs/search/?keywords=programme+officer+development&amp;location=Pakistan&amp;f_TPR=r86400&amp;f_E=1%2C2%2C3&amp;sortBy=DD" target="_blank" rel="noopener">Development programmes</a><a href="https://www.linkedin.com/jobs/search/?keywords=policy+research+analyst&amp;location=Pakistan&amp;f_TPR=r86400&amp;f_E=1%2C2%2C3&amp;sortBy=DD" target="_blank" rel="noopener">Policy research</a><a href="https://www.linkedin.com/jobs/search/?keywords=monitoring+evaluation&amp;location=Pakistan&amp;f_TPR=r86400&amp;f_E=1%2C2%2C3&amp;sortBy=DD" target="_blank" rel="noopener">Monitoring and evaluation</a><a href="https://www.linkedin.com/jobs/search/?keywords=climate+policy+analyst&amp;location=Worldwide&amp;f_TPR=r86400&amp;f_E=1%2C2%2C3&amp;sortBy=DD" target="_blank" rel="noopener">Climate policy, worldwide</a><a href="https://www.linkedin.com/jobs/search/?keywords=sustainable+finance+analyst&amp;location=Worldwide&amp;f_TPR=r86400&amp;f_E=1%2C2%2C3&amp;sortBy=DD" target="_blank" rel="noopener">Sustainable finance, worldwide</a></div></section>
 </main>
 <footer><div class="w"><h2>How the score works</h2>
 <p>Degree match is worth 30 points, experience 30, skills 20, and climate or development focus 20. If a clear must-have is missing, the score is held at 40 or below.</p>
-<p>Listings are chosen for climate, green and development finance, policy, economics, project and evaluation work that asks for up to 2.5 years of experience. International jobs are listed only when they are open to people from any country. Technical finance jobs are left out.</p>
+<p><b>Government jobs</b> includes any public sector job in Pakistan that accepts a business, finance or public policy degree. The other sections are chosen for climate, green and development finance, policy, economics, project and evaluation work that asks for up to 2.5 years of experience. International jobs are listed only when they are open to people from any country. Technical finance jobs are left out.</p>
 <p>It estimates how well a listing fits the resume. It is not the chance of being selected. Scores marked “about” come from keywords or a quick look, so read the full listing.</p>
 <p id="upd"></p>
-<p>Ticks, notes and listings you add are saved only in this browser. The list updates every morning. To search sooner, <a href="https://github.com/habib-raza/habibjobs/actions/workflows/update.yml">run the update on GitHub</a>, then press Refresh a few minutes later.</p></div></footer>
+<p>Ticks, notes and listings you add are saved only in this browser. The list updates twice a day, at about 7:20 am and 6:20 pm in Pakistan, and this page reloads it while it is open. To search sooner, <a href="https://github.com/habib-raza/habibjobs/actions/workflows/update.yml">run the update on GitHub</a>, then press Refresh a few minutes later.</p></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const SEC={local:'Local jobs',intl:'International jobs',intern:'Internships and fellowships',phd:'PhD',masters:"Master's"};
+const SEC={govt:'Government jobs',local:'Local jobs',intl:'International jobs',intern:'Internships and fellowships',phd:'PhD',masters:"Master's"};
 const ST={'':'To review',interested:'Interested',applying:'Applying',applied:'Applied',skip:'Not for me'};
 const PART=[['Degree',30],['Experience',30],['Skills',20],['Focus',20]];
 let jobs=[],marks={},ready=false,late=false,open=new Set(),again=false;
@@ -155,7 +157,7 @@ function row(j){const m=mk(j.id),s=sc(j),w=when(j),u=/^https:\/\//.test(j.url||'
  <div class="sc${s>=70?' hi':''}">${s==null?'<span>No score</span>':`${j.seen===false?'<small>about </small>':''}<b class="num">${s}</b><u><i style="width:${Math.max(0,Math.min(100,s))}%"></i></u>`}</div>
  <div class="st"><select data-k="status" aria-label="Status: ${esc(j.title)}">${Object.entries(ST).map(([k,n])=>`<option value="${k}"${(m.status||'')===k?' selected':''}>${n}</option>`).join('')}</select></div></div>
  <details${open.has(j.id)?' open':''}><summary>${m.note?'Details and your note':'Details and notes'}</summary><div class="d"><div>
- ${j.pay?`<p><b>Pay:</b> ${esc(j.pay)}</p>`:''}${j.why?`<p><b>Why it fits:</b> ${esc(j.why)}</p>`:''}${j.gap?`<p><b>Watch out:</b> ${esc(j.gap)}</p>`:''}
+ ${j.pay?`<p><b>Pay:</b> ${esc(j.pay)}</p>`:''}${j.why?`<p><b>Why it fits:</b> ${esc(j.why)}</p>`:''}${j.gap?`<p><b>Watch out:</b> ${esc(j.gap)}</p>`:''}${j.via?`<p><b>Found on:</b> ${esc(j.via)}</p>`:''}
  <div class="lk">${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open listing</a>`:''}${j.own?'<button class="btn q" type="button" data-do="edit">Edit</button><button class="btn q" type="button" data-do="del">Delete</button>':''}</div></div>
  <div>${Array.isArray(j.s)?PART.map(([n,x],i)=>`<div class="pt"><span>${n}</span><u><i style="width:${j.s[i]/x*100}%"></i></u><span>${j.s[i]}/${x}</span></div>`).join('')+(j.cap?'<p>Held at 40: a must-have is missing.</p>':''):''}
  <label>Your note<textarea data-k="note" maxlength="2000">${esc(m.note)}</textarea></label></div></div></details></article>`}
@@ -203,6 +205,8 @@ async function load(btn){const had=new Set(jobs.map(j=>j.id));$('ref').disabled=
  }catch{say(ready?'Could not refresh. Check your connection and try again.':'The listings could not be loaded. Check your connection and press Refresh.');late=true}
  $('ref').disabled=false;draw()}
 $('ref').onclick=()=>load(true);
+let loaded=Date.now();const again2=()=>{if(!document.hidden&&Date.now()-loaded>36e5){loaded=Date.now();load()}};
+setInterval(again2,6e4);document.addEventListener('visibilitychange',again2);
 addEventListener('storage',e=>{if(e.key==='hj-marks'){marks=read('marks');draw()}if(e.key==='hj-own'){own=read('own');join();draw()}});
 load();
 }</script>

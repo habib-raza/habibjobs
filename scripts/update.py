@@ -1,52 +1,36 @@
-"""Finds new openings, scores them and updates site/jobs.json. Uses only Python's standard library."""
-import html, json, os, re, sys, urllib.request
+"""Finds new openings, checks them, scores them and updates site/jobs.json. Uses only Python's standard library."""
+import json, re, sys
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import sources
+from sources import in_pakistan, when
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 JOBS, STATUS = ROOT / "site/jobs.json", ROOT / "site/status.json"
 NOW = datetime.now(timezone.utc)
-IN_PAKISTAN = []  # every GGGI post in Pakistan, shown in status.json even if it scores low
-LEFT_OUT = []  # jobs that were found but do not pass the rules, with the reason
 TODAY = (NOW + timedelta(hours=5)).date().isoformat()  # Pakistan date
 
 
-def get(url, body=None):
-    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
-                                 headers={"Content-Type": "application/json", "User-Agent": "habibjobs/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
-
-
-def plain(text):
-    text = html.unescape(html.unescape(text or ""))
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip()
-
-
-def when(value):
-    try:
-        d = datetime.fromisoformat((value or "").replace("Z", "+00:00"))
-        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
-    except ValueError:
-        return None
-
-
-def years_needed(text):
-    """Years of experience asked for from someone with a master's, or None if the text does not say."""
+def years_needed(text, several=False):
+    """Years of experience asked for from someone with a master's, or None if the text does not say.
+    With several posts in one advert, the easiest one counts."""
     words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
     t = re.sub(r"\b(" + "|".join(words) + r")\b", lambda m: str(words[m[1]]), text.lower())
     found, masters = [], []
     for m in re.finditer(r"(\d{1,2})\s*(?:\(\d+\)\s*)?(?:\+|-\s*\d+|–\s*\d+|to \d+|or more)?\s*(?:\+\s*)?years?\b", t):
-        n, after, before = int(m[1]), t[m.end():m.end() + 90], t[max(0, m.start() - 110):m.start()]
+        n, after, before = int(m[1]), t[m.end():m.end() + 90], t[max(0, m.start() - 280):m.start()]
         near = re.split(r"[;•]|\.\s", after)[0]
         if not 0 < n <= 15 or re.match(r"\s*(of age|old)\b", after) or not ("experience" in near or "experience" in before[-40:]):
             continue
         degrees = re.findall(r"master|advanced (?:university )?degree|bachelor|first[- ]level|university degree", re.split(r"[;•]|\.\s", before)[-1])
         (masters if degrees and degrees[-1][:3] in ("mas", "adv") else found).append(n)
+    pick = min if several else max
     if masters:
-        return max(masters)
-    return max(found) if found else None  # the longest one, so "5 years, 2 of them in research" counts as 5
+        return pick(masters)
+    return pick(found) if found else None  # the longest one, so "5 years, 2 of them in research" counts as 5
 
 
 def has(words, text):
@@ -59,23 +43,33 @@ def interests(title, text):
     for name, words in CFG["interests"].items():
         in_title = len(has(words, title))
         count = sum(text.count(w) for w in has(words, text))
-        if in_title or count >= 2:
+        if in_title or count >= 3:
             rank[name] = (in_title > 0, count)
     return sorted(rank, key=rank.get, reverse=True)
+
+
+def text_hits(text):
+    """How often a text mentions any of the interests, to tell a real match from a passing mention."""
+    return sum(text.lower().count(w) for words in CFG["interests"].values() for w in words)
 
 
 LOCAL_ONLY = [r"country scale", r"\bnational(?:'s)? salary scale", r"\bnational position\b", r"not include relocation", r"no relocation",
               r"local(?:ly)?[- ](?:recruit|hire|based contract)", r"\bnationals? only\b", r"only (?:open )?(?:to|for) \w+ (?:nationals|citizens)",
               r"must (?:be|hold)[^.;]{0,30}\b(?:national|citizen|nationality|citizenship)\b(?![^.;]{0,40}\bmember)", r"nationals? of (?:the )?(?:host|duty)",
               r"(?:right|authori[sz]ation|authori[sz]ed|eligible|permit) to (?:live and )?work in", r"\bnpsa\b", r"\bno-?[abcd]\b(?= |,|\))",
-              r"\bnational (?:officer|consultant|professional officer)", r"\b\w+ national with a\b"]
+              r"\bnational (?:officer|consultant|professional officer)", r"\b\w+ national with a\b", r"national (?:personnel service|psa\b)",
+              r"nationals? (?:applicants?|candidates?) only", r"(?:open|only) (?:for|to) nationals", r"pre-selected by", r"\((?:national|local)[^)]*only\)",
+              r"(?:already|currently) (?:be )?(?:based|residing|living) in", r"\blocal consultant"]
 EVERYONE = [r"international scale", r"(?:all|any) nationalit(?:y|ies)", r"any nationality", r"internationally recruited", r"international recruitment",
             r"international(?:ly)? (?:professional|competitive)", r"nationals of (?:all|developing|member)", r"\bipsa\b", r"relocation (?:benefits|allowance|grant)",
             r"visa (?:support|sponsorship)"]
 
 
-def open_to_all(title, text, place):
-    """True, False, or None when the listing does not say. Local-only wording always wins."""
+def open_to_all(title, text, place, everyone=None):
+    """True, False, or None when the listing does not say. Local-only wording always wins.
+    everyone is what the grade says: a UN "P" post is hired worldwide, a "G" or "NO" post locally."""
+    if everyone is not None:
+        return everyone and not re.search(r"pre-selected by|nationals? only|only (?:open )?to nationals|\blocal consultant|\bnational consultant", f"{title} {text}".lower())
     t = f" {title} {text} ".lower()
     if any(re.search(p, t) for p in LOCAL_ONLY):
         return False
@@ -85,131 +79,235 @@ def open_to_all(title, text, place):
 
 
 def languages(text):
-    return [w for w in CFG["other_languages"] if re.search(rf"(fluen\w*|proficien\w*|native|required|command of)[^.;]{{0,40}}\b{w}\b|\b{w}\b[^.;]{{0,25}}(is required|fluen\w*|proficien\w*)", text.lower())]
+    """Languages the job needs, other than English. Ones that are only an advantage do not count."""
+    t, need = text.lower(), []
+    for w in CFG["other_languages"]:
+        for m in re.finditer(rf"\b{w}\b", t):
+            before, after = re.split(r"[.;:]", t[:m.start()][-70:])[-1], re.split(r"[.;:]", t[m.end():][:80])[0]
+            wanted = re.search(r"fluen|proficien|native|required|command of|mandatory|working knowledge", before) or re.search(r"is required|are required|fluen|proficien|mandatory", after)
+            if wanted and not re.search(r"advantage|desirable|asset|prefer|\bor\b|official|working languages|plus\b|beneficial", before + after):
+                need.append(w)
+                break
+    return need
 
 
-def score(title, text, years, sec, topics):
+SCAM = [r"registration fee", r"refundable deposit", r"security deposit", r"guaranteed (?:job|visa)", r"visa on arrival job", r"earn (?:up to )?(?:rs|pkr|\$|usd)[^.;]{0,20}(?:daily|per day|a day)",
+        r"no interview", r"(?:pay|send|transfer)[^.;]{0,40}(?:easypaisa|jazzcash|western union)", r"investment required", r"telegram", r"agent fee", r"processing fee"]
+
+
+def looks_wrong(j):
+    """First check that a post is genuine: a named employer, a real link and deadline, and no signs of a scam."""
+    text = f"{j['title']} {j['text']}".lower()
+    if not j["url"].startswith("https://") or not j["title"].strip():
+        return "no proper link"
+    if any(re.search(p, text) for p in SCAM):
+        return "asks for money or looks like a scam"
+    if j["closes"] and j["closes"] > NOW + timedelta(days=400):
+        return "deadline looks wrong"
+    if j.get("via", "").startswith(("Ilmkidunya", "BrightSpyre")) and not j["closes"]:
+        return "no deadline"
+    return None
+
+
+def degree_fit(j):
+    """(fits, degrees) for a government job: does it accept one of the person's degrees?"""
+    if j.get("degrees"):  # the employer's own list
+        fits = [d for d in j["degrees"] if re.search(CFG["my_degrees"], d.lower())]
+        return bool(fits), fits
+    t = j["text"].lower()
+    named = [m[0] for m in re.finditer(CFG["my_degrees"] + "|" + CFG["my_degree_fields"], t)]
+    level = re.search(r"bachelor|master|graduat|16[- ]years?|sixteen years|\bbs\b|\bbba\b|\bmba\b|\bm\.?a\b|degree|14[- ]years?", t)
+    return bool(level and named), named
+
+
+def other_province(j):
+    """The province a job is reserved for, when that is not the person's own."""
+    if j.get("domicile"):
+        d = " ".join(j["domicile"]).lower()
+        return None if re.search(CFG["domicile_ok"], d) else ", ".join(j["domicile"])[:80]
+    commission = re.search(r"(?i)\b(punjab|sindh|balochistan|azad jammu|ajk)\b.*(public service commission|police)|\b(ppsc|spsc|bpsc)\b", f"{j['org']} {j['title']}")
+    if commission:
+        return (commission[1] or commission[3]).title()
+    t = j["text"].lower()
+    near = " ".join(t[max(0, m.start() - 80):m.end() + 120] for m in re.finditer(r"domicile", t))
+    found = re.findall(r"punjab|sindh|balochistan|gilgit|azad jammu|islamabad capital", near)
+    return ", ".join(dict.fromkeys(f.title() for f in found)) if found and not re.search(CFG["domicile_ok"], near) else None
+
+
+def score(title, text, years, sec, topics, fits=()):
     t = f" {title} {text} ".lower()
     hits = lambda words: [w for w in words if w in t]
     deg, ski, foc = hits(CFG["degree_words"]), hits(CFG["skill_words"]), hits(CFG["focus_words"])
-    s = [min(28, 12 + 5 * len(deg)),
-         14 if years is None else 24,
-         min(20, 3 * len(ski)), min(20, 4 * len(foc))]
+    s = [27 if fits else min(28, 12 + 5 * len(deg)), 14 if years is None else 24, min(20, 3 * len(ski)), min(20, 4 * len(foc))]
     gaps = []
     lang = languages(text)
     if lang:
-        gaps.append("May need " + " or ".join(w.title() for w in lang) + ".")
-    if re.search(r"(must be|open (only )?to|only) [^.;]{0,30}nationals", t):
+        gaps.append("May need " + " and ".join(w.title() for w in lang) + ".")
+    if sec not in ("govt", "local") and re.search(r"(must be|open (only )?to|only) [^.;]{0,30}nationals", t):
         gaps.append("May be limited to certain nationalities.")
     cap = bool(gaps)
-    why = "Matches your interests: " + ", ".join(topics[:3]) + "."
-    gap = " ".join(gaps) or ("Experience needed is not clear. Read the listing." if years is None else f"Asks for {years} year{'s' if years > 1 else ''} of experience.")
+    why = "Matches your interests: " + ", ".join(topics[:3]) + "." if topics else ""
+    gap = " ".join(gaps) or ("Experience needed is not clear. Read the listing." if years is None else "No experience needed." if years == 0 else f"Asks for {years} year{'s' if years > 1 else ''} of experience.")
     return s, cap, why, gap
 
 
-def reason_out(title, place, text, years, sec, topics):
+def skip(title, govt=False):
+    """Support, senior and unrelated posts, judged by the title alone."""
+    lists = ("govt_skip_titles",) if govt else ("skip_titles", "technical_finance_titles", "other_professions")
+    return next((k for k in lists if any(re.search(rf"\b{re.escape(w)}s?\b", title.lower()) for w in CFG[k])), None)
+
+
+WORDS = {"technical_finance_titles": "technical finance", "skip_titles": "senior or support post", "other_professions": "another profession", "govt_skip_titles": "not a graduate post"}
+
+
+def reason_out(j, sec, years, topics):
     """Why a job does not belong on the site, or None if it does."""
-    words = lambda key: any(re.search(rf"\b{re.escape(w)}s?\b", title.lower()) for w in CFG[key])
-    if words("technical_finance_titles"):
-        return "technical finance"
-    if words("skip_titles"):
-        return "senior or support post"
+    if j["closes"] and j["closes"] < NOW:
+        return "closed"
+    out = looks_wrong(j) or WORDS.get(skip(j["title"], sec == "govt"))
+    if out:
+        return out
     if years is not None and years > CFG["max_years"]:
         return f"asks for {years} years"
+    if years is None and sec == "intl" and re.search(r"\b(senior|expert|lead)\b", j["title"].lower()):
+        return "senior or support post"
+    if sec == "govt":  # any subject is fine here, as long as the degree and the province fit
+        if other_province(j):
+            return "reserved for " + other_province(j)
+        return None if degree_fit(j)[0] else "your degree is not accepted or not named"
     if not topics:
         return "not one of your interests"
-    if sec == "intl":
-        everyone = open_to_all(title, text, place)
-        if not everyone:
-            return "for locals" if everyone is False else "does not say it is open to everyone"
-        if languages(text):
-            return "needs " + " or ".join(w.title() for w in languages(text))
-    return None
-
-
-def listing(key, title, org, place, url, closes, text, years, section):
-    if closes and closes < NOW:
+    if sec == "phd":
+        t = j["text"].lower()
+        if not any(w in t for w in ("economic", "public policy", "social science", "development studies", "finance", "governance")):
+            return "another subject"
+        if re.search(r"(?:uk|home)[^.;]{0,30}(?:students|applicants|candidates|fee[- ]status)? only|only (?:open|available) to (?:uk|home)|open to (?:uk|home) (?:students|applicants)(?! and)", t):
+            return "UK students only"
+        if not re.search(r"fully[- ]funded|stipend|studentship|scholarship|salary", t):
+            return "no funding"
         return None
-    topics = interests(title, text)
-    out = reason_out(title, place, text, years, section, topics)
-    if not out:
-        s, cap, why, gap = score(title, text, years, section, topics)
-        if (min(40, sum(s)) if cap else sum(s)) >= CFG["minimum_score"]:
-            return key, dict(sec=section, title=title[:140], org=org, place=place, url=url,
-                             closes=closes.isoformat() if closes else None, s=s, cap=cap, pay="", why=why, gap=gap,
-                             seen=False, src="auto", added=TODAY)
-        out = "low score"
-    LEFT_OUT.append(f"{title[:90]}, {place}: {out}")
-    return None
+    if len(topics) == 1 and not interests(j["title"], "") and text_hits(j["text"]) < 6:
+        return "not one of your interests"
+    if sec == "local" or j.get("sec") == "local" or in_pakistan(j["place"]):
+        return None
+    everyone = open_to_all(j["title"], j["text"], j["place"], j.get("everyone"))
+    if not everyone:
+        return "for locals" if everyone is False else "does not say it is open to everyone"
+    return "needs " + " and ".join(w.title() for w in languages(j["text"])) if languages(j["text"]) else None
 
 
-def section(title, place, kind=""):
-    if re.search(r"\bintern(ship)?s?\b|fellow|trainee", (title + " " + kind).lower()):
+def section(j):
+    if j.get("sec") in ("govt", "phd", "intern"):
+        return j["sec"]
+    if re.search(r"\bintern(ship)?s?\b|fellow|trainee", j["title"].lower()):
         return "intern"
-    return "local" if "pakistan" in place.lower() or "islamabad" in place.lower() else "intl"
+    return "local" if j.get("sec") == "local" or in_pakistan(j["place"]) else "intl"
 
 
-def greenhouse():
-    for b in CFG["greenhouse_boards"]:
-        IN_PAKISTAN.clear()
-        for j in get(f"https://boards-api.greenhouse.io/v1/boards/{b['token']}/jobs?content=true")["jobs"]:
-            text, place = plain(j.get("content")), (j.get("location") or {}).get("name", "")
-            if "pakistan" in place.lower() or "islamabad" in place.lower():
-                IN_PAKISTAN.append(f"{j['title'].strip()} (closes {j.get('application_deadline') or 'not stated'})")
-            yield listing(f"gh-{j['id']}", j["title"].strip(), b["org"], place, j["absolute_url"],
-                          when(j.get("application_deadline")), text, years_needed(text), section(j["title"], place))
+def listing(j):
+    """(what goes on the site, None) or (None, why it was left out)."""
+    sec, text = section(j), j["text"]
+    years = j["years"] if j.get("years") is not None else years_needed(text, j.get("several") or sec == "govt")
+    if years is None and re.search(r"fresh (?:and [a-z]+ )?graduates|no (?:prior |previous )?experience (?:is )?(?:needed|required)|freshers", text.lower()):
+        years = 0
+    topics = interests(j["title"], text)
+    if sec == "intern" and years is None:
+        years = 0
+    out = reason_out(j, sec, years, topics)
+    if out:
+        return None, out
+    fits = degree_fit(j)[1] if sec == "govt" else []
+    s, cap, why, gap = score(j["title"], text, years, sec, topics, fits)
+    if sec == "govt":
+        s[3] = s[3] if topics else min(s[3], 4)
+        named = list(dict.fromkeys(f.upper() if len(f) < 5 else f for f in (x.strip(" ,").replace("commerce, ", "") for x in fits)))[:3]
+        why = f"Accepts your degree ({', '.join(named)}). {why}".strip()
+        age = j.get("age") or (re.search(r"(?i)(?:maximum age|age limit|max(?:imum)?\.? age)[^.]{0,70}?(\d{2})", text) or [None, None])[1]
+        extra = [f"Age limit: {age}{'' if 'year' in str(age) else ' years'}." if age else "", "Several posts in one advert, so check which one fits you." if j.get("several") else "",
+                 "The advert does not name the employer, so check the original before you share your documents." if re.fullmatch(r"(?i)(?:a )?(?:government company|public sector organi[sz]ation|government organi[sz]ation|government department)", j["org"]) else "",
+                 "Check the domicile rules." if re.search(r"(?i)\b(punjab|sindh|balochistan)\b", j["org"]) else ""]
+        gap = " ".join([gap] + [x for x in extra if x])
+    if sec == "phd":
+        gap = "Check the fees and funding for international students, and the entry grades."
+    if j.get("sec") == "intern" and j.get("via") == "UN Careers":
+        gap = "You must be enrolled, or have graduated within the last year. Check the exact rule in the listing."
+    low = (min(40, sum(s)) if cap else sum(s)) < CFG["minimum_score"]
+    if low and sec != "govt":
+        return None, "low score"
+    if sec == "govt":
+        cap = False
+    return dict(sec=sec, title=j["title"][:140], org=j["org"][:120], place=j["place"][:90], url=j["url"], closes=j["closes"].isoformat() if j["closes"] else None,
+                s=s, cap=cap, pay=j.get("pay", ""), why=why, gap=gap, via=j.get("via", ""), seen=False, src="auto", added=TODAY), None
 
 
-def reliefweb():
-    app = os.environ.get("RELIEFWEB_APPNAME", "").strip()
-    if not app:
-        raise LookupError("waiting for your approved app name")
-    level = {"0-2 years": 2, "3-4 years": 3, "5-9 years": 5, "10+ years": 10}
-    fields = ["title", "url", "body", "date.closing", "country.name", "source.name", "type.name", "experience.name"]
-    pakistan = {"field": "country.name", "value": "Pakistan"}
-    early = {"operator": "AND", "conditions": [{"field": "experience.name", "value": "0-2 years"},
-                                               {"field": "theme.name", "value": "Climate Change and Environment"}]}
-    for flt in (pakistan, early):
-        data = get(f"https://api.reliefweb.int/v2/jobs?appname={app}",
-                   {"limit": 100, "sort": ["date.created:desc"], "filter": flt, "fields": {"include": fields}})
-        for row in data["data"]:
-            f, names = row["fields"], lambda k: ", ".join(x["name"] for x in row["fields"].get(k) or [])
-            text, place = plain(f.get("body")), names("country")
-            years = level.get(names("experience")) or years_needed(text)
-            yield listing(f"rw-{row['id']}", f["title"].strip(), names("source"), place, f["url"],
-                          when((f.get("date") or {}).get("closing")), text, years, section(f["title"], place, names("type")))
+SOURCES = [  # official sites first, so that they win when the same job is found twice
+    ("GGGI", "gh", sources.gggi), ("UN Careers", "un", sources.un_careers), ("IOM", "iom", lambda: sources.iom(skip)), ("UNDP", "undp", lambda: sources.undp(skip)),
+    ("National Jobs Portal", "njp", lambda: sources.njp(lambda t: skip(t, True))), ("ReliefWeb", "rw", sources.reliefweb), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
+    ("Ilmkidunya", "ikd", lambda: sources.ilmkidunya(lambda t: skip(t, True))), ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
+COMPLETE = {"gh", "un", "iom", "undp", "njp"}  # these list every open job, so one that disappears was withdrawn
+
+
+def same(d):
+    """The same job on two sites gets the same name, whatever reference numbers they add."""
+    title = re.sub(r"\([^)]*\)|\b(?:va|req|ref|job)\w*\d\w*\b|\b\d{4,}\b|,? ?\bp-?[1-5]\b", " ", d["title"].lower())
+    return re.sub(r"[^a-z0-9]+", " ", title).strip()
+
+
+def twin(d, jobs):
+    """The key of a listing that is already on the site for this job, if there is one."""
+    day = (d["closes"] or "")[:10]
+    for k, o in jobs.items():
+        if o["url"].split("?")[0] == d["url"].split("?")[0] and re.search(r"\d{4,}|jobs/\w{20,}", d["url"]):
+            return k
+        if same(o) == same(d) and (d["org"][:6].lower() == o["org"][:6].lower() or (o["closes"] or "")[:10] == day):
+            return k
 
 
 def main():
     jobs = json.loads(JOBS.read_text(encoding="utf-8"))
-    same = lambda d: re.sub(r"[^a-z0-9]+", " ", f"{d['title']} {d['org']}".lower()).strip()
-    known, added, report = {same(d): k for k, d in jobs.items()}, 0, []
-    for name, source in (("GGGI", greenhouse), ("ReliefWeb", reliefweb)):
+    added, report, left_out = 0, [], []
+    for name, prefix, source in SOURCES:
+        why, live, kept, count = Counter(), set(), 0, 0
         try:
-            rows = [r for r in source() if r]
-            for key, d in rows:
-                if key in jobs:
+            for j in source():
+                count += 1
+                d, out = listing(j)
+                if out:
+                    why[re.sub(r"asks for \d+ years", "asks for more experience", re.sub(r"^(needs|reserved for) .*", r"\1 something else", out))] += 1
+                    if out not in ("closed", "for locals", "senior or support post", "not a graduate post", "not one of your interests") and len(left_out) < 250:
+                        left_out.append(f"{name}: {j['title'][:80]}, {j['place'][:40]}: {out}")
+                    continue
+                key = j["key"]
+                live.add(key)
+                kept += 1
+                if key in jobs and jobs[key].get("src") == "auto":
                     jobs[key] = {**d, "added": jobs[key]["added"]}
-                elif same(d) in known:  # added by hand: keep its score, use the official link and deadline
-                    mine = jobs[known[same(d)]]
-                    if not mine["closes"] or mine.get("est") or name == "GGGI":
-                        mine.update(closes=d["closes"] or mine["closes"], url=d["url"]); mine.pop("est", None)
-                else:
-                    jobs[key] = d; known[same(d)] = key; added += 1
-            if name == "GGGI":  # the feed is complete, so anything missing from it was withdrawn or no longer fits
-                live = {k for k, _ in rows}
+                    continue
+                other = twin(d, {k: v for k, v in jobs.items() if k != key})
+                if other:  # already here from another site or added by hand
+                    mine = jobs[other]
+                    if mine.get("src") != "auto" and prefix in COMPLETE:  # keep the hand-made score, use the official deadline
+                        mine.update(closes=d["closes"] or mine["closes"], url=d["url"])
+                        mine.pop("est", None)
+                    live.add(other)
+                    continue
+                jobs[key] = d
+                added += 1
+            if prefix in COMPLETE:
                 for k, d in jobs.items():  # kept but marked, so it still shows for someone who applied
-                    if k.startswith("gh-") and k not in live:
+                    if k.startswith(prefix + "-") and d.get("src") == "auto" and k not in live:
                         d["out"] = True
-            report.append({"name": name, "ok": True, "note": f"{len(rows)} matching"})
+            report.append({"name": name, "ok": True, "note": f"{count} read, {kept} matching", "left_out": dict(why.most_common())})
         except Exception as e:  # one broken source must never wipe or block the rest
-            report.append({"name": name, "ok": False, "note": str(e)[:120]})
-            print(f"{name}: {e}", file=sys.stderr)
+            report.append({"name": name, "ok": False, "note": f"{type(e).__name__}: {e}"[:160]})
+            print(f"{name}: {type(e).__name__}: {e}", file=sys.stderr)
     old = NOW - timedelta(days=365)
     jobs = {k: d for k, d in jobs.items() if not (d.get("src") == "auto" and when(d["closes"]) and when(d["closes"]) < old)}
     JOBS.write_text(json.dumps(jobs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    STATUS.write_text(json.dumps({"at": NOW.isoformat(timespec="seconds"), "added": added, "gggi_pakistan": IN_PAKISTAN, "sources": report, "left_out": LEFT_OUT}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Added {added}. {report}")
+    STATUS.write_text(json.dumps({"at": NOW.isoformat(timespec="seconds"), "added": added, "sources": report, "left_out": left_out}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Added {added}.", *[f"{r['name']}: {r['note']}" for r in report], sep="\n")
+    if not any(r["ok"] for r in report):
+        sys.exit("No source could be read.")
 
 
 if __name__ == "__main__":

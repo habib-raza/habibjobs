@@ -1,0 +1,16 @@
+name: Test job sources
+on:
+  push:
+    branches: [source-test]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update.py 2>&1 | tee site/log.txt
+      - run: |
+          git config user.name "habibjobs bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf scripts/__pycache__; git add site && git commit -qm "Source test results" && git push

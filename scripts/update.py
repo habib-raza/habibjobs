@@ -22,7 +22,7 @@ def years_needed(text):
     for m in re.finditer(r"(\d{1,2})\s*(?:\(\d+\)\s*)?(?:\+|-\s*\d+|–\s*\d+|to \d+|or more)?\s*(?:\+\s*)?years?\b", t):
         n, after, before = int(m[1]), t[m.end():m.end() + 90], t[max(0, m.start() - 280):m.start()]
         near = re.split(r"[;•]|\.\s", after)[0]
-        if not 0 < n <= 15 or re.match(r"\s*(of age|old)\b", after) or not ("experience" in near or "experience" in before[-40:]):
+        if not 0 <= n <= 15 or re.match(r"\s*(of age|old)\b", after) or not ("experience" in near or "experience" in before[-40:]):
             continue
         degrees = re.findall(r"master|advanced (?:university )?degree|bachelor|first[- ]level|university degree", re.split(r"[;•]|\.\s", before)[-1])
         (masters if degrees and degrees[-1][:3] in ("mas", "adv") else found).append(n)

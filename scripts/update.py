@@ -97,7 +97,7 @@ SCAM = [r"registration fee", r"refundable deposit", r"security deposit", r"guara
 
 def looks_wrong(j):
     """First check that a post is genuine: a named employer, a real link and deadline, and no signs of a scam."""
-    text = f"{j['title']} {j['text']}".lower()
+    text = re.sub(r"[^.;]*(?:not|never) (?:charge|ask)[^.;]*", " ", f"{j['title']} {j['text']}".lower())  # "we do not charge a fee" is no warning sign
     if not j["url"].startswith("https://") or not j["title"].strip():
         return "no proper link"
     if re.search(r"(?i)^(?:a |an |the )?(?:reputed |leading |private |multinational )*(?:private )?(?:company|organi[sz]ation|firm|limited)$", j["org"].strip()):
@@ -123,6 +123,8 @@ def degree_fit(j):
     if re.search(r"(?i)lecturer|teacher", j["title"]) and not re.search(r"business administration|public policy|management sciences|\bbba\b", t):
         return False, []
     level = re.search(r"bachelor|master|graduat|16[- ]years?|sixteen years|\bbs\b|\bbba\b|\bmba\b|\bm\.?a\b|degree|14[- ]years?", t)
+    if not level and re.search(r"(?i)officer|manager|assistant director|deputy|analyst|associate|trainee|research|coordinator|registrar|economist", j["title"]):
+        return True, []  # the degree is only in the picture of the advert, so list it with a warning
     return bool(level and named), named
 
 
@@ -185,7 +187,7 @@ def reason_out(j, sec, years, topics):
         return "not one of your interests"
     if sec == "phd":
         t = j["text"].lower()
-        if sum(t.count(w) for w in ("economi", "public policy", "social science", "development studies", "finance", "policy")) < 5:
+        if not re.search(r"(?i)polic|econom|financ|governance|energy transition|climate justice|social protection|sustainable development|public administration", j["title"]) or sum(t.count(w) for w in ("economi", "public policy", "social science", "development studies", "finance", "policy")) < 5:
             return "another subject"
         if re.search(r"(?:uk|home)[^.;]{0,30}(?:students|applicants|candidates|fee[- ]status)? only|only (?:open|available) to (?:uk|home)|open to (?:uk|home) (?:students|applicants)(?! and)", t):
             return "UK students only"
@@ -229,7 +231,9 @@ def listing(j):
     if sec == "govt":
         s[3] = s[3] if topics else min(s[3], 4)
         named = list(dict.fromkeys(f.upper() if len(f) < 5 else f for f in (x.strip(" ,").replace("commerce, ", "") for x in fits)))[:3]
-        why = f"Accepts your degree ({', '.join(named)}). {why}".strip()
+        why = (f"Accepts your degree ({', '.join(named)}). " if named else "") + why
+        if not named:
+            gap = "The degree is not in the text. Open the advert picture to check it before you apply."
         age = j.get("age") or (re.search(r"(?i)(?:maximum age|age limit|max(?:imum)?\.? age)[^.]{0,70}?(\d{2})", text) or [None, None])[1]
         extra = [f"Age limit: {age}{'' if 'year' in str(age) else ' years'}." if age else "", "Several posts in one advert, so check which one fits you." if j.get("several") else "",
                  "The advert does not name the employer, so check the original before you share your documents." if re.fullmatch(r"(?i)(?:a )?(?:government company|public sector organi[sz]ation|government organi[sz]ation|government department)", j["org"]) else "",
@@ -240,7 +244,7 @@ def listing(j):
     if j.get("sec") == "intern" and j.get("via") == "UN Careers":
         gap = "You must be enrolled, or have graduated within the last year. Check the exact rule in the listing."
     low = (min(40, sum(s)) if cap else sum(s)) < CFG["minimum_score"]
-    if low and sec != "govt":
+    if low and sec != "govt" and not interests(j["title"], ""):
         return None, "low score"
     if sec == "govt":
         cap = False
@@ -283,6 +287,9 @@ def main():
                 count += 1
                 d, out = listing(j)
                 if out:
+                    for o in jobs.values():  # a listing added by hand before its requirements were known
+                        if o["url"] == j["url"] and o.get("seen") is False and out.startswith("asks for"):
+                            o["out"] = True
                     why[re.sub(r"asks for \d+ years", "asks for more experience", re.sub(r"^(needs|reserved for|looks like a scam) .*", r"\1", out))] += 1
                     if out not in ("closed", "for locals", "senior or support post", "not a graduate post", "not one of your interests") and noted < 60:
                         noted += 1

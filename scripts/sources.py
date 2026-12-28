@@ -138,10 +138,11 @@ def oracle(host, site, org, prefix, wanted):
             everyone = False
         elif re.search(r"(?i)professional|international|\bIPSA|\bP-?\d\b", kind) or re.search(r"\(P\)", r["Title"]):
             everyone = True
+        intern = bool(re.search(r"(?i)\bintern(ship)?\b", kind + " " + r["Title"]))
         yield dict(key=f"{prefix}-{r['Id']}", title=r["Title"].strip(), org=flex.get("Agency") or org, place=d.get("PrimaryLocation") or "",
                    url=f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r['Id']}", closes=when(d.get("ExternalPostedEndDate") or r.get("PostingEndDate")),
                    text=" ".join(plain(d.get(k)) for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr")),
-                   everyone=everyone, sec="intern" if re.search(r"(?i)\bintern(ship)?\b", kind + " " + r["Title"]) else None, via=f"{org} careers")
+                   everyone=everyone or intern, sec="intern" if intern else None, via=f"{org} careers")
 
 
 def iom(skip):

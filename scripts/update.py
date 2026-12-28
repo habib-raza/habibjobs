@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 JOBS, STATUS = ROOT / "site/jobs.json", ROOT / "site/status.json"
 NOW = datetime.now(timezone.utc)
+IN_PAKISTAN = []  # every GGGI post in Pakistan, shown in status.json even if it scores low
 TODAY = (NOW + timedelta(hours=5)).date().isoformat()  # Pakistan date
 
 
@@ -39,7 +40,7 @@ def years_needed(text):
     return min(found) if found else None
 
 
-def score(title, text, years):
+def score(title, text, years, sec):
     t = f" {title} {text} ".lower()
     hits = lambda words: [w for w in words if w in t]
     deg, ski, foc = hits(CFG["degree_words"]), hits(CFG["skill_words"]), hits(CFG["focus_words"])
@@ -54,9 +55,13 @@ def score(title, text, years):
         gaps.append("May need " + " or ".join(w.title() for w in lang) + ".")
     if re.search(r"(must be|open (only )?to|only) [^.;]{0,30}nationals", t):
         gaps.append("May be limited to certain nationalities.")
+    if sec == "intl" and re.search(r"assistant|administrat|procurement|driver", title.lower()):
+        gaps.append("Support posts like this are usually hired locally.")
     cap = bool(gaps)
     why = "Matches: " + ", ".join(dict.fromkeys(w.strip() for w in (foc + ski)[:5])) + "." if foc or ski else ""
     gap = " ".join(gaps) or ("Experience needed is not clear. Read the listing." if years is None else f"Asks for {years} year{'s' if years > 1 else ''} of experience.")
+    if sec == "intl" and not cap:
+        gap += " Check that it is open to people from outside the country."
     return s, cap, why, gap
 
 
@@ -65,7 +70,7 @@ def listing(key, title, org, place, url, closes, text, years, section):
         return None
     if closes and closes < NOW:
         return None
-    s, cap, why, gap = score(title, text, years)
+    s, cap, why, gap = score(title, text, years, section)
     if (min(40, sum(s)) if cap else sum(s)) < CFG["minimum_score"]:
         return None
     return key, dict(sec=section, title=title[:140], org=org, place=place, url=url,
@@ -81,8 +86,11 @@ def section(title, place, kind=""):
 
 def greenhouse():
     for b in CFG["greenhouse_boards"]:
+        IN_PAKISTAN.clear()
         for j in get(f"https://boards-api.greenhouse.io/v1/boards/{b['token']}/jobs?content=true")["jobs"]:
             text, place = plain(j.get("content")), (j.get("location") or {}).get("name", "")
+            if "pakistan" in place.lower() or "islamabad" in place.lower():
+                IN_PAKISTAN.append(f"{j['title'].strip()} (closes {j.get('application_deadline') or 'not stated'})")
             yield listing(f"gh-{j['id']}", j["title"].strip(), b["org"], place, j["absolute_url"],
                           when(j.get("application_deadline")), text, years_needed(text), section(j["title"], place))
 
@@ -110,15 +118,22 @@ def reliefweb():
 def main():
     jobs = json.loads(JOBS.read_text(encoding="utf-8"))
     same = lambda d: re.sub(r"[^a-z0-9]+", " ", f"{d['title']} {d['org']}".lower()).strip()
-    known, added, report = {same(d) for d in jobs.values()}, 0, []
+    known, added, report = {same(d): k for k, d in jobs.items()}, 0, []
     for name, source in (("GGGI", greenhouse), ("ReliefWeb", reliefweb)):
         try:
             rows = [r for r in source() if r]
             for key, d in rows:
                 if key in jobs:
-                    jobs[key].update(closes=d["closes"], url=d["url"], title=d["title"])
-                elif same(d) not in known:
-                    jobs[key] = d; known.add(same(d)); added += 1
+                    jobs[key] = {**d, "added": jobs[key]["added"]}
+                elif same(d) in known:  # added by hand: keep its score, use the official link and deadline
+                    mine = jobs[known[same(d)]]
+                    if not mine["closes"] or mine.get("est") or name == "GGGI":
+                        mine.update(closes=d["closes"] or mine["closes"], url=d["url"]); mine.pop("est", None)
+                else:
+                    jobs[key] = d; known[same(d)] = key; added += 1
+            if name == "GGGI":  # the feed is complete, so anything missing from it was withdrawn or no longer fits
+                live = {k for k, _ in rows}
+                jobs = {k: d for k, d in jobs.items() if not k.startswith("gh-") or k in live}
             report.append({"name": name, "ok": True, "note": f"{len(rows)} matching"})
         except Exception as e:  # one broken source must never wipe or block the rest
             report.append({"name": name, "ok": False, "note": str(e)[:120]})
@@ -126,7 +141,7 @@ def main():
     old = NOW - timedelta(days=30)
     jobs = {k: d for k, d in jobs.items() if not (d.get("src") == "auto" and when(d["closes"]) and when(d["closes"]) < old)}
     JOBS.write_text(json.dumps(jobs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    STATUS.write_text(json.dumps({"at": NOW.isoformat(timespec="seconds"), "added": added, "sources": report}, indent=1) + "\n", encoding="utf-8")
+    STATUS.write_text(json.dumps({"at": NOW.isoformat(timespec="seconds"), "added": added, "gggi_pakistan": IN_PAKISTAN, "sources": report}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Added {added}. {report}")
 
 

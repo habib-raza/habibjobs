@@ -174,13 +174,14 @@ def reliefweb():
 # ---------- Pakistan
 
 def njp(skip):
-    """National Jobs Portal: the federal government's own site. It lists accepted degrees, experience, age and domicile."""
+    """National Jobs Portal: the federal government's own site. It lists accepted degrees, experience, age and domicile.
+    Posts below BPS-17 (or PPS-6) are left out."""
     rows = re.split(r'(?=<a [^>]*href="https://njp\.gov\.pk/jobs/\d+")', fetch("https://njp.gov.pk/jobs/search"))[1:]
     check(rows)
     urls, badge = [], {}
     for r in rows:
         url, title = re.search(r'href="([^"]+)"', r)[1], plain(re.search(r"(?s)>(.*?)</a>", r)[1]).strip(" ;")
-        low = re.search(r"\b(?:BPS-(?:0?\d|1[0-3])|PPS-[1-5])\b", plain(r))
+        low = re.search(r"\b(?:BPS-(?:0?\d|1[0-6])|PPS-[1-5])\b", plain(r))
         if url not in urls and title and title != "View Details" and not low and not skip(title):
             urls.append(url)
             badge[url] = [plain(b).strip(" ;") for b in re.findall(r"(?s)fa-shield-alt[^>]*></i>(.*?)</span>", r)]
@@ -195,39 +196,8 @@ def njp(skip):
         grade = card("Grade")
         yield dict(key="njp-" + u.rsplit("/", 1)[1], sec="govt", title=plain(re.search(r"(?s)<h1[^>]*>(.*?)</h1>", main)[1]).strip(" ;") + (f" ({grade})" if grade and "PS-" in grade else ""),
                    org=plain((re.search(r'(?s)</h1>.*?<p[^>]*>(.*?)</p>', main) or ["", ""])[1]).strip(" ;"), place=card("Location") or "Pakistan", url=u,
-                   closes=when(closes[1]) if closes else None, text=plain(main.split("About Employer")[0]), years=int(exp[0]) if exp else 0,
+                   closes=when(closes[1]) if closes else None, text=plain(main.split("About Employer")[0]), years=int(exp[0]) if exp else None,
                    degrees=part("Qualifications"), domicile=part("Domicile") or badge[u], age=" ".join(part("Age Limit")).replace("Max: ", ""), via="National Jobs Portal (official)")
-
-
-def ilmkidunya(skip):
-    """Copies of newspaper job adverts, with the sector, deadline, wording and the original advert picture."""
-    site, found, listed = "https://www.ilmkidunya.com", {}, 0
-    row = re.compile(r'(?s)<strong>\d\d \w{3} \d\d</strong>\s*<a href="[^"]*">(.*?)</a>.*?<p>(.*?)</p>.*?<a href="(/jobs/[^"]+-(\d{5,}))"')
-    for path in ["/jobs/"] + [f"/jobs/load-more-jobs?skip={n}&cityId=&companyId=" for n in (10, 30, 50, 70)]:
-        for org, post, link, num in row.findall(fetch(site + path)):
-            listed += 1
-            if not skip(plain(post)):
-                found[site + link] = (plain(org), plain(post), "ikd-" + num)
-        time.sleep(1)
-    check(listed)
-    for u, page in pages(list(found)):
-        if not page or "Last Date to Apply" not in page:
-            continue
-        org, post, key = found[u]
-        info = lambda n: plain((re.search(rf"(?s)<span>{n}:</span>(.*?)</li>", page) or ["", ""])[1]).strip(" ;")
-        table = [[plain(c) for c in re.findall(r"(?s)<td>(.*?)</td>", r)] for r in re.findall(r"(?s)<tr>(.*?)</tr>", page)]
-        posts = list(dict.fromkeys(c[1] for c in table if len(c) > 3 and c[1]))
-        body = page.split("last application date of", 1)[-1][:25000]
-        heading = plain((re.search(r"(?s)<h[12][^>]*>(.*?)</h[12]>", body) or ["", ""])[1]).strip(" ;")
-        names = [n.strip() for n in ", ".join(posts[:3] or [post]).split(",")]
-        name = tidy(", ".join(n for n in names if not any(n != o and o.lower().startswith(n.lower()) for o in names)).upper())
-        name = name.replace("Assustabt", "Assistant").replace("Profoessor", "Professor")
-        if len(posts) < 2 and post.lower().split()[0] in heading.lower() and len(heading) < 120:  # the heading often has the full job title
-            name = re.split(r" [–—-] ", heading)[-1]
-        public = "private" not in org.lower() and (info("Job Type").lower() == "government" or re.search(r"(?i)\bgovernment|public sector|ministry|commission|authority|department|national (bank|univ)|bank of (khyber|punjab)|police|board of|federal", org))
-        yield dict(key=key, sec="govt" if public else "local", title=name, org=org, place=re.sub("^Others?$", "", info("Location")) or "Pakistan", url=u,
-                   closes=when(info("Last Date to Apply")), text=" ; ".join([heading] + [c[3] for c in table if len(c) > 3] + [plain(body)])[:9000],
-                   several=len(posts) > 1, via="Ilmkidunya (newspaper advert)")
 
 
 def brightspyre(skip):
@@ -276,8 +246,10 @@ def unvacancies(skip):
             country = a.get("addressCountry")
             country = country.get("name") if isinstance(country, dict) else country
             official = re.search(r'href="(https://[^"]+(?:oraclecloud\.com|unesco\.org|unicef\.org|who\.int|itu\.int|taleo\.net|un\.org|fao\.org|successfactors\.\w+)[^"]*/?(?:job|careers|requisition)[^"]*)"', page)
+            if not official:
+                continue  # no link to the agency's own advert, so the post cannot be checked
             yield dict(key="uv-" + u.rsplit("-", 1)[1], title=plain(d["title"]), org=(d.get("hiringOrganization") or {}).get("name", ""),
-                       place=", ".join(x for x in (a.get("addressLocality"), country) if x), url=html.unescape(official[1]) if official else u,
+                       place=", ".join(x for x in (a.get("addressLocality"), country) if x), url=html.unescape(official[1]),
                        closes=when((d.get("validThrough") or "")[:25], timezone.utc), text=plain(d.get("description")),
                        everyone=True, via="unvacancies.org")
 

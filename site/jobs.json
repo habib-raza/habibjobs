@@ -241,7 +241,7 @@
   "title": "Internship Programme 2026-27",
   "org": "FAO",
   "place": "Rome and regional offices",
-  "url": "https://www.careershelpdesk.com/fao-internship-programme/",
+  "url": "https://www.fao.org/employment/young-talent-programme/internship-programme/en/",
   "closes": "2026-12-31T22:59:00Z",
   "s": [
    20,
@@ -489,7 +489,7 @@
   "title": "PhD in Finance, Economics or Business",
   "org": "Stockholm School of Economics",
   "place": "Stockholm, Sweden",
-  "url": "https://primstudyabroad.com/stockholm-school-of-economics-phd-scholarship-2027/",
+  "url": "https://www.hhs.se/education/phd/finance/finance-application/",
   "closes": "2027-01-15T23:59:00+01:00",
   "s": [
    20,
@@ -1436,7 +1436,8 @@
   "via": "Ilmkidunya (newspaper advert)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "ikd-243445": {
   "sec": "govt",
@@ -1458,7 +1459,8 @@
   "via": "Ilmkidunya (newspaper advert)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "ikd-243441": {
   "sec": "govt",
@@ -1480,7 +1482,8 @@
   "via": "Ilmkidunya (newspaper advert)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "ikd-243414": {
   "sec": "govt",
@@ -1502,7 +1505,8 @@
   "via": "Ilmkidunya (newspaper advert)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "ikd-243403": {
   "sec": "govt",
@@ -1524,7 +1528,8 @@
   "via": "Ilmkidunya (newspaper advert)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "ikd-243390": {
   "sec": "govt",
@@ -1546,7 +1551,8 @@
   "via": "Ilmkidunya (newspaper advert)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "ikd-243378": {
   "sec": "govt",
@@ -1568,6 +1574,140 @@
   "via": "Ilmkidunya (newspaper advert)",
   "seen": false,
   "src": "auto",
+  "added": "2026-12-28",
+  "out": true
+ },
+ "oxford-see": {
+  "sec": "masters",
+  "title": "MSc Sustainability, Enterprise and the Environment, with full scholarship",
+  "org": "University of Oxford",
+  "place": "Oxford, UK",
+  "url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-sustainability-enterprise-and-the-environment",
+  "closes": "2027-01-26T12:00:00Z",
+  "s": [
+   20,
+   22,
+   15,
+   20
+  ],
+  "pay": "Weidenfeld-Hoffmann scholarship: all course fees and at least £21,805 for living costs",
+  "why": "Net zero, sustainable business and finance. Any degree subject is accepted, and Pakistan is on the scholarship list.",
+  "gap": "Very competitive. Needs a first or strong 2:1 degree and IELTS 7.5, with 7.0 in each part. The scholarship also needs its own statement.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "oxford-ecp": {
+  "sec": "masters",
+  "title": "MSc Environmental Change and Policy, with full scholarship",
+  "org": "University of Oxford",
+  "place": "Oxford, UK",
+  "url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-environmental-change-and-policy",
+  "closes": "2027-01-26T12:00:00Z",
+  "s": [
+   18,
+   20,
+   13,
+   20
+  ],
+  "pay": "Weidenfeld-Hoffmann scholarship: all course fees and at least £21,805 for living costs",
+  "why": "Climate and environmental policy. Accepts social science degrees, and Pakistan is on the scholarship list.",
+  "gap": "Very competitive. Needs a first or strong 2:1 degree, interest or experience in the environment, and IELTS 7.5, with 7.0 in each part.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "stipendium-2027": {
+  "sec": "masters",
+  "title": "Stipendium Hungaricum 2027-28 (master's)",
+  "org": "Government of Hungary, through HEC",
+  "place": "Hungary",
+  "url": "https://stipendiumhungaricum.hu/apply/",
+  "closes": "2027-01-15T16:00:00+05:00",
+  "s": [
+   24,
+   24,
+   14,
+   10
+  ],
+  "pay": "Tuition, HUF 43,700 a month, dormitory or HUF 40,000 a month, and insurance. HEC pays back flights up to Rs 200,000 each way",
+  "why": "Many universities and subjects, including economics and business.",
+  "gap": "Needs a HAT score of 50 or more from 15 January 2025 or later. Apply on both the HEC and Hungarian portals. Ask HEC if you can apply with a master's already. The stipend is small. HEC's own page still showed last year's dates when checked.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "murcs-2027": {
+  "sec": "masters",
+  "title": "MUrCS: Urban Climate and Sustainability",
+  "org": "Erasmus Mundus",
+  "place": "Glasgow and partners",
+  "url": "https://murcs.eu/",
+  "closes": "2027-01-15T12:00:00+01:00",
+  "s": [
+   17,
+   20,
+   12,
+   19
+  ],
+  "pay": "Erasmus Mundus scholarship",
+  "why": "Climate and sustainability for cities. Accepts planning, management and science degrees.",
+  "gap": "Your degree must relate to climate or sustainability, so explain the link. Needs IELTS 6.5, with 6.0 in each part.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "global-coop": {
+  "sec": "masters",
+  "title": "GLOBAL COOP: Economic Policies",
+  "org": "Erasmus Mundus",
+  "place": "Paris, Siena, Brazil, Argentina and Colombia",
+  "url": "https://www.global-coop.eu/admission-and-scholarships/admission/",
+  "closes": "2027-01-27T13:00:00+01:00",
+  "s": [
+   20,
+   20,
+   14,
+   14
+  ],
+  "pay": "Erasmus Mundus scholarship",
+  "why": "Economic policy and development.",
+  "gap": "Needs 24 ECTS in economics, 6 in statistics, a bachelor's GPA of 70% or more, and IELTS 7.0 by 10 June.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "roskilde-gds": {
+  "sec": "masters",
+  "title": "MSc Global and Development Studies, with Danish State scholarship",
+  "org": "Roskilde University",
+  "place": "Roskilde, Denmark",
+  "url": "https://ruc.dk/en/step-5-tuition-fees-tuition-fee-waivers-and-scholarships",
+  "closes": "2027-01-15T23:59:00+01:00",
+  "s": [
+   17,
+   20,
+   13,
+   14
+  ],
+  "pay": "Tuition waiver and DKK 7,800 a month for up to 22 months",
+  "why": "Development policy and politics.",
+  "gap": "Needs 30 ECTS in subjects such as development, politics or political economy, and 10 in research methods. Few awards.",
+  "seen": false,
+  "added": "2026-12-28"
+ },
+ "turkiye-2027": {
+  "sec": "masters",
+  "title": "Türkiye Bursları 2027 (master's)",
+  "org": "Government of Türkiye",
+  "place": "Türkiye",
+  "url": "https://turkiyeburslari.gov.tr/calendar",
+  "closes": "2027-02-20T23:59:00+03:00",
+  "s": [
+   24,
+   24,
+   12,
+   8
+  ],
+  "pay": "Tuition, monthly stipend, housing, health insurance and flights",
+  "why": "Many universities and subjects, including economics and public policy.",
+  "gap": "Opens 10 January. You must be under 30. The 2027 call is not published yet, so these are the usual yearly dates.",
+  "seen": false,
   "added": "2026-12-28"
  }
 }

@@ -14,9 +14,8 @@ NOW = datetime.now(timezone.utc)
 TODAY = (NOW + timedelta(hours=5)).date().isoformat()  # Pakistan date
 
 
-def years_needed(text, several=False):
-    """Years of experience asked for from someone with a master's, or None if the text does not say.
-    With several posts in one advert, the easiest one counts."""
+def years_needed(text):
+    """Years of experience asked for from someone with a master's, or None if the text does not say."""
     words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
     t = re.sub(r"\b(" + "|".join(words) + r")\b", lambda m: str(words[m[1]]), text.lower())
     found, masters = [], []
@@ -27,10 +26,9 @@ def years_needed(text, several=False):
             continue
         degrees = re.findall(r"master|advanced (?:university )?degree|bachelor|first[- ]level|university degree", re.split(r"[;•]|\.\s", before)[-1])
         (masters if degrees and degrees[-1][:3] in ("mas", "adv") else found).append(n)
-    pick = min if several else max
     if masters:
-        return pick(masters)
-    return pick(found) if found else None  # the longest one, so "5 years, 2 of them in research" counts as 5
+        return max(masters)
+    return max(found) if found else None  # the longest one, so "5 years, 2 of them in research" counts as 5
 
 
 def has(words, text):
@@ -100,7 +98,7 @@ def looks_wrong(j):
     text = re.sub(r"[^.;]*(?:not|never) (?:charge|ask)[^.;]*", " ", f"{j['title']} {j['text']}".lower())  # "we do not charge a fee" is no warning sign
     if not j["url"].startswith("https://") or not j["title"].strip():
         return "no proper link"
-    if re.search(r"(?i)^(?:a |an |the )?(?:reputed |leading |private |multinational )*(?:private )?(?:company|organi[sz]ation|firm|limited)$", j["org"].strip()):
+    if re.search(r"(?i)^(?:a |an |the )?(?:reputed |leading |private |multinational |government |public sector )*(?:company|organi[sz]ation|firm|limited|department)$", j["org"].strip()):
         return "the employer is not named"
     signs = SCAM if j.get("sec") != "govt" else [p for p in SCAM if not p.endswith("fee")]  # test agencies charge a real fee
     sign = next((m[0] for p in signs for m in [re.search(p, text)] if m), None)
@@ -108,7 +106,7 @@ def looks_wrong(j):
         return f"looks like a scam ({sign})"
     if j["closes"] and j["closes"] > NOW + timedelta(days=400):
         return "deadline looks wrong"
-    if j.get("via", "").startswith(("Ilmkidunya", "BrightSpyre")) and not j["closes"]:
+    if j.get("via", "").startswith("BrightSpyre") and not j["closes"]:
         return "no deadline"
     return None
 
@@ -123,8 +121,6 @@ def degree_fit(j):
     if re.search(r"(?i)lecturer|teacher", j["title"]) and not re.search(r"business administration|public policy|management sciences|\bbba\b", t):
         return False, []
     level = re.search(r"bachelor|master|graduat|16[- ]years?|sixteen years|\bbs\b|\bbba\b|\bmba\b|\bm\.?a\b|degree|14[- ]years?", t)
-    if not level and re.search(r"(?i)officer|manager|assistant director|deputy|analyst|associate|trainee|research|coordinator|registrar|economist", j["title"]):
-        return True, []  # the degree is only in the picture of the advert, so list it with a warning
     return bool(level and named), named
 
 
@@ -217,7 +213,7 @@ def section(j):
 def listing(j):
     """(what goes on the site, None) or (None, why it was left out)."""
     sec, text = section(j), j["text"]
-    years = j["years"] if j.get("years") is not None else years_needed(text, j.get("several") or sec == "govt")
+    years = j["years"] if j.get("years") is not None else years_needed(text)
     if years is None and re.search(r"fresh (?:and [a-z]+ )?graduates|no (?:prior |previous )?experience (?:is )?(?:needed|required)|freshers", text.lower()):
         years = 0
     topics = interests(j["title"], text)
@@ -231,12 +227,9 @@ def listing(j):
     if sec == "govt":
         s[3] = s[3] if topics else min(s[3], 4)
         named = list(dict.fromkeys(f.upper() if len(f) < 5 else f for f in (x.strip(" ,").replace("commerce, ", "") for x in fits)))[:3]
-        why = (f"Accepts your degree ({', '.join(named)}). " if named else "") + why
-        if not named:
-            gap = "The degree is not in the text. Open the advert picture to check it before you apply."
+        why = f"Accepts your degree ({', '.join(named)}). {why}".strip()
         age = j.get("age") or (re.search(r"(?i)(?:maximum age|age limit|max(?:imum)?\.? age)[^.]{0,70}?(\d{2})", text) or [None, None])[1]
-        extra = [f"Age limit: {age}{'' if 'year' in str(age) else ' years'}." if age else "", "Several posts in one advert, so check which one fits you." if j.get("several") else "",
-                 "The advert does not name the employer, so check the original before you share your documents." if re.fullmatch(r"(?i)(?:a )?(?:government company|public sector organi[sz]ation|government organi[sz]ation|government department)", j["org"]) else "",
+        extra = [f"Age limit: {age}{'' if 'year' in str(age) else ' years'}." if age else "",
                  "Check the domicile rules." if re.search(r"(?i)\b(punjab|sindh|balochistan)\b", j["org"]) else ""]
         gap = " ".join([gap] + [x for x in extra if x])
     if sec == "phd":
@@ -255,7 +248,7 @@ def listing(j):
 SOURCES = [  # official sites first, so that they win when the same job is found twice
     ("GGGI", "gh", sources.gggi), ("UN Careers", "un", sources.un_careers), ("IOM", "iom", lambda: sources.iom(skip)), ("UNDP", "undp", lambda: sources.undp(skip)),
     ("National Jobs Portal", "njp", lambda: sources.njp(lambda t: skip(t, True))), ("ReliefWeb", "rw", sources.reliefweb), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
-    ("Ilmkidunya", "ikd", lambda: sources.ilmkidunya(lambda t: skip(t, True))), ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
+    ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
 COMPLETE = {"gh", "un", "iom", "undp", "njp"}  # these list every open job, so one that disappears was withdrawn
 
 
@@ -271,8 +264,6 @@ def twin(d, jobs):
     for k, o in jobs.items():
         if o["url"].split("?")[0] == d["url"].split("?")[0] and re.search(r"\d{4,}|jobs/\w{20,}", d["url"]):
             return k
-        if d["via"].startswith("Ilmkidunya") and o.get("via", "").startswith("National Jobs") and o["org"][:9].lower() == d["org"][:9].lower() and (o["closes"] or "")[:10] == day:
-            return k  # the newspaper copy of adverts that are on the official portal
         if same(o) == same(d) and (d["org"][:6].lower() == o["org"][:6].lower() or (o["closes"] or "")[:10] == day):
             return k
 

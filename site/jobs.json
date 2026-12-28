@@ -1802,7 +1802,7 @@
   "sec": "intl",
   "title": "Associate Grants Officer - EU",
   "org": "UNESCO",
-  "place": "Paris, FR",
+  "place": "Paris, France",
   "url": "https://careers.unesco.org/job/Paris-Associate-Grants-Officer-EU/1380760457/",
   "closes": "2027-01-21T23:59:00+00:00",
   "s": [
@@ -1860,6 +1860,28 @@
   "why": "Matches your interests: Development projects, UN and multilateral programmes.",
   "gap": "Asks for 2 years of experience.",
   "via": "UNICEF careers",
+  "seen": false,
+  "src": "auto",
+  "added": "2026-12-29"
+ },
+ "uv-80934857": {
+  "sec": "intl",
+  "title": "ASSOCIATE PROJECT OFFICER (Education)",
+  "org": "UNESCO",
+  "place": "Paris, France",
+  "url": "https://careers.unesco.org/job/Paris-ASSOCIATE-PROJECT-OFFICER-%28Education%29/1380934857/",
+  "closes": "2027-01-07T23:59:00+00:00",
+  "s": [
+   27,
+   24,
+   18,
+   4
+  ],
+  "cap": false,
+  "pay": "",
+  "why": "Matches your interests: Development projects.",
+  "gap": "Asks for 2 years of experience.",
+  "via": "unvacancies.org",
   "seen": false,
   "src": "auto",
   "added": "2026-12-29"

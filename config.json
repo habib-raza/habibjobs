@@ -1,13 +1,7 @@
 {
-  "greenhouse_boards": [
-    {
-      "token": "globalgreengrowthinstitute",
-      "org": "GGGI"
-    }
-  ],
   "minimum_score": 45,
   "max_years": 2.5,
-  "skip_titles": ["director", "head of", "chief", "principal", "senior manager", "country representative", "driver", "messenger", "engineer", "nurse", "surgeon", "doctor", "security guard", "procurement", "human resources", "hr officer", "ict", "software", "developer", "administrative", "administration assistant", "logistics", "receptionist", "interpreter", "translator", "team lead"],
+  "skip_titles": ["director", "head of", "chief", "principal", "senior manager", "country representative", "driver", "messenger", "engineer", "nurse", "surgeon", "doctor", "security guard", "procurement", "human resources", "hr officer", "ict", "software", "developer", "administrative", "administration assistant", "logistics", "receptionist", "interpreter", "translator", "team lead", "request for proposal", "rfp", "tender", "expression of interest", "roster of", "d-1", "d-2", "representative", "warehouse", "storekeeper", "supply chain", "supply", "secretary", "chef de", "coordinador", "coordinateur", "for internal candidates", "engineering", "workplace", "travel assistant", "staff assistant", "team assistant", "terms of reference", "midterm", "mid-term", "call for proposals", "invitation to bid", "affected staff", "staff only", "sealed bid", "request for quotation", "rfq", "call for mentor"],
   "degree_words": ["public policy", "economics", "finance", "business administration", "public administration", "environmental", "development studies", "sustainable development", "social science", "international development"],
   "skill_words": ["stata", " r ", "python", "excel", "econometric", "impact evaluation", "monitoring and evaluation", "m&e", "data analysis", "quantitative", "financial model", "gis", "survey", "research", "report writing", "budget", "donor report", "policy analysis"],
   "focus_words": ["climate", "green finance", "climate finance", "sustainable finance", "carbon", "adaptation", "mitigation", "environment", "renewable", "development finance", "public policy", "sustainab", "ndc", "poverty"],
@@ -34,5 +28,10 @@
     "Economic research and policy": ["economic research", "economic policy", "economic affairs", "economist", "economic analysis", "macroeconomic", "econometric"],
     "Disaster risk and climate resilience": ["disaster risk", "climate resilience", "climate adaptation", "adaptation plan", "resilience"],
     "Social protection and pensions": ["social protection", "social policy", "social security", "pension", "cash transfer", "poverty reduction"]
-  }
+  },
+  "other_professions": ["legal", "lawyer", "counsel", "interpreter", "translator", "language", "graphic", "designer", "video", "photographer", "web", "data engineer", "cloud", "cyber", "network", "medical", "health", "nutrition", "pharmacist", "pharmacy", "midwife", "physician", "psychosocial", "mental", "protection officer", "caseworker", "teacher", "architect", "carpenter", "mechanic", "electrician", "technician", "security", "police", "military", "aviation", "library", "archivist", "recruitment", "human resource", "people and culture", "communications", "communication", "public information", "social media", "journalist", "education", "sports", "child minder", "laboratory", "sales", "marketing", "fundraising", "refugee status", "resettlement"],
+  "govt_skip_titles": ["driver", "naib qasid", "clerk", "ldc", "udc", "steno", "stenotypist", "stenographer", "typist", "operator", "mali", "gardener", "sanitary", "sweeper", "helper", "cook", "guard", "chowkidar", "watchman", "constable", "sepoy", "soldier", "sailor", "airman", "lineman", "technician", "technologist", "electrician", "mechanic", "foreman", "beldar", "dispenser", "nurse", "doctor", "medical officer", "dentist", "surgeon", "consultant physician", "engineer", "sub engineer", "architect", "draftsman", "surveyor", "professor", "profoessor", "imam", "khateeb", "office boy", "dispatch rider", "peon", "attendant", "aya", "lady health", "vaccinator", "security", "firefighter", "patwari", "welder", "plumber", "fitter", "tailor", "librarian", "software", "developer", "programmer", "network", "cyber", "director general", "chief", "member", "head of", "general manager", "sector lead", "advisor"],
+  "my_degrees": "\\bbba\\b|bachelors? (?:of |in )?business administration|\\bbs business administration|associate degree in business administration|master of public policy|\\bmpp\\b|public policy|any (?:discipline|subject|field)|graduation in any",
+  "my_degree_fields": "business administration|management sciences|\\bcommerce, business|\\bbusiness, |finance|\\bbusiness management|social sciences",
+  "domicile_ok": "khyber|\\bkpk?\\b|all (?:over )?pakistan|open merit|any (?:province|domicile)|all provinces|merit|nationwide"
 }

@@ -584,6 +584,26 @@ def local_boards(skip):
             yield dict(key="kdz-" + u.rsplit("/", 1)[1], title=title, org="Karandaaz Pakistan", place="Islamabad, Pakistan", url=u, closes=when(" ".join(last.groups())) if last else None, text=text[:14000], sec="local", via="Karandaaz careers")
 
 
+def muslim_hands(skip):
+    """Muslim Hands Pakistan: one table with the degree, the experience, the last date and a PDF of the full terms for each job."""
+    site = "https://jobs.muslimhands.net.pk/"
+    page = fetch(site)
+    check("Job Openings" in page)
+    for row in re.findall(r'(?s)<tr class="rg(?:Alt)?Row".*?</tr>', page):
+        title, degree, experience, _, last = [plain(c).strip(" ;") for c in re.findall(r"(?s)<td>(.*?)</td>", row)[:5]]
+        closes, terms = when(last), re.search(r'href="(TORs/[^"]+\.pdf)"', row)
+        name, place = re.fullmatch(r"(.*?)(?: *\(([^()]*)\))?", title).groups()
+        if skip(name) or closes and closes < datetime.now(timezone.utc):
+            continue
+        text = f"Education: {degree} ; Experience: {experience}"
+        try:
+            text += " ; " + re.sub(r"\s+", " ", read_file(site + "Applicant/" + html.unescape(terms[1]))) if terms else ""
+        except Exception as e:  # the table already has the rules that matter
+            print(f"no terms for {title}: {e}")
+        yield dict(key="mh-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + f"-{last}", title=name, org="Muslim Hands", place=f"{place}, Pakistan" if place else "Pakistan",
+                   url=site, closes=closes, text=text[:14000], sec="local", via="Muslim Hands careers")
+
+
 def successfactors(host, org, prefix, skip):
     """ILO and AIIB use the same recruitment system. Their sitemap lists every open job."""
     links = [html.unescape(u) for u in re.findall(r"<loc>([^<]+/job/[^<]+)</loc>", fetch(f"https://{host}/sitemap.xml"))]

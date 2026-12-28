@@ -162,7 +162,7 @@ def skip(title, govt=False):
     """Support, senior and unrelated posts, judged by the title alone."""
     title = re.sub("social security|education cannot wait|(?:ongoing|continuous) recruitment", "", title.lower())  # not a security, education or recruitment job
     lists = ("govt_skip_titles",) if govt else ("skip_titles", "technical_finance_titles", "other_professions")
-    if re.search(r"\b(?:programme|program|project|meal|m&e|monitoring|grants?|research|policy) (?:officer|associate|assistant|coordinator|analyst)\b", title):
+    if re.search(r"\b(?:programme|program|project|meal|m&e|monitoring|grants?|research|policy|reporting|documentation) (?:officer|associate|assistant|coordinator|analyst)\b", title):
         lists = lists[:2]  # a programme officer for education or health is still a programme officer
     return next((k for k in lists if any(re.search(rf"\b{re.escape(w)}s?\b", title) for w in CFG[k])), None)
 
@@ -171,7 +171,7 @@ def govt_skip(title):
     return skip(title, True)
 
 
-INTERNATIONAL = {"un", "iom", "undp", "unw", "unicef", "unops", "ilo", "asi", "uv", "rw"}  # in Pakistan, their jobs are shown for any subject that fits the degrees
+INTERNATIONAL = {"un", "iom", "undp", "unw", "unicef", "unops", "ilo", "asi", "uv", "rw", "mh", "akrsp", "kdz", "rspn"}  # in Pakistan, their jobs are shown for any subject that fits the degrees
 WORDS = {"technical_finance_titles": "technical finance", "skip_titles": "senior or support post", "other_professions": "another profession", "govt_skip_titles": "not a graduate post"}
 
 
@@ -281,7 +281,7 @@ SOURCES = [  # official sites first, so that they win when the same job is found
     ("AIIB", "aiib", lambda: sources.successfactors("jobs.aiib.org", "AIIB", "aiib", skip)), ("National Jobs Portal", "njp", lambda: sources.njp(govt_skip)), ("FPSC", "fpsc", lambda: sources.fpsc(govt_skip)),
     ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("FIA", "fia", sources.fia), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
     ("UN Women", "unw", lambda: sources.unwomen(skip)), ("Adam Smith International", "asi", lambda: sources.adamsmith(skip)),
-    ("RSPN, AKRSP and Karandaaz", "org", lambda: sources.local_boards(skip)), ("State Bank of Pakistan", "sbp", lambda: sources.state_bank(govt_skip)), ("PIDE", "pide", lambda: sources.pide(govt_skip)), ("OTS", "ots", lambda: sources.ots(govt_skip)),
+    ("RSPN, AKRSP and Karandaaz", "org", lambda: sources.local_boards(skip)), ("Muslim Hands", "mh", lambda: sources.muslim_hands(skip)), ("State Bank of Pakistan", "sbp", lambda: sources.state_bank(govt_skip)), ("PIDE", "pide", lambda: sources.pide(govt_skip)), ("OTS", "ots", lambda: sources.ots(govt_skip)),
     ("ReliefWeb", "rw", lambda: sources.reliefweb(skip)), ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
 COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn
 

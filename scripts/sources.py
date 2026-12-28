@@ -427,6 +427,12 @@ def brightspyre(skip):
 
 # ---------- other UN agencies and PhDs
 
+COUNTRIES = dict(AT="Austria", BD="Bangladesh", BE="Belgium", CA="Canada", CH="Switzerland", CL="Chile", CM="Cameroon", CN="China", DE="Germany", DK="Denmark",
+                 EG="Egypt", ES="Spain", ET="Ethiopia", FR="France", GB="United Kingdom", GH="Ghana", HU="Hungary", ID="Indonesia", IN="India", IT="Italy", JO="Jordan",
+                 JP="Japan", KE="Kenya", KR="South Korea", LB="Lebanon", MY="Malaysia", NG="Nigeria", NL="Netherlands", NP="Nepal", PH="Philippines", PK="Pakistan",
+                 QA="Qatar", SA="Saudi Arabia", SN="Senegal", TH="Thailand", TR="Türkiye", UG="Uganda", US="United States", ZA="South Africa")
+
+
 def unvacancies(skip):
     """An index of UN agencies, development banks and international NGOs that links to each official advert. It is read for
     every job in Pakistan, and for the internships and junior posts (P-1 and P-2) of agencies without a feed of their own."""
@@ -435,7 +441,7 @@ def unvacancies(skip):
         for link, inner in re.findall(r'(?s)<a [^>]*href="(/jobs/[a-z0-9-]+-[A-Za-z0-9-]*\d{4,})"[^>]*>(.*?)</a>', fetch(f"{site}/jobs/{part}")):
             listed += 1
             if not skip(plain(inner)):
-                urls.setdefault(site + link, (part, (re.search(r"; [^;]*? , ([^;]+?) ;", plain(inner)) or ["", ""])[1]))
+                urls.setdefault(site + link, part)
         time.sleep(1)
     check(listed)
     for u, page in pages(list(urls)):
@@ -451,9 +457,9 @@ def unvacancies(skip):
             a = loc.get("address", {}) if isinstance(loc, dict) else {}
             country = a.get("addressCountry")
             country = country.get("name") if isinstance(country, dict) else country
-            part, place = urls[u]
-            country = "Pakistan" if country == "PK" or part.endswith("pakistan") else country
-            place = place if place and country != "Pakistan" else ", ".join(x for x in (a.get("addressLocality"), country) if x)
+            part = urls[u]
+            country = "Pakistan" if part.endswith("pakistan") else COUNTRIES.get(country, country)
+            place = ", ".join(x for x in (a.get("addressLocality"), country) if x)
             official = d.get("sameAs") or ""
             if not official.startswith("https://") or official.startswith(site):
                 continue  # no link to the organisation's own advert, so the post cannot be checked

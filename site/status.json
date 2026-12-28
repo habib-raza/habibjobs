@@ -1,1 +1,16 @@
-{"at": "2026-12-28T12:00:00+00:00", "added": 35, "sources": []}
+{
+ "at": "2026-12-28T11:59:01+00:00",
+ "added": 11,
+ "sources": [
+  {
+   "name": "GGGI",
+   "ok": true,
+   "note": "12 matching"
+  },
+  {
+   "name": "ReliefWeb",
+   "ok": false,
+   "note": "waiting for your approved app name"
+  }
+ ]
+}

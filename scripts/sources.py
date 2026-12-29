@@ -63,8 +63,15 @@ def download(url, body=None):
     host = urllib.parse.urlparse(url).netloc
     for attempt in (1, 2):
         try:
-            with urllib.request.urlopen(req, timeout=60, context=CONTEXT.get(host)) as r:
-                return r.read()
+            with urllib.request.urlopen(req, timeout=40, context=CONTEXT.get(host)) as r:
+                data, end = bytearray(), time.monotonic() + 90
+                while part := r.read1(65536):
+                    data += part
+                    if time.monotonic() > end:
+                        raise TimeoutError("the page arrives too slowly")
+                if r.length:
+                    raise ConnectionError("the page was cut short")
+                return bytes(data)
         except urllib.error.HTTPError:
             raise
         except urllib.error.URLError as e:
@@ -89,8 +96,11 @@ def pages(urls, workers=3):
             return fetch(u)
         except Exception as e:
             print(f"skipped {u}: {e}")
-    with ThreadPoolExecutor(workers) as pool:
-        return zip(urls, pool.map(one, urls))
+    pool = ThreadPoolExecutor(workers)
+    try:
+        return list(zip(urls, pool.map(one, urls)))
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
 
 def plain(text):

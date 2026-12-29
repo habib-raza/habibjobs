@@ -1,5 +1,5 @@
 """Finds new openings, checks them, scores them and updates site/jobs.json. Uses only Python's standard library."""
-import json, re, sys
+import json, re, signal, sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -304,12 +304,26 @@ def twin(key, d, jobs):
             return k
 
 
-def main():
+class TooSlow(BaseException):
+    """A site used up its time. Not an Exception, so that the code that skips single bad pages does not catch it."""
+
+
+def stop(*_):
+    raise TooSlow("the site is too slow today")
+
+
+def main(only=()):
+    """Reads every source, or only those whose prefix is in `only`, and saves the list and a report."""
+    signal.signal(signal.SIGALRM, stop)
     jobs = json.loads(JOBS.read_text(encoding="utf-8"))
+    before = json.loads(STATUS.read_text(encoding="utf-8"))
+    reports, stamp = {r["name"]: r for r in before["sources"]}, NOW.isoformat(timespec="seconds")
     added, report, left_out = 0, [], []
-    queue = [(*s, True) for s in SOURCES]
+    queue = [(*s, True) for s in SOURCES if not only or s[1] in only]
     for name, prefix, source, first in queue:
         why, live, kept, count, noted = Counter(), set(), 0, 0, 0
+        print(f"{datetime.now(timezone.utc):%H:%M:%S} {name}", flush=True)
+        signal.alarm(300)  # seconds for one site
         try:
             for j in source():
                 count += 1
@@ -343,22 +357,30 @@ def main():
                 for k, d in jobs.items():  # kept but marked, so it still shows for someone who applied
                     if k.startswith(prefix + "-") and d.get("src") == "auto" and k not in live:
                         d["out"] = True
-            report.append({"name": name, "ok": True, "note": f"{count} read, {kept} matching", "left_out": dict(why.most_common())})
-        except Exception as e:  # one broken source must never wipe or block the rest
+            report.append({"name": name, "ok": True, "read": stamp, "note": f"{count} read, {kept} matching", "left_out": dict(why.most_common())})
+        except (Exception, TooSlow) as e:  # one broken source must never wipe or block the rest
             if first:  # sites are often slow or busy for a moment, so try once more after all the others
                 queue.append((name, prefix, source, False))
                 print(f"{name}: {type(e).__name__}: {e}. Trying again at the end.", file=sys.stderr)
                 continue
-            report.append({"name": name, "ok": False, "note": f"{type(e).__name__}: {e}"[:160]})
+            last = reports.get(name, {}).get("read")  # a site that was read within the last day is still up to date
+            report.append({"name": name, "ok": bool(last) and NOW - datetime.fromisoformat(last) < timedelta(hours=26), "read": last, "note": f"{type(e).__name__}: {e}"[:160]})
             print(f"{name}: {type(e).__name__}: {e}", file=sys.stderr)
+        finally:
+            signal.alarm(0)
     old = NOW - timedelta(days=365)
     jobs = {k: d for k, d in jobs.items() if not (d.get("src") == "auto" and when(d["closes"]) and when(d["closes"]) < old)}
     JOBS.write_text(json.dumps(jobs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    STATUS.write_text(json.dumps({"at": NOW.isoformat(timespec="seconds"), "added": added, "sources": report, "left_out": list(dict.fromkeys(left_out))}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    status = {"at": stamp, "added": added, "sources": report, "left_out": list(dict.fromkeys(left_out))}
+    if only:  # the rest of the last full report still holds
+        names = tuple(f"{r['name']}:" for r in report)
+        reports.update({r["name"]: r for r in report})
+        status = {**before, "sources": [reports[n] for n, *_ in SOURCES if n in reports], "left_out": [x for x in before["left_out"] if not x.startswith(names)] + status["left_out"]}
+    STATUS.write_text(json.dumps(status, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Added {added}.", *[f"{r['name']}: {r['note']}" for r in report], sep="\n")
-    if not any(r["ok"] for r in report):
+    if not any(r["read"] == stamp for r in report):
         sys.exit("No source could be read.")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

@@ -121,6 +121,13 @@
    "left_out": {}
   },
   {
+   "name": "ETEA",
+   "ok": true,
+   "read": "2026-12-29T16:47:03+00:00",
+   "note": "1 read, 1 matching",
+   "left_out": {}
+  },
+  {
    "name": "BrightSpyre",
    "ok": true,
    "note": "81 read, 4 matching",
@@ -147,6 +154,20 @@
     "not one of your interests": 4,
     "asks for more experience": 1
    }
+  },
+  {
+   "name": "RSPN",
+   "ok": true,
+   "read": "2026-12-29T16:47:03+00:00",
+   "note": "0 read, 0 matching",
+   "left_out": {}
+  },
+  {
+   "name": "AKRSP",
+   "ok": true,
+   "read": "2026-12-29T16:47:03+00:00",
+   "note": "0 read, 0 matching",
+   "left_out": {}
   },
   {
    "name": "Karandaaz",
@@ -210,21 +231,6 @@
     "technical finance": 1,
     "UK students only": 1
    }
-  },
-  {
-   "name": "ETEA",
-   "ok": false,
-   "note": "LookupError: no jobs found, so the page layout may have changed. It says: 'One moment, please... ; Please wait while your request is being verified... ; ; '"
-  },
-  {
-   "name": "RSPN",
-   "ok": false,
-   "note": "URLError: <urlopen error timed out>"
-  },
-  {
-   "name": "AKRSP",
-   "ok": false,
-   "note": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   }
  ],
  "left_out": [

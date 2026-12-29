@@ -76,9 +76,9 @@ def download(url, body=None):
                 time.sleep(5)
 
 
-def check(found):
+def check(found, page=""):
     if not found:
-        raise LookupError("no jobs found, so the page layout may have changed")
+        raise LookupError("no jobs found, so the page layout may have changed" + (f". It says: {plain(page)[:80]!r}" if page else ""))
 
 
 def pages(urls, workers=3):
@@ -314,8 +314,8 @@ def fia():
 def etea(skip):
     """ETEA, the testing agency of the Khyber Pakhtunkhwa government. The adverts are pictures, so their text is read by OCR."""
     site = "https://etea.online/"
-    rows = re.findall(r'(?s)<tr[^>]*data-title="([^"]*)" data-code="(\d+)" data-timestamp="(\d+)">(.*?)</tr>', fetch(site))
-    check(rows)
+    rows = re.findall(r'(?s)<tr[^>]*data-title="([^"]*)" data-code="(\d+)" data-timestamp="(\d+)">(.*?)</tr>', page := fetch(site))
+    check(rows, page)
     for title, code, last, row in rows:
         title, closes = re.sub(r" - 20\d\d.*", "", html.unescape(title)), datetime.fromtimestamp(int(last), timezone.utc)
         advert = re.search(r'href="([^"]+/advertisement/[^"]+)"', row)
@@ -482,7 +482,7 @@ def reliefweb(skip):
             if m and not skip(plain(m[3])) and not re.search(r"(?i)volunt", m[3]):
                 found[m[1]] = m[2]
         time.sleep(1)
-    check(listed)
+    check(listed, page)
     for u, page in details(list(found), "rw-article__content"):
         info = {}
         for k, v in re.findall(r"(?s)<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>", page):
@@ -559,14 +559,18 @@ def adamsmith(skip):
                        closes=when((d.get("close_at") or "")[:10], timezone.utc), text=plain(f"{d.get('description')} ; {d.get('requirements')}"), via="Adam Smith International careers")
 
 
-def local_boards(skip):
-    """Development organisations in Pakistan that list jobs on a plain page of their own site."""
+def rspn(skip):
+    """Rural Support Programmes Network: a table of open jobs, each with a PDF of its terms."""
     page = fetch("https://rspn.org/opportunity/")
     check("Closing Date" in page or "have any open positions" in page)
     for u, title, last, tor in re.findall(r'(?s)<th[^>]*id="\d+"><a href="(https://rspn\.org/opportunity/[^"]+)"[^>]*>(.*?)</a></th>.*?<td>.*?</td>\s*<td>(.*?)</td>\s*<td>(?:<a href="([^"]+\.pdf)")?', page):
         closes = when(plain(last))
         if tor and closes and closes > datetime.now(timezone.utc) and not skip(plain(title)):
             yield dict(key="rspn-" + u.strip("/").rsplit("/", 1)[1], title=plain(title), org="Rural Support Programmes Network (RSPN)", place="Pakistan", url=u, closes=closes, text=re.sub(r"\s+", " ", read_file(tor)), sec="local", via="RSPN careers")
+
+
+def akrsp(skip):
+    """Aga Khan Rural Support Programme. Closed jobs stay on its page, so the last date decides."""
     page = fetch("https://akrsp.org.pk/jobs/")
     cards = re.findall(r'(?s)<h1[^>]*><a href="(https://akrsp\.org\.pk/career/[^"]+)">(.*?)</a>.*?Location: *</b>(.*?)</span>.*?Last Date to Apply: *</b>\s*(\d+)/(\d+)/(\d{4})', page, re.I)
     check(cards)
@@ -574,6 +578,10 @@ def local_boards(skip):
         closes = when(f"{year}-{month:0>2}-{day:0>2}")
         if closes and closes > datetime.now(timezone.utc) and not skip(plain(title)):
             yield dict(key="akrsp-" + u.strip("/").rsplit("/", 1)[1], title=plain(title), org="Aga Khan Rural Support Programme (AKRSP)", place=f"{plain(place).strip()}, Pakistan", url=u, closes=closes, text=plain(fetch(u))[:14000], sec="local", via="AKRSP careers")
+
+
+def karandaaz(skip):
+    """Karandaaz Pakistan. The page has only links when a job is open."""
     page = fetch("https://www.karandaaz.com.pk/careers/open-positions/")
     check("OPEN POSITIONS" in page.upper())
     links = dict.fromkeys(u for u in re.findall(r'href="(https://(?:www\.)?karandaaz\.com\.pk/careers/open-positions/[^"/]+)/?"', page))

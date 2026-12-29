@@ -281,7 +281,7 @@ SOURCES = [  # official sites first, so that they win when the same job is found
     ("AIIB", "aiib", lambda: sources.successfactors("jobs.aiib.org", "AIIB", "aiib", skip)), ("National Jobs Portal", "njp", lambda: sources.njp(govt_skip)), ("FPSC", "fpsc", lambda: sources.fpsc(govt_skip)),
     ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("FIA", "fia", sources.fia), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
     ("UN Women", "unw", lambda: sources.unwomen(skip)), ("Adam Smith International", "asi", lambda: sources.adamsmith(skip)),
-    ("RSPN, AKRSP and Karandaaz", "org", lambda: sources.local_boards(skip)), ("Muslim Hands", "mh", lambda: sources.muslim_hands(skip)), ("State Bank of Pakistan", "sbp", lambda: sources.state_bank(govt_skip)), ("PIDE", "pide", lambda: sources.pide(govt_skip)), ("OTS", "ots", lambda: sources.ots(govt_skip)),
+    ("RSPN", "rspn", lambda: sources.rspn(skip)), ("AKRSP", "akrsp", lambda: sources.akrsp(skip)), ("Karandaaz", "kdz", lambda: sources.karandaaz(skip)), ("Muslim Hands", "mh", lambda: sources.muslim_hands(skip)), ("State Bank of Pakistan", "sbp", lambda: sources.state_bank(govt_skip)), ("PIDE", "pide", lambda: sources.pide(govt_skip)), ("OTS", "ots", lambda: sources.ots(govt_skip)),
     ("ReliefWeb", "rw", lambda: sources.reliefweb(skip)), ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
 COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn
 
@@ -296,7 +296,7 @@ def twin(key, d, jobs):
     """The key of a listing that is already on the site for this job, if there is one."""
     day, prefix = (d["closes"] or "")[:10], key.split("-")[0]
     for k, o in jobs.items():
-        if k == key or o.get("out") or (prefix in ("fpsc", "kppsc") and k.startswith(prefix + "-")):  # one advert holds many posts with the same title
+        if k == key or o.get("out") or (prefix in ("fpsc", "kppsc", "njp") and k.startswith(prefix + "-")):  # these list several posts with nearly the same title
             continue
         if o["url"].split("?")[0] == d["url"].split("?")[0] and re.search(r"\d{4,}|jobs/\w{20,}", d["url"]):
             return k
@@ -307,7 +307,8 @@ def twin(key, d, jobs):
 def main():
     jobs = json.loads(JOBS.read_text(encoding="utf-8"))
     added, report, left_out = 0, [], []
-    for name, prefix, source in SOURCES:
+    queue = [(*s, True) for s in SOURCES]
+    for name, prefix, source, first in queue:
         why, live, kept, count, noted = Counter(), set(), 0, 0, 0
         try:
             for j in source():
@@ -344,12 +345,16 @@ def main():
                         d["out"] = True
             report.append({"name": name, "ok": True, "note": f"{count} read, {kept} matching", "left_out": dict(why.most_common())})
         except Exception as e:  # one broken source must never wipe or block the rest
+            if first:  # sites are often slow or busy for a moment, so try once more after all the others
+                queue.append((name, prefix, source, False))
+                print(f"{name}: {type(e).__name__}: {e}. Trying again at the end.", file=sys.stderr)
+                continue
             report.append({"name": name, "ok": False, "note": f"{type(e).__name__}: {e}"[:160]})
             print(f"{name}: {type(e).__name__}: {e}", file=sys.stderr)
     old = NOW - timedelta(days=365)
     jobs = {k: d for k, d in jobs.items() if not (d.get("src") == "auto" and when(d["closes"]) and when(d["closes"]) < old)}
     JOBS.write_text(json.dumps(jobs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    STATUS.write_text(json.dumps({"at": NOW.isoformat(timespec="seconds"), "added": added, "sources": report, "left_out": left_out}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    STATUS.write_text(json.dumps({"at": NOW.isoformat(timespec="seconds"), "added": added, "sources": report, "left_out": list(dict.fromkeys(left_out))}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Added {added}.", *[f"{r['name']}: {r['note']}" for r in report], sep="\n")
     if not any(r["ok"] for r in report):
         sys.exit("No source could be read.")

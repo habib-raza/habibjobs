@@ -226,7 +226,7 @@ def njp(skip):
         grade = card("Grade")
         yield dict(key="njp-" + u.rsplit("/", 1)[1], sec="govt", title=plain(re.search(r"(?s)<h1[^>]*>(.*?)</h1>", main)[1]).strip(" ;") + (f" ({grade})" if grade and "PS-" in grade else ""),
                    org=plain((re.search(r'(?s)</h1>.*?<p[^>]*>(.*?)</p>', main) or ["", ""])[1]).strip(" ;"), place=card("Location") or "Pakistan", url=u,
-                   closes=when(closes[1]) if closes else None, text=plain(main.split("About Employer")[0]), years=int(exp[0]) if exp else None,
+                   closes=when(closes[1]) if closes else None, text=plain(re.sub(r"(?s)<h4[^>]*>\s*Qualifications\s*</h4>.*?(?=<h4|<button|Disclaimer|Card 1)", "", main.split("About Employer")[0])), years=int(exp[0]) if exp else None,
                    degrees=part("Qualifications"), domicile=part("Domicile") or badge[u], age=" ".join(part("Age Limit")).replace("Max: ", ""), via="National Jobs Portal (official)")
 
 
@@ -562,7 +562,7 @@ def adamsmith(skip):
 def local_boards(skip):
     """Development organisations in Pakistan that list jobs on a plain page of their own site."""
     page = fetch("https://rspn.org/opportunity/")
-    check("Closing Date" in page)
+    check("Closing Date" in page or "have any open positions" in page)
     for u, title, last, tor in re.findall(r'(?s)<th[^>]*id="\d+"><a href="(https://rspn\.org/opportunity/[^"]+)"[^>]*>(.*?)</a></th>.*?<td>.*?</td>\s*<td>(.*?)</td>\s*<td>(?:<a href="([^"]+\.pdf)")?', page):
         closes = when(plain(last))
         if tor and closes and closes > datetime.now(timezone.utc) and not skip(plain(title)):

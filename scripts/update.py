@@ -289,7 +289,7 @@ COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "k
 def same(d):
     """The same job on two sites gets the same name, whatever reference numbers they add."""
     title = re.sub(r"\([^)]*\)|\b(?:va|req|ref|job)\w*\d\w*\b|\b\d{4,}\b|,? ?\bp-?[1-5]\b|, pakistan$", " ", d["title"].lower())
-    return re.sub(r"[^a-z0-9]+", " ", title).strip()
+    return re.sub(r"[^a-z0-9]+", " ", title).strip()[:100]
 
 
 def twin(key, d, jobs):

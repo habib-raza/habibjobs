@@ -932,7 +932,8 @@
   "via": "UN Careers",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "un-290939": {
   "sec": "intern",
@@ -1385,12 +1386,12 @@
    22,
    24,
    9,
-   8
+   4
   ],
   "cap": false,
   "pay": "",
   "why": "Matches your interests: UN and multilateral programmes.",
-  "gap": "Asks for 1 year of experience.",
+  "gap": "Asks for 2 years of experience.",
   "via": "BrightSpyre",
   "seen": false,
   "src": "auto",
@@ -1960,12 +1961,12 @@
    27,
    24,
    0,
-   4
+   0
   ],
   "cap": false,
   "pay": "",
   "why": "Accepts your degree (BBA (Finance), BBA (Marketing & Finance), BBA (Islamic Business & Finance)).",
-  "gap": "Asks for 2 to 3 years of experience and 16 years of education.",
+  "gap": "Asks for 2 years of experience.",
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",

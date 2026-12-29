@@ -1,10 +1,11 @@
 {
- "at": "2026-12-29T16:20:06+00:00",
- "added": 1,
+ "at": "2026-12-29T16:48:59+00:00",
+ "added": 0,
  "sources": [
   {
    "name": "GGGI",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "29 read, 0 matching",
    "left_out": {
     "asks for more experience": 22,
@@ -17,6 +18,7 @@
   {
    "name": "UN Careers",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "434 read, 14 matching",
    "left_out": {
     "asks for more experience": 170,
@@ -32,6 +34,7 @@
   {
    "name": "IOM",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "22 read, 4 matching",
    "left_out": {
     "asks for more experience": 13,
@@ -43,6 +46,7 @@
   {
    "name": "UNDP",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "66 read, 3 matching",
    "left_out": {
     "asks for more experience": 33,
@@ -54,6 +58,7 @@
   {
    "name": "UNICEF",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "4 read, 2 matching",
    "left_out": {
     "not one of your interests": 2
@@ -62,6 +67,7 @@
   {
    "name": "UNOPS",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "55 read, 1 matching",
    "left_out": {
     "asks for more experience": 27,
@@ -75,6 +81,7 @@
   {
    "name": "ILO",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "24 read, 0 matching",
    "left_out": {
     "for locals": 9,
@@ -87,6 +94,7 @@
   {
    "name": "AIIB",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "9 read, 1 matching",
    "left_out": {
     "asks for more experience": 5,
@@ -96,6 +104,7 @@
   {
    "name": "National Jobs Portal",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "22 read, 6 matching",
    "left_out": {
     "asks for more experience": 13,
@@ -105,31 +114,35 @@
   {
    "name": "FPSC",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "KP Public Service Commission",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "FIA",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "ETEA",
    "ok": true,
-   "read": "2026-12-29T16:47:03+00:00",
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "1 read, 1 matching",
    "left_out": {}
   },
   {
    "name": "BrightSpyre",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "81 read, 4 matching",
    "left_out": {
     "asks for more experience": 52,
@@ -139,6 +152,7 @@
   {
    "name": "UN Women",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "12 read, 0 matching",
    "left_out": {
     "not one of your interests": 6,
@@ -149,6 +163,7 @@
   {
    "name": "Adam Smith International",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "5 read, 0 matching",
    "left_out": {
     "not one of your interests": 4,
@@ -158,60 +173,68 @@
   {
    "name": "RSPN",
    "ok": true,
-   "read": "2026-12-29T16:47:03+00:00",
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "AKRSP",
    "ok": true,
-   "read": "2026-12-29T16:47:03+00:00",
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "Karandaaz",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "Muslim Hands",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "2 read, 2 matching",
    "left_out": {}
   },
   {
    "name": "State Bank of Pakistan",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "PIDE",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "OTS",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "ReliefWeb",
    "ok": true,
-   "note": "29 read, 0 matching",
+   "read": "2026-12-29T16:48:59+00:00",
+   "note": "31 read, 0 matching",
    "left_out": {
-    "not one of your interests": 23,
+    "not one of your interests": 24,
     "asks for more experience": 3,
-    "does not say it is open to everyone": 3
+    "does not say it is open to everyone": 3,
+    "for locals": 1
    }
   },
   {
    "name": "unvacancies.org",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "33 read, 8 matching",
    "left_out": {
     "not one of your interests": 17,
@@ -222,6 +245,7 @@
   {
    "name": "jobs.ac.uk",
    "ok": true,
+   "read": "2026-12-29T16:48:59+00:00",
    "note": "58 read, 0 matching",
    "left_out": {
     "not one of your interests": 40,
@@ -261,63 +285,64 @@
   "GGGI: Senior Program Associate, Transport and Energy, Philippines: asks for 3 years",
   "GGGI: SENIOR PROJECT ASSISTANT, Uzbekistan: asks for 3 years",
   "GGGI: Transparency and MRV Officer, Dominican Republic: asks for 6 years",
-  "UN Careers: Security Assistant (Operations), Nairobi: another profession",
-  "UN Careers: Programme Officer, Partnerships, P4, Geneva: asks for 7 years",
   "UN Careers: Information Systems Officer, P3, Brindisi: asks for 5 years",
   "UN Careers: Programme Management Officer, P4, Nairobi: asks for 7 years",
+  "UN Careers: Security Assistant (Operations), Nairobi: another profession",
+  "UN Careers: Programme Officer, Partnerships, P4, Geneva: asks for 7 years",
   "UN Careers: Human Rights Officer/Gender Adviser, P4, Geneva: asks for 7 years",
-  "UN Careers: Receiving and Inspection Assistant, G5, Port-Au-Prince: asks for 5 years",
+  "UN Careers: Receiving and Inspection Assistant, G4, Port-Au-Prince: asks for 3 years",
+  "UN Careers: Programme Management Officer (Disability Inclusion), P3, New York: asks for 5 years",
+  "UN Careers: Automotive Mechanic - For Internal and External Candidates, 07, Amman: another profession",
   "UN Careers: Political Affairs Officer, P3, New York: asks for 5 years",
-  "UN Careers: Property Disposal Assistant, G5, Port-Au-Prince: asks for 5 years",
-  "UN Careers: Senior Housing Rights and Community Expert, Montreal: asks for 5 years",
-  "UN Careers: Intern - Public Information, New York: another profession",
   "UN Careers: Senior Economic Affairs Officer, P5, Bangkok: asks for 10 years",
   "UN Careers: Consultant - Implementation of CITES in Guinea, Geneva: asks for 7 years",
   "UN Careers: Programme Management Assistant, G6, Nairobi: asks for 7 years",
-  "UN Careers: Automotive Mechanic - For Internal and External Candidates, 07, Amman: another profession",
-  "UN Careers: Intern - Legal Affairs, Pristina: another profession",
-  "UN Careers: Finance Assistant, G6, Addis Ababa: asks for 7 years",
-  "UN Careers: Programme Management Officer (Disability Inclusion), P3, New York: asks for 5 years",
-  "UN Careers: Aviation Safety Officer, P3, Brindisi: another profession",
-  "UN Careers: Receiving and Inspection Assistant, G4, Port-Au-Prince: asks for 3 years",
+  "UN Careers: Senior Housing Rights and Community Expert, Montreal: asks for 5 years",
   "UN Careers: Communication Consultant, Vienna: another profession",
+  "UN Careers: Property Disposal Assistant, G5, Port-Au-Prince: asks for 5 years",
   "UN Careers: Business Intelligence and Data Analytics Assistant, Nairobi: asks for 5 years",
-  "UN Careers: Inequality Expert and Speaker, Beirut: asks for 10 years",
   "UN Careers: Editorial Assistant (Bilingual Cross Checking and Comparison), Beirut: asks for 8 years",
-  "UN Careers: Intern - Communications and Multimedia, Islamabad, Cairo: another profession",
   "UN Careers: Property Management Assistant, G4, Port-Au-Prince: asks for 3 years",
-  "UN Careers: Property Management Assistant, G5, Port-Au-Prince: asks for 5 years",
+  "UN Careers: Intern - Communications and Multimedia, Islamabad, Cairo: another profession",
   "UN Careers: Intern RCO Peru - Economic Affairs, Sustainable Development, Data Management and, Lima: needs Spanish",
-  "UN Careers: Claims Assistant, G5, Kinshasa: asks for 5 years",
+  "UN Careers: Intern - Public Information, New York: another profession",
+  "UN Careers: Inequality Expert and Speaker, Beirut: asks for 10 years",
+  "UN Careers: Aviation Safety Officer, P3, Brindisi: another profession",
+  "UN Careers: Finance Assistant, G6, Addis Ababa: asks for 7 years",
+  "UN Careers: Receiving and Inspection Assistant, G5, Port-Au-Prince: asks for 5 years",
+  "UN Careers: Intern - Legal Affairs, Pristina: another profession",
+  "UN Careers: Property Management Assistant, G5, Port-Au-Prince: asks for 5 years",
   "UN Careers: Property Management Assistant, G5, Goma: asks for 5 years",
+  "UN Careers: Claims Assistant, G5, Kinshasa: asks for 5 years",
   "UN Careers: National Consultancy for the Implementation of the Citizen Data Framework in Col, New York: asks for 5 years",
   "UN Careers: Associate Communications Officer, P2, Bangkok: another profession",
+  "UN Careers: HR Intern - Talent Development, Communication and Outreach, New York: another profession",
   "UN Careers: Human Rights Officer (TJO), P3, Geneva: asks for 5 years",
+  "UN Careers: Programme Management Assistant, G5, Lome: asks for 5 years",
+  "UN Careers: Social Affairs Intern, Santiago: needs Spanish",
+  "UN Careers: Demography and Social Statistics Consultancy, Addis Ababa: asks for 10 years",
+  "UN Careers: Associate Protection Officer - Legal Protection Local Consultant, Amman: another profession",
   "UN Careers: Economic Affairs Officer, P4, New York: asks for 7 years",
+  "UN Careers: Carpenter, G4, Brindisi: another profession",
+  "UN Careers: Senior Benefits Assistant (2 Positions), G7, New York: asks for 10 years",
   "UN Careers: Urban Health National Consultant, Cairo: another profession",
   "UN Careers: Civil Affairs Officer, P3, Wau: asks for 5 years",
-  "UN Careers: Carpenter, G4, Brindisi: another profession",
-  "UN Careers: Social Affairs Intern, Santiago: needs Spanish",
-  "UN Careers: Senior Benefits Assistant (2 Positions), G7, New York: asks for 10 years",
-  "UN Careers: HR Intern - Talent Development, Communication and Outreach, New York: another profession",
-  "UN Careers: Programme Management Assistant, G5, Lome: asks for 5 years",
   "UN Careers: Communications Consultant – Publication Marketing and Digital Outreach, Geneva: another profession",
-  "UN Careers: Associate Protection Officer - Legal Protection Local Consultant, Amman: another profession",
-  "UN Careers: Demography and Social Statistics Consultancy, Addis Ababa: asks for 10 years",
-  "UN Careers: Population Affairs Officer, P4, New York: asks for 7 years",
-  "UN Careers: Aviation Safety Assistant, G5, Port-Au-Prince, Port-Au-Prince - Local: another profession",
-  "UN Careers: English Editor and Graphic Designer, Amman: another profession",
-  "UN Careers: Communication and Digital Media Intern, Beirut: another profession",
-  "UN Careers: Safety Coordinator, Brindisi: asks for 3 years",
-  "UN Careers: Programme Management Assistant, G5, Geneva: asks for 5 years",
-  "UN Careers: Communications Assistant, G6, Geneva: another profession",
-  "UN Careers: Space4Youth Consultant, Vienna: asks for 7 years",
-  "UN Careers: Concept Note Development Consultant, Panama City: asks for 7 years",
   "UN Careers: CRM Development - Administration, Bangkok: asks for 3 years",
-  "UN Careers: Crime Prevention and Criminal Justice Officer (Anti-Corruption), P4, Vienna: asks for 7 years",
-  "UN Careers: National consultant in Somalia, New York: asks for 5 years",
+  "UN Careers: Population Affairs Officer, P4, New York: asks for 7 years",
   "UN Careers: Research Assistant, G6, New York: asks for 7 years",
-  "UN Careers: Economist, NOC, Kuala Lumpur: asks for 5 years",
+  "UN Careers: Programme Management Assistant, G5, Valencia: asks for 5 years",
+  "UN Careers: Legal Officer, P4, New York: another profession",
+  "UN Careers: Backend Architect, Valencia: another profession",
+  "UN Careers: ECM Administrator, New York: asks for 5 years",
+  "UN Careers: ECM Specialist, Bangkok: asks for 4 years",
+  "UN Careers: Crime Prevention and Criminal Justice Officer (Anti-Corruption), P4, Vienna: asks for 7 years",
+  "UN Careers: Database Administrator – Oracle Server Operations, Bangkok: asks for 5 years",
+  "UN Careers: Senior Economic Affairs Officer, P5, Mexico City: asks for 10 years",
+  "UN Careers: Safety Coordinator, Brindisi: asks for 3 years",
+  "UN Careers: National consultant in Somalia, New York: asks for 5 years",
+  "UN Careers: Programme Management Assistant, G5, Geneva: asks for 5 years",
+  "UN Careers: Communication and Digital Media Intern, Beirut: another profession",
   "IOM: International Consultant –Displacement Management, Dar-es-Salaam, United Republic of Tanzan: asks for 5 years",
   "IOM: Programme Support Officer (P), Yaounde, Cameroon: needs French",
   "IOM: Programme Coordinator (Needs and Population Monitoring (NPM)) (P), OPT Amman, Jordan: asks for 5 years",

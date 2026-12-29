@@ -1971,5 +1971,27 @@
   "seen": false,
   "src": "auto",
   "added": "2026-12-29"
+ },
+ "njp-10861": {
+  "sec": "govt",
+  "title": "Assistant (Accounts/ Audit)",
+  "org": "Engineering Development Board",
+  "place": "Pakistan",
+  "url": "https://njp.gov.pk/jobs/10861",
+  "closes": "2027-01-14T23:59:00+05:00",
+  "s": [
+   27,
+   24,
+   0,
+   0
+  ],
+  "cap": false,
+  "pay": "",
+  "why": "Accepts your degree (BBA (Finance), BBA (Marketing & Finance), BBA (Islamic Business & Finance)).",
+  "gap": "Asks for 2 years of experience.",
+  "via": "National Jobs Portal (official)",
+  "seen": false,
+  "src": "auto",
+  "added": "2026-12-29"
  }
 }

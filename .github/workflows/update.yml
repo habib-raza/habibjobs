@@ -1,8 +1,9 @@
 name: Update and publish jobs
 on:
   schedule:
-    - cron: "20 2 * * *"    # every day, 7:20 am in Pakistan
-    - cron: "20 13 * * *"   # every day, 6:20 pm in Pakistan
+    # Two searches a day, from 7:20 am and 6:20 pm in Pakistan. GitHub often starts these late or drops one,
+    # so there are spare start times, and a run stops early when that half of the day is already done.
+    - cron: "20 2,5,8,11,13,16,19,22 * * *"
   workflow_dispatch:        # the "Run workflow" button
   push:
     branches: [main]
@@ -21,14 +22,25 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Is a new search due?
+        id: due
+        run: |
+          python3 - "$GITHUB_EVENT_NAME" >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, sys
+          from datetime import datetime, timedelta, timezone
+          now, last = datetime.now(timezone.utc), datetime.fromisoformat(json.load(open("site/status.json"))["at"])
+          starts = [now.replace(hour=h, minute=0, second=0) - timedelta(days=d) for d in (0, 1) for h in (2, 13)]
+          due = {"push": False, "workflow_dispatch": True}.get(sys.argv[1], last < max(s for s in starts if s <= now))
+          print(f"search={str(due).lower()}")
+          EOF
       - name: Install the tools that read PDF and picture adverts
-        if: github.event_name != 'push'
+        if: steps.due.outputs.search == 'true'
         run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr
       - name: Find new jobs
-        if: github.event_name != 'push'
+        if: steps.due.outputs.search == 'true'
         run: python3 scripts/update.py
       - name: Save the list
-        if: github.event_name != 'push'
+        if: steps.due.outputs.search == 'true'
         run: |
           git config user.name "habibjobs bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

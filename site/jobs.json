@@ -1219,7 +1219,8 @@
   "via": "IOM careers",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "undp-38757": {
   "sec": "intern",
@@ -1351,7 +1352,8 @@
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "njp-10810": {
   "sec": "govt",
@@ -1373,7 +1375,8 @@
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "bs-ywnb_IGsUj5BZQwqrUaaDZGpIbki": {
   "sec": "local",

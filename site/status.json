@@ -134,6 +134,13 @@
    "left_out": {}
   },
   {
+   "name": "ETEA",
+   "ok": true,
+   "read": "2026-12-30T03:09:39+00:00",
+   "note": "1 read, 1 matching",
+   "left_out": {}
+  },
+  {
    "name": "BrightSpyre",
    "ok": true,
    "read": "2026-12-30T02:46:18+00:00",
@@ -167,14 +174,14 @@
   {
    "name": "RSPN",
    "ok": true,
-   "read": "2026-12-30T02:46:18+00:00",
+   "read": "2026-12-30T03:09:39+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
   {
    "name": "AKRSP",
    "ok": true,
-   "read": "2026-12-30T02:46:18+00:00",
+   "read": "2026-12-30T03:09:39+00:00",
    "note": "0 read, 0 matching",
    "left_out": {}
   },
@@ -249,12 +256,6 @@
     "technical finance": 1,
     "UK students only": 1
    }
-  },
-  {
-   "name": "ETEA",
-   "ok": true,
-   "read": "2026-12-29T16:48:59+00:00",
-   "note": "LookupError: no jobs found, so the page layout may have changed. It says: 'One moment, please... ; Please wait while your request is being verified... ; ; '"
   }
  ],
  "left_out": [

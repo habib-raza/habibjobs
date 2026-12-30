@@ -167,6 +167,8 @@ def un_careers():
         everyone = True if re.match(r"(P|D|I)-\d", level) else False if re.match(r"(G|NO|FS|TC|S|LT|PIA)-", level) else None
         if level == "CON" and not re.search(r"(?i)\b(local|national)\b", title):
             everyone = True  # UN consultancies are open to every nationality unless they say local or national
+        if re.search(r"(?i)\bassistant\b", title) and not re.match(r"(P|D|I)-", level):
+            everyone = False  # assistants are General Service staff, hired from the country of the office
         yield dict(key=f"un-{j['jobId']}", title=tidy(title), org=(j.get("dept") or {}).get("name", "United Nations"),
                    place=", ".join(d["description"].title() for d in j.get("dutyStation") or []),
                    url=f"https://careers.un.org/jobSearchDescription/{j['jobId']}?language=en", closes=when(j.get("endDate")),

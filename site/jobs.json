@@ -1065,7 +1065,8 @@
   "via": "UN Careers",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "un-290098": {
   "sec": "intern",
@@ -1087,7 +1088,8 @@
   "via": "UN Careers",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "un-289478": {
   "sec": "intern",
@@ -2103,6 +2105,28 @@
   "why": "Matches your interests: UN and multilateral programmes.",
   "gap": "Asks for 2 years of experience.",
   "via": "unvacancies.org",
+  "seen": false,
+  "src": "auto",
+  "added": "2026-12-31"
+ },
+ "njp-10871": {
+  "sec": "govt",
+  "title": "Officer E-Office",
+  "org": "EXIM Bank of Pakistan",
+  "place": "Pakistan",
+  "url": "https://njp.gov.pk/jobs/10871",
+  "closes": "2027-01-14T23:59:00+05:00",
+  "s": [
+   27,
+   24,
+   3,
+   0
+  ],
+  "cap": false,
+  "pay": "",
+  "why": "Accepts your degree (business).",
+  "gap": "Asks for 2 years of experience. Age limit: 55 years.",
+  "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
   "added": "2026-12-31"

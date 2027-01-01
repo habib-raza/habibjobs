@@ -1288,7 +1288,8 @@
   "via": "UNDP careers",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "njp-10841": {
   "sec": "govt",
@@ -1761,7 +1762,8 @@
   "via": "UNOPS careers",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "aiib-1469466533": {
   "sec": "intl",
@@ -2130,5 +2132,27 @@
   "seen": false,
   "src": "auto",
   "added": "2026-12-31"
+ },
+ "unops-5644": {
+  "sec": "intl",
+  "title": "Energy Officer (Carbon-Free Energy)",
+  "org": "UNOPS",
+  "place": "Home based",
+  "url": "https://careers.unops.org/careersmarketplace/JobDetail/Energy-Officer-Carbon-Free-Energy/5644",
+  "closes": "2027-01-05T23:59:00+00:00",
+  "s": [
+   28,
+   24,
+   6,
+   20
+  ],
+  "cap": false,
+  "pay": "",
+  "why": "Matches your interests: Energy transition and policy, Renewable energy projects.",
+  "gap": "No experience needed.",
+  "via": "UNOPS careers",
+  "seen": false,
+  "src": "auto",
+  "added": "2027-01-01"
  }
 }

@@ -557,9 +557,14 @@ def unops(skip):
         text = plain(page[page.find("General Information"):])
         info = lambda n: (re.search(rf"{n} ; ([^;]*?) ;", text) or ["", ""])[1].strip()
         kind = info("Contract Type")
+        special = re.search(r"Experience Requirements[ ;]+Required ; (?:Minimum|At least)(?: of)? ([^;]*?\byears?\b[^;]{5,}?) ;", text)
+        special = special[1].strip() if special else ""
+        special = special if len(special) < 130 else special[:130].rsplit(" ", 1)[0].rstrip(" (,") + " and similar"
+        notes = [f"It also requires {special}." if special else "",
+                 "It lists earlier UNOPS experience as a requirement." if re.search(r"(?i)\brequired[ :;]+(?:(?!desired).){0,400}previous unops", text) else ""]
         yield dict(key="unops-" + u.rsplit("/", 1)[1], title=found[u][0], org="UNOPS", place=info(r"Duty Station\(s\)"), url=u, closes=when(info("Posting End Date").replace("-", " "), timezone.utc),
                    text=text[:14000], everyone=not re.search(r"LICA|\bNO-|\bG-|National", kind + " " + info("Contract Level")), sec="intern" if "intern" in kind.lower() else None, via="UNOPS careers",
-                   note="It lists earlier UNOPS experience as a requirement." if re.search(r"(?i)\brequired[ :;]+(?:(?!desired).){0,400}previous unops", text) else "")
+                   note=" ".join(n for n in notes if n))
 
 
 def adamsmith(skip):

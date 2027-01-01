@@ -263,7 +263,9 @@ def listing(j):
     if limit and sec != "govt":
         gap = f"{gap} Only for people with up to {limit[1].lower()} years of experience after a master's, so check that you are not over the limit.".replace("No experience needed. ", "")
     if j.get("note"):
-        gap += " " + j["note"]
+        gap = f"{gap} {j['note']}"
+        if "years of experience" in j["note"] or "year of experience" in j["note"]:
+            gap = gap.replace("No experience needed. It also requires", "It requires")
     if not j["closes"] and not j.get("notice"):
         gap += " No deadline is given, so apply early."
     low = (min(40, sum(s)) if cap else sum(s)) < CFG["minimum_score"]
@@ -323,7 +325,7 @@ def main(only=()):
     for name, prefix, source, first in queue:
         why, live, kept, count, noted = Counter(), set(), 0, 0, 0
         print(f"{datetime.now(timezone.utc):%H:%M:%S} {name}", flush=True)
-        signal.alarm(300)  # seconds for one site
+        signal.alarm(420)  # seconds for one site; UNOPS normally takes 200
         try:
             for j in source():
                 count += 1

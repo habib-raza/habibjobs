@@ -217,13 +217,13 @@ def undp(skip):
 
 def njp(skip):
     """National Jobs Portal: the federal government's own site. It lists accepted degrees, experience, age and domicile.
-    Posts below BPS-17 (or PPS-6) are left out."""
+    Posts below BPS-17 (or PPS-7, its equal for projects) are left out."""
     rows = re.split(r'(?=<a [^>]*href="https://njp\.gov\.pk/jobs/\d+")', fetch("https://njp.gov.pk/jobs/search"))[1:]
     check(rows)
     urls, badge = [], {}
     for r in rows:
         url, title = re.search(r'href="([^"]+)"', r)[1], plain(re.search(r"(?s)>(.*?)</a>", r)[1]).strip(" ;")
-        low = re.search(r"\b(?:BPS-(?:0?\d|1[0-6])|PPS-[1-5])\b", plain(r))
+        low = re.search(r"\b(?:BPS-(?:0?\d|1[0-6])|PPS-0?[1-6])\b", plain(r))
         if url not in urls and title and title != "View Details" and not low and not skip(title):
             urls.append(url)
             badge[url] = [plain(b).strip(" ;") for b in re.findall(r"(?s)fa-shield-alt[^>]*></i>(.*?)</span>", r)]
@@ -238,7 +238,7 @@ def njp(skip):
         grade = card("Grade")
         yield dict(key="njp-" + u.rsplit("/", 1)[1], sec="govt", title=plain(re.search(r"(?s)<h1[^>]*>(.*?)</h1>", main)[1]).strip(" ;") + (f" ({grade})" if grade and "PS-" in grade else ""),
                    org=plain((re.search(r'(?s)</h1>.*?<p[^>]*>(.*?)</p>', main) or ["", ""])[1]).strip(" ;"), place=card("Location") or "Pakistan", url=u,
-                   closes=when(closes[1]) if closes else None, text=plain(re.sub(r"(?s)<h4[^>]*>\s*Qualifications\s*</h4>.*?(?=<h4|<button|Disclaimer|Card 1)", "", main.split("About Employer")[0])), years=int(exp[0]) if exp else None,
+                   closes=when(closes[1]) if closes else None, text=plain(re.sub(r"(?s)<h4[^>]*>\s*Qualifications\s*</h4>.*?(?=<h4|<button|Disclaimer|Card 1)", "", main.split("About Employer")[0])), years=int(exp[0]) if exp else None, grade=grade,
                    degrees=part("Qualifications"), domicile=part("Domicile") or badge[u], age=" ".join(part("Age Limit")).replace("Max: ", ""), via="National Jobs Portal (official)")
 
 
@@ -312,15 +312,6 @@ def fpsc_posts(text, url, skip):
                          closes=when(f"{last[3]}-{last[2]}-{last[1]:0>2}") if last else None, text=block, age=f"{age[1]} years" if age else "",
                          domicile=["Khyber Pakhtunkhwa or merit"] if re.search(r"(?i)khyber|\bkpk?\b|\bmerit\b", places) else ["another province"], via="Federal Public Service Commission (official)"))
     return jobs if read else None
-
-
-def fia():
-    """Federal Investigation Agency: its careers page only shows how many positions are open."""
-    url = "https://www.fia.gov.pk/fia-new/public/careers"
-    count = re.search(r"Open positions\D{0,20}(\d+)", plain(fetch(url)))
-    check(count)
-    if int(count[1]):
-        yield notice("fia-open", "Federal Investigation Agency (FIA)", url, f", {count[1]} open positions")
 
 
 def etea(skip):

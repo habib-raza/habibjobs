@@ -127,6 +127,37 @@ def degree_fit(j):
     return bool(level and named), named
 
 
+LOWER_POST = r"\bjunior\b|\bassistants?\b(?! (?:director|manager|commissioner|professor|registrar|controller|vice|chief|secretary|economist|collector|accounts officer|executive))|superintendent|supervisor|inspector|accountant|cashier|teller"
+OFFICER_POST = r"officer|manager|director|analyst|specialist|economist|expert|consultant|research|coordinator|executive|commissioner|registrar|controller|vice president|secretary|lecturer"
+
+
+def grade_17(j):
+    """Is a government job at BPS-17 level or above? True, False, or "no grade" for an officer post that does not name one."""
+    words = f"{j['title']} ; {j.get('grade') or ''}"
+    if re.search(r"\bMP[- ]*(?:[Ss]cale|I)", words):
+        return True  # management scales are above BPS-20
+    for scale, lowest in (("BPS", 17), ("BS", 17), ("PPS", 7), ("SPS", 8)):
+        grades = [int(n) for n in re.findall(rf"\b{scale}[- ]*(\d{{1,2}})\b", words)]
+        if grades:
+            return min(grades) >= lowest
+    if "State Bank" not in j["org"] and re.search(r"\bOG[- ]*(?:III|IV|V|[3-9])\b", words):
+        return False  # OG-II is the bank grade equal to BPS-17, and OG-III is below it
+    if "State Bank" not in j["org"] and re.search(r"\b(?:OG[- ]*(?:II?|[12])|AVP|SVP|VP)\b", words):
+        return True
+    title = j["title"].lower()
+    return "no grade" if re.search(OFFICER_POST, title) and not re.search(LOWER_POST, title) else False
+
+
+def known(j):
+    """"world" for a well-known international organisation, "pakistan" for a well-known Pakistani one, or None."""
+    if j["key"].split("-")[0] in ("gh", "un", "iom", "undp", "unicef", "unops", "ilo", "aiib", "unw", "asi", "mh", "akrsp"):
+        return "world"  # read from the organisation's own site
+    for kind, names in (("world", CFG["international_organisations"]), ("pakistan", CFG["known_pakistani_organisations"])):
+        if any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", j["org"], 0 if n.isupper() else re.I) for n in names):
+            return kind
+    return None
+
+
 def other_province(j):
     """The province a job is reserved for, when that is not the person's own."""
     if j.get("domicile"):
@@ -182,10 +213,10 @@ def reason_out(j, sec, years, topics):
     out = looks_wrong(j) or WORDS.get(skip(j["title"], sec == "govt"))
     if out:
         return out
-    if years is not None and years > CFG["max_years"]:
+    if years is not None and years > (CFG["max_years_international"] if sec == "intl" else CFG["max_years"]):
         return f"asks for {years} years"
-    if years is None and sec == "intl" and re.search(r"\b(senior|expert|lead)\b", j["title"].lower()):
-        return "senior or support post"
+    if sec == "govt" and not grade_17(j) and j["key"].split("-")[0] not in ("fpsc", "kppsc"):  # those two are read by grade already
+        return "below BPS-17"
     if j.get("notice"):
         return None
     if sec == "govt":  # any subject is fine here, as long as the degree and the province fit
@@ -206,10 +237,12 @@ def reason_out(j, sec, years, topics):
         return None
     if len(topics) == 1 and not ours and not interests(j["title"], "") and text_hits(j["text"]) < 6:
         return "not one of your interests"
+    if sec in ("intl", "local") and not known(j):
+        return "not a well-known organisation"
+    if sec == "intl" and years is None:
+        return "does not state the experience"
     if sec == "local" or j.get("sec") == "local" or in_pakistan(j["place"]):
         return None
-    if sec == "intl" and years is None and "consultan" in j["text"].lower():
-        return "consultancy that does not state the experience"
     everyone = open_to_all(j["title"], j["text"], j["place"], j.get("everyone"))
     if not everyone:
         return "for locals" if everyone is False else "does not say it is open to everyone"
@@ -230,7 +263,7 @@ RECENT = {"UN Careers": "year", "UNDP": "year", "UNICEF careers": "two years", "
 def listing(j):
     """(what goes on the site, None) or (None, why it was left out)."""
     sec, text = section(j), j["text"]
-    years = j["years"] if j.get("years") is not None else years_needed(text)
+    years = max((y for y in (j.get("years"), years_needed(text)) if y is not None), default=None)
     if years is None and re.search(r"fresh (?:and [a-z]+ )?graduates|no (?:prior |previous )?experience (?:is )?(?:needed|required)|freshers", text.lower()):
         years = 0
     topics = interests(j["title"], text)
@@ -246,7 +279,9 @@ def listing(j):
         named = list(dict.fromkeys(f.upper() if len(f) < 5 else f for f in (x.strip(" ,").replace("commerce, ", "") for x in fits)))[:3]
         why = f"Accepts your degree ({', '.join(named)}). {why}".strip()
         if j.get("notice"):
-            why, gap = "New advert on the official site.", "The daily search cannot read these posts. Open the advert to check the degree, experience, age limit and deadline."
+            why, gap = "New advert on the official site.", "The daily search cannot read these posts. Open the advert, look only at posts of BPS-17 or above, and check the degree, experience, age limit and deadline."
+        elif grade_17(j) == "no grade":
+            gap += " The advert gives no BPS grade. This is an officer post, so confirm its grade."
         age = j.get("age") or (re.search(r"(?i)(?:maximum age|age limit|max(?:imum)?\.? age)[^.]{0,70}?(\d{2})", text) or [None, None])[1]
         extra = [f"Age limit: {age}{'' if 'year' in str(age) else ' years'}." if age else "",
                  "Check the domicile rules." if re.search(r"(?i)\b(punjab|sindh|balochistan)\b", j["org"]) else ""]
@@ -274,18 +309,18 @@ def listing(j):
     if sec == "govt":
         cap = False
     return dict(sec=sec, title=j["title"][:140], org=j["org"][:120], place=j["place"][:90], url=j["url"], closes=j["closes"].isoformat() if j["closes"] else None,
-                s=None if j.get("notice") else s, cap=cap, pay=j.get("pay", ""), why=why, gap=gap, via=j.get("via", ""), seen=False, src="auto", added=TODAY), None
+                s=None if j.get("notice") else s, cap=cap, pay=j.get("pay", ""), why=why, gap=gap, via=j.get("via", ""), seen=False, src="auto", added=TODAY, **({"world": True} if sec == "local" and known(j) == "world" else {})), None
 
 
 SOURCES = [  # official sites first, so that they win when the same job is found twice
     ("GGGI", "gh", sources.gggi), ("UN Careers", "un", sources.un_careers), ("IOM", "iom", lambda: sources.iom(skip)), ("UNDP", "undp", lambda: sources.undp(skip)),
     ("UNICEF", "unicef", lambda: sources.unicef(skip)), ("UNOPS", "unops", lambda: sources.unops(skip)), ("ILO", "ilo", lambda: sources.successfactors("jobs.ilo.org", "ILO", "ilo", skip)),
     ("AIIB", "aiib", lambda: sources.successfactors("jobs.aiib.org", "AIIB", "aiib", skip)), ("National Jobs Portal", "njp", lambda: sources.njp(govt_skip)), ("FPSC", "fpsc", lambda: sources.fpsc(govt_skip)),
-    ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("FIA", "fia", sources.fia), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
+    ("KP Public Service Commission", "kppsc", lambda: sources.kppsc(govt_skip)), ("ETEA", "etea", lambda: sources.etea(govt_skip)), ("BrightSpyre", "bs", lambda: sources.brightspyre(skip)),
     ("UN Women", "unw", lambda: sources.unwomen(skip)), ("Adam Smith International", "asi", lambda: sources.adamsmith(skip)),
     ("RSPN", "rspn", lambda: sources.rspn(skip)), ("AKRSP", "akrsp", lambda: sources.akrsp(skip)), ("Karandaaz", "kdz", lambda: sources.karandaaz(skip)), ("Muslim Hands", "mh", lambda: sources.muslim_hands(skip)), ("State Bank of Pakistan", "sbp", lambda: sources.state_bank(govt_skip)), ("PIDE", "pide", lambda: sources.pide(govt_skip)), ("OTS", "ots", lambda: sources.ots(govt_skip)),
     ("ReliefWeb", "rw", lambda: sources.reliefweb(skip)), ("unvacancies.org", "uv", lambda: sources.unvacancies(skip)), ("jobs.ac.uk", "ac", sources.phds)]
-COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "kppsc", "fia", "etea"}  # these list every open job, so one that disappears was withdrawn
+COMPLETE = {"gh", "un", "iom", "undp", "njp", "unops", "ilo", "aiib", "fpsc", "kppsc", "etea"}  # these list every open job, so one that disappears was withdrawn
 
 
 def same(d):
@@ -334,6 +369,8 @@ def main(only=()):
                     for o in jobs.values():  # a listing added by hand before its requirements were known
                         if o["url"] == j["url"] and o.get("seen") is False and out.startswith("asks for"):
                             o["out"] = True
+                    if out != "closed" and jobs.get(j["key"], {}).get("src") == "auto":  # its text or our rules changed
+                        jobs[j["key"]]["out"] = True
                     why[re.sub(r"asks for \d+ years", "asks for more experience", re.sub(r"^(needs|reserved for|looks like a scam) .*", r"\1", out))] += 1
                     if out not in ("closed", "for locals", "senior or support post", "not a graduate post", "not one of your interests") and noted < 60:
                         noted += 1

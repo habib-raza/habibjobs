@@ -1312,7 +1312,8 @@
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "njp-10840": {
   "sec": "govt",
@@ -1334,7 +1335,8 @@
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "njp-10811": {
   "sec": "govt",
@@ -1402,7 +1404,8 @@
   "via": "BrightSpyre",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "world": true
  },
  "bs-ywnb_IGsUj5BZQwqrUaaDZGpILUv": {
   "sec": "local",
@@ -1424,7 +1427,8 @@
   "via": "BrightSpyre",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "out": true
  },
  "ikd-243449": {
   "sec": "govt",
@@ -1804,7 +1808,7 @@
   "cap": false,
   "pay": "",
   "why": "Accepts your degree (business).",
-  "gap": "No experience needed. Age limit: 26 years for men, 29 years for women. Needs 60% marks. Apply at etea.online. This was read automatically from the picture of the advert, so check the details there.",
+  "gap": "No experience needed. The advert gives no BPS grade. This is an officer post, so confirm its grade. Age limit: 26 years for men, 29 years for women. Needs 60% marks. Apply at etea.online. This was read automatically from the picture of the advert, so check the details there.",
   "via": "ETEA (official testing agency)",
   "seen": false,
   "src": "auto",
@@ -1915,7 +1919,8 @@
   "why": "Accepts a management or finance degree. The work is progress reports, data checks and official letters for a school programme.",
   "gap": "Asks for 2 years of experience, preferably in development. The pay is low.",
   "seen": true,
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "world": true
  },
  "mh-finance-admin": {
   "sec": "local",
@@ -1934,7 +1939,8 @@
   "why": "Accepts a business administration or finance degree. The work is budgets, reports and records for a school programme.",
   "gap": "Asks for 1 to 2 years in finance and admin work, and includes some bookkeeping. The pay is low.",
   "seen": true,
-  "added": "2026-12-28"
+  "added": "2026-12-28",
+  "world": true
  },
  "un-286304": {
   "sec": "intern",
@@ -1978,7 +1984,8 @@
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-29"
+  "added": "2026-12-29",
+  "out": true
  },
  "njp-10861": {
   "sec": "govt",
@@ -2000,7 +2007,8 @@
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-29"
+  "added": "2026-12-29",
+  "out": true
  },
  "un-290723": {
   "sec": "intern",
@@ -2132,7 +2140,8 @@
   "via": "National Jobs Portal (official)",
   "seen": false,
   "src": "auto",
-  "added": "2026-12-31"
+  "added": "2026-12-31",
+  "out": true
  },
  "unops-5644": {
   "sec": "intl",
